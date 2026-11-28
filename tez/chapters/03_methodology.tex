@@ -1,38 +1,107 @@
 \chapter{Methodology}\label{ch:method}
 
-The system has four layers (\cref{fig:arch}): the \emph{physical layer} is the digital twin of the pack, the \emph{edge layer} is the BMS controller, the \emph{cloud layer} is the gateway and server, and the \emph{user interface} is the web dashboard. The methodology is described in six blocks, following the structure of \citet{nejakar2025}.
+The system has four layers (\cref{fig:arch}): the \emph{physical layer} is the digital twin of the pack, the \emph{edge layer} is the BMS controller, the \emph{cloud layer} is the gateway and server, and the \emph{user interface} is the web dashboard. The methodology follows the structure of \citet{nejakar2025} and adds the two parts a vehicle BMS needs on top of monitoring: battery health and a current limit that protects the pack.
 
-\fig{system_block_diagram}{0.95}{System architecture. \todo{redraw as four layers (twin / BMS / cloud / dashboard), English labels}}{fig:arch}
+\fig{system_block_diagram}{0.95}{System architecture.}{fig:arch}
 
 \section{Digital twin of the pack}
-The twin simulates a 19S12P pack (58.2\,Ah, about 4\,kWh): 19 series groups, each with its own SOC and a two-RC electrical model, a two-node thermal model and a simple vehicle model that turns a drive cycle into a current demand. Its parameters come from public measurements of 40 LG M50T cells \citep{kirkaldy2024}: the OCV curve, the resistances, their temperature dependence and the resistance growth with ageing. The twin adds realistic sensor noise and clips its current to the limit sent by the BMS, which closes the loop. It runs at 10\,Hz on an Arduino Uno.
+The twin simulates a 19S12P pack (58.2\,Ah, about 4\,kWh): 19 series groups, each with its own SOC and a two-RC electrical model, a two-node thermal model and a simple vehicle model that turns a drive cycle into a current demand. Its parameters come from public measurements of 40 LG M50T cells \citep{kirkaldy2024}: the OCV curve, the resistances and their temperature dependence. The groups differ slightly (a fixed spread table with one weak group and an initial SOC spread of $\pm$1.2\,\%), so the BMS sees a realistic cell imbalance.
+
+The twin can also be aged. For a state of health SOH it scales the capacity by SOH and all resistances by
+\begin{equation}
+  R/R_\mathrm{new} = 1 + 1.31\,(1-\mathrm{SOH}),
+  \label{eq:agedR}
+\end{equation}
+a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds realistic sensor noise and clips its current to the limit sent by the BMS, which closes the loop. It runs at 10\,Hz on an Arduino Uno.
 
 \section{Real-time data acquisition}
-Every 100\,ms the twin sends the pack current, pack voltage, surface and ambient temperature and the 19 group voltages over CAN at 500\,kbit/s. Each frame carries a counter and a CRC-8 checksum, so lost, repeated or corrupted frames are detected; if no valid measurement arrives for 500\,ms the BMS treats the measurement line as lost.
+Every 100\,ms the twin sends the pack current, pack voltage, surface and ambient temperature and the 19 group voltages over CAN at 500\,kbit/s. Each frame carries a counter and a CRC-8 checksum (SAE J1850 polynomial \citep{sae_j1850}), so lost, repeated or corrupted frames are detected; if no valid measurement arrives for 500\,ms the BMS treats the measurement line as lost. All eleven messages are also described in a CAN database (DBC) file, so standard tools such as CAN analysers and Wireshark decode the bus directly; a test encodes 14\,000 random frames with the firmware code and checks that the DBC decodes them identically.
 
 \section{SOC estimation}
 The SOC is estimated with an EKF whose state is
 \begin{equation}
   x = [\,z,\ v_1,\ v_2,\ b_I,\ k_R\,]^\top,
 \end{equation}
-the SOC $z$, the two RC voltages, the current-sensor offset $b_I$ and a resistance scale $k_R$. The offset state removes the drift of Coulomb counting; the resistance state keeps the filter accurate as the cell ages. At start-up the contactor stays open for one second, so the measured current is pure offset; the filter starts from this value and an offset above 3\,A is reported as a sensor fault.
+the SOC $z$, the two RC voltages, the current-sensor offset $b_I$ and a resistance scale $k_R$. The offset state removes the drift of Coulomb counting; the resistance state keeps the filter accurate as the cell ages. At start-up the contactor stays open for one second, so the measured current is pure offset; the filter starts from this value and an offset above 3\,A is reported as a sensor fault. The SOC state is limited to $[0, 1]$ after every update, so a restart on an empty pack cannot drive it to physically impossible values.
 
-As a machine-learning component, a small decision tree trained on the same ageing data estimates the state of health (SOH) from usage and resistance and runs on the microcontroller. \todo{decide how much ML to show}
+\section{State of health}\label{sec:soh}
+Battery health is shown the way consumer devices show it: as the remaining \emph{maximum capacity} in per cent of the nominal 58.2\,Ah, together with the resistance growth and the number of equivalent full cycles. Capacity and resistance are estimated separately.
 
-\section{Cloud integration}
-The BMS writes one telemetry line per step to its serial port (SOC, SOH, temperatures, allowed current, state) and an event line whenever its state changes. A Python gateway on a PC groups the lines into 1\,s batches and sends them over HTTPS to a PHP server with an SQLite database. The gateway authenticates with an API key and numbers each batch, so the server rejects repeated batches.
+\paragraph{Capacity.} After a long rest the cell voltage equals the OCV, which gives the SOC independently of the capacity. Between two such rest points A and B the BMS integrates the current, so the capacity follows without using the EKF SOC (which itself depends on the capacity):
+\begin{equation}
+  Q_\mathrm{meas} = \frac{\left|\int_A^B (I - b_0)\,\mathrm{d}t\right|}{\left|\mathrm{SOC}_\mathrm{ocv}(B) - \mathrm{SOC}_\mathrm{ocv}(A)\right|}.
+\end{equation}
+A rest point is 20 minutes with $|I| < 0.5$\,A; the OCV is the mean group voltage over the last 10\,s, and the SOC is read from the measured M50T OCV table. The offset $b_0$ is measured by the SOH module itself at start-up and at every rest, because the EKF offset state drifts during driving. A measurement is accepted only if the SOC changed by at least 30\,\%, both ends lie in 10--40\,°C and outside the flat part of the OCV curve ($\ge$ 4\,mV per \% SOC), no sensor fault occurred and the result lies in 0.5--1.1 times the nominal capacity.
 
-\section{Web dashboard}
-The dashboard shows the live state, SOC, temperatures, allowed and measured current and the reasons for any current limit. A second view shows the stress criteria and the reaction times of the bench fault tests.
+Each accepted measurement updates the capacity SOH with a weight that falls as measurements accumulate,
+\begin{equation}
+  \mathrm{SOH}_C \leftarrow \mathrm{SOH}_C + \frac{w}{n+w}\left(\frac{Q_\mathrm{meas}}{Q_\mathrm{nom}} - \mathrm{SOH}_C\right),
+  \qquad w = \min\!\left(1, \frac{|\Delta\mathrm{SOC}|}{0.8}\right),
+\end{equation}
+where $n$ is the number of accepted measurements, capped at 5 so the estimate keeps following slow ageing. The learned capacity is fed back to the EKF, which otherwise integrates the current against the nominal capacity and drifts on an aged pack. The displayed value may fall immediately but rises by at most 1\,\% per update, so it is nearly monotonic.
+
+\paragraph{Resistance.} The EKF state $k_R$ is the ratio of the present to the nominal resistance; through \cref{eq:agedR} it gives a second, resistance-based health value that reacts within minutes, while the capacity needs a rest--drive--rest sequence.
+
+\paragraph{Persistence.} Health is a long-term quantity, so it must survive power cycles and firmware updates. The BMS stores a 48-byte record (capacity SOH, displayed SOH, $k_R$, charge throughput, number of measurements, the open rest point and a CRC-32) in two reserved flash pages. Records are only appended; at start-up the valid record with the highest sequence number is used, so an interrupted write simply leaves the previous record in force. Records are written only while the vehicle is at rest. A CAN command for a new pack resets the record.
+
+A decision tree that estimated the SOH from usage and resistance was also tried. It needed a resistance value from sharp current steps, which a smooth drive rarely provides, so its output stayed near 100\,\% on the bench; it was replaced by the capacity measurement above.
+
+\section{Battery stress index}\label{sec:stress}
+The stress index $\Psi \in [0, 1]$ summarises how hard the current conditions load the battery. Each condition $i$ gives a sub-index $\Psi_i \in [0, 1]$, and the sub-indices are combined with a probabilistic OR:
+\begin{equation}
+  \Psi = 1 - \prod_i \left(1 - \Psi_i\right).
+  \label{eq:psi}
+\end{equation}
+For small values $\Psi \approx \sum_i \Psi_i$, so several mild conditions add up; a single condition at 1 gives $\Psi = 1$; and $\Psi$ never exceeds 1 and needs no tuning constant. Each condition takes its share of the margin that is left. The largest sub-index is reported as the dominant cause, so the dashboard can say \emph{why} the battery is stressed. \Cref{tab:psi} lists the six conditions.
+
+\begin{table}[htbp]\centering\small
+\caption{Conditions of the stress index. ``Limits'' shows which current limit the condition reduces.}\label{tab:psi}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\linewidth}l@{}}\toprule
+ & Condition & Range $0 \rightarrow 1$ & Limits \\\midrule
+$\Psi_T$ & core temperature (estimated) & 45 $\rightarrow$ 55\,°C & discharge, charge \\
+$\Psi_{\dot T}$ & temperature rise rate & 3 $\rightarrow$ 10\,°C/min & discharge, charge \\
+$\Psi_C$ & cooling degraded (estimated cooling resistance) & alarm, capped at 0.3 & discharge, charge \\
+$\Psi_A$ & ageing rate (hybrid model below) & 1$\times$ $\rightarrow$ 8$\times$ reference rate & charge (floor 0.3C) \\
+$\Psi_H$ & health: capacity SOH or $k_R$ & 90 $\rightarrow$ 70\,\%; 1.2 $\rightarrow$ 1.3 & display only \\
+$\Psi_B$ & cell imbalance $V_\mathrm{max}-V_\mathrm{min}$ at rest & 50 $\rightarrow$ 150\,mV & display only \\\bottomrule
+\end{tabularx}
+\end{table}
+
+The thermal conditions form the power-limiting index $\Psi_P = \mathrm{OR}(\Psi_T, \Psi_{\dot T}, \Psi_C)$, and the allowed discharge current is $I_\mathrm{ds}(1-\Psi_P)$, further limited by the state-of-power (SOP) voltage margins \citep{plett2004pow}. Ageing reduces only the charge current: driving power is never cut for ageing, but charging gently when the cell ages fast is the same strategy electric vehicles use in the cold and near full charge. Charge current is therefore limited by $\mathrm{OR}(\Psi_P, \Psi_A)$, with a floor of 0.3C for the ageing part so that the vehicle can always be charged. Health and imbalance cannot be improved by limiting the current, so they are shown but do not limit it; balancing remains the actuator for imbalance. Hard limits (LIMP-HOME, SAFE-STOP, datasheet limits) stay deterministic and act independently of $\Psi$.
+
+\paragraph{Ageing-rate model.} $\Psi_A$ compares the present ageing rate with a reference. The capacity fade is modelled as
+\begin{equation}
+  \text{fade} = a\left(\textstyle\sum S(T, m, d)\,\Delta\mathrm{EFC}\right)^{z} + \text{calendar}(V, T, t),
+\end{equation}
+where EFC counts equivalent full cycles and $S$ is a stress factor per cycle that depends on the temperature $T$, the mean SOC $m$ and the depth of discharge $d$, with $S=1$ at 25\,°C, $m = 0.5$ and $d = 1$. $S$ was fitted to the cycling data of \citet{kirkaldy2024} (12 conditions: 10/25/40\,°C, mean SOC 0.15--0.925, depth 0.15--1). A physics-based form \citep{millner2010} gives the trends; a data-driven residual $r(T)$ corrects it, $S = S_\mathrm{phys}\exp(r(T))$. \Cref{tab:loco} compares the models by leaving out one test condition at a time: pure machine-learning models overfit the eleven remaining conditions, while the hybrid keeps the physical trends and is the most accurate. The calendar term comes from the literature \citep{schmalstieg2014}.
+
+\begin{table}[htbp]\centering\small
+\caption{Leave-one-condition-out RMSE of the predicted capacity-fade trajectories.}\label{tab:loco}
+\begin{tabular}{@{}lrr@{}}\toprule
+Model for $S$ & Mean (\%) & Worst (\%) \\\midrule
+Physics only & 3.78 & 6.32 \\
+Regression tree (depth 3) & 5.23 & 12.92 \\
+Gradient boosting & 5.64 & 12.30 \\
+\textbf{Hybrid: physics $\times\,\exp(r(T))$ (deployed)} & \textbf{3.52} & 6.68 \\\bottomrule
+\end{tabular}
+\end{table}
+
+On the BMS, every 0.1\,s the cycle ageing rate is $R_\mathrm{cyc} = S(T, m, d)/S_\mathrm{ref}\cdot|I|/(0.5C)$, filtered with a 60\,s time constant; $m$ and $d$ follow the current half cycle (the SOC swing since the last change between charge and discharge). The cycle part of $\Psi_A$ is $\log_2(R_\mathrm{cyc})/3$, clipped to $[0, 1]$, so the reference rate gives 0 and an eight times faster rate gives 1. The calendar rate is shown as a second part that starts at twice the reference; it does not limit the current, because limiting current does not slow calendar ageing. The accumulated damage $\sum S\,\Delta\mathrm{EFC}$ gives the model-predicted fade, which can be compared with the measured capacity SOH.
+
+The ageing model is generated from one training script into C for the BMS, Python for the simulation and MATLAB for the Simulink model, and the three versions are checked against each other.
 
 \section{Decision and alert mechanism}
 Instead of fixed alarm thresholds, the BMS limits the current in four graded states:
 \begin{description}
-  \item[NORMAL] full datasheet current;
+  \item[NORMAL] datasheet current, reduced only by the stress index and the SOP margins;
   \item[DERATE] reduced current because of high temperature, a cooling problem, a fast temperature rise or low voltage headroom;
   \item[LIMP-HOME] 25\,\% current because a sensor failed or unexplained heating was detected;
   \item[SAFE-STOP] zero current and the contactor opened: core above 60\,°C, voltage outside its limits, lost measurements, or a software fault.
 \end{description}
-The derating criteria are combined into one stress index $\Psi = \min\big(1, \Psi_\mathrm{max} + 0.25\,(\sum\Psi_i - \Psi_\mathrm{max})\big)$ and the allowed current is $I_\mathrm{datasheet}(1-\Psi)$.
 
-Two estimators feed this logic. A second Kalman filter estimates the core temperature and the cooling resistance, which reveals a failing cooling system. A thermal anomaly detector checks whether the measured surface temperature rises faster than the known heat could explain even without cooling; if so, an unknown heat source is present and the BMS goes to LIMP-HOME.
+Two estimators feed this logic. A second Kalman filter estimates the core temperature and the cooling resistance, which reveals a failing cooling system. A thermal anomaly detector checks whether the measured surface temperature rises faster than the known heat could explain even without any cooling (an ``adiabatic envelope''); if so, an unknown heat source is present and the BMS goes to LIMP-HOME. If the surface keeps warming after a SAFE-STOP although no current flows, the BMS raises a \emph{thermal event} and the dashboard tells the occupants to leave the vehicle, in the spirit of the thermal-propagation warning required by UN GTR No.\,20.
+
+\section{Cloud integration and dashboard}
+The BMS writes one telemetry line per step to its serial port (SOC, SOH, temperatures, allowed current, state, stress sub-indices) and an event line whenever its state changes. A Python gateway on a PC groups the lines into 1\,s batches and sends them over HTTPS to a PHP server with an SQLite database. The gateway authenticates with an API key and numbers each batch, so the server rejects repeated batches \citep{naseri2023}. The dashboard only monitors; all safety decisions stay on the BMS.
+
+The dashboard has two views. The \emph{overview} looks like the instrument cluster of an electric vehicle: a battery arc with SOC and estimated range, the speed, a power arc with the BMS charge and discharge limits marked on it, the state, and a battery-health card with the maximum capacity, the cycle count and the stress index with its dominant cause. The \emph{technical details} view shows every signal over time: currents and limits, temperatures, group voltage spread, the six stress sub-indices, ageing rates and damage, $k_R$, SOH, CAN error counters and the reaction times of the bench fault tests.

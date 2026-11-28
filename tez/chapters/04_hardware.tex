@@ -21,4 +21,6 @@ PC & Gateway to the cloud server \\\bottomrule
 
 \fig{bench_photo}{0.85}{The test bench.}{fig:bench}
 
-The BMS firmware is written in C at register level without a vendor library. One control step takes at most 92\,\textmu s, less than 0.1\,\% of the 100\,ms period. The relay is held closed only while the BMS actively drives it, so a crash or power loss disconnects the pack. A watchdog resets a hung controller, and a checksum of the firmware is verified at every start.
+The BMS firmware is written in C at register level without a vendor library. One control step, including the stress index and the SOH learning, takes at most 116\,\textmu s, about 0.1\,\% of the 100\,ms period. The relay is held closed only while the BMS actively drives it, so a crash or power loss disconnects the pack. A watchdog resets a hung controller, a checksum of the firmware is verified at every start, and the health record lives in two flash pages outside the checked image, so it survives firmware updates.
+
+Two practical lessons came from the bench. Blocking serial output delayed the main loop long enough to overflow the three-frame CAN receive buffer, so telemetry is sent through an interrupt-driven ring buffer. And when the SPI data line of the Arduino failed, the CAN controller of the twin was moved to a software SPI on another pin; the BMS was unaffected because it only sees the CAN bus.

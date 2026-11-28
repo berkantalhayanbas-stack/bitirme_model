@@ -1,7 +1,13 @@
 \chapter{Conclusion}\label{ch:conclusion}
 
-This thesis built a digital-twin-based BMS with cloud monitoring. A twin of a 19S12P pack, fitted to measured M50T data, feeds a BMS controller on an STM32 over CAN, and a gateway forwards the telemetry to a web dashboard. The BMS estimates the SOC with 0.28\,\% RMSE, detects unexplained heating within seconds and limits the current in four graded states. It passed 1000 randomised runs on the microcontroller, and the cloud link delivered all telemetry without loss.
+This thesis built a digital-twin-based BMS with cloud monitoring. A twin of a 19S12P pack, fitted to measured M50T data and checked against a real pack of the same design, feeds a BMS controller on an STM32 over CAN, and a gateway forwards the telemetry to a web dashboard. The BMS estimates the SOC with 0.28\,\% RMSE, learns the remaining capacity within 1.2\,\% and keeps it across restarts, detects unexplained heating within seconds and limits the current in four graded states. A stress index combines thermal, ageing, health and imbalance conditions; only the thermal share limits the driving power, while ageing limits the charge current. The BMS passed 1000 randomised runs on the microcontroller and the fault scenarios on the hardware bench, and the cloud link delivered all telemetry without loss.
 
-Compared with cloud monitoring systems such as \citet{nejakar2025}, the main step forward is control: the BMS does not only report a problem, it protects the battery, and the digital twin makes it possible to test this safely.
+Compared with cloud monitoring systems such as \citet{nejakar2025}, the main step forward is control: the BMS does not only report a problem, it protects the battery and explains why, and the digital twin makes it possible to test this safely.
 
-\paragraph{Future work.} Testing with real cells and a cell-monitoring board; capacity estimation; a learned SOC component combined with the EKF, as in the base paper; and a mobile interface.
+\paragraph{Future work.}
+\begin{itemize}
+  \item A measurement node with cell-monitoring chips, a current sensor and temperature sensors on the real pack, sending the same CAN frames as the twin; the BMS would stay unchanged, because its CAN interface is already proven with the twin, replayed data and simulation.
+  \item Calendar-ageing data for the M50T and ageing tests at different charging rates, to calibrate the ageing model and the thresholds of the stress index.
+  \item Applying the resistance scale to all branches of the cell model, which would remove the conservative bias of the resistance-based SOH.
+  \item Automotive diagnostics (UDS) and secured CAN communication (SecOC), and a learned SOC component combined with the EKF, as in the base paper.
+\end{itemize}

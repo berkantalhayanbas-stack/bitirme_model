@@ -9,7 +9,9 @@ This thesis takes the same three building blocks (digital twin, SOC estimation, 
 \section*{Contributions}
 \begin{enumerate}
   \item A BMS controller for a 19S12P pack on an STM32 microcontroller: SOC estimation with an extended Kalman filter (EKF), core-temperature estimation, detection of unexplained heating and a graded current limit (NORMAL, DERATE, LIMP-HOME, SAFE-STOP).
-  \item A digital twin of the pack on a separate microcontroller, fitted to published measurements of the M50T cell \citep{kirkaldy2024} and connected only through CAN.
+  \item A battery stress index that combines six conditions with a probabilistic OR, including an ageing rate from a hybrid physics and data model fitted to measured M50T ageing data; thermal conditions limit the power, ageing limits only the charge current.
+  \item Battery health as remaining capacity, learned on-line between rest periods, fed back to the SOC estimator and kept in flash across restarts and firmware updates.
+  \item A digital twin of the pack on a separate microcontroller, fitted to published measurements of the M50T cell \citep{kirkaldy2024}, connected only through CAN and checked against a real pack of the same design.
   \item Cloud monitoring through an HTTPS gateway and a web dashboard, with measured link quality.
   \item Verification from simulation to the hardware bench, including 1000 randomised runs on the microcontroller.
 \end{enumerate}
