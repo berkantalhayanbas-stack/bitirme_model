@@ -12,7 +12,7 @@ The twin can also be aged. For a state of health SOH it scales the capacity by S
   R/R_\mathrm{new} = 1 + 1.31\,(1-\mathrm{SOH}),
   \label{eq:agedR}
 \end{equation}
-a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds realistic sensor noise and clips its current to the limit sent by the BMS, which closes the loop. It runs at 10\,Hz on an Arduino Uno.
+a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds realistic sensor noise and clips its current to the limit sent by the BMS, which closes the loop. It runs at 10\,Hz on an Arduino Uno. \Cref{app:params} lists all parameters and their sources.
 
 \section{Real-time data acquisition}
 Every 100\,ms the twin sends the pack current, pack voltage, surface and ambient temperature and the 19 group voltages over CAN at 500\,kbit/s. Each frame carries a counter and a CRC-8 checksum (SAE J1850 polynomial \citep{sae_j1850}), so lost, repeated or corrupted frames are detected; if no valid measurement arrives for 500\,ms the BMS treats the measurement line as lost. All eleven messages are also described in a CAN database (DBC) file, so standard tools such as CAN analysers and Wireshark decode the bus directly; a test encodes 14\,000 random frames with the firmware code and checks that the DBC decodes them identically.

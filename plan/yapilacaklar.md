@@ -129,8 +129,8 @@ Tez yazımı ~2 Aralık'ta başlar. Öncelik sırası: A (güvenlik) > C (doğru
        SAFE 59,2-60,4 °C. results/mc_overview.png, mc_summary.txt. Sıradaki: UART telemetri + gateway.
 13. [x] (20 Kasım, A9 ile) PIL girdi senaryolarını (tools/pil_test/data/*_in.csv) yeni OCV'li ikizle yeniden üret.
 14. [ ] can_replay testi (mcp2515_bridge) güncel kodla.
-15. [ ] FMEA tablosu (tez eki): bugünkü arıza enjeksiyonlarının hepsi sistemli.
-16. [ ] Parametre tablosuna "kaynak / ölçüm / varsayım" sütunu (plan/parametre_tablosu.tex).
+15. [x] FMEA tablosu (tez Ek A, 2026-11-28) (tez eki): bugünkü arıza enjeksiyonlarının hepsi sistemli.
+16. [x] (tez Ek B, 2026-11-28) Parametre tablosuna "kaynak / ölçüm / varsayım" sütunu (plan/parametre_tablosu.tex).
 17. [ ] Demo videosu: 5 buton, karanlık oda, pozlama kilitli, soğutma için ECU önce resetli.
 18. [ ] Figürlerin İngilizce son hali; GitHub'a push (onayla).
 19. [ ] Tez yazımı (bulgular listesi hazır), sunum 12-14 slayt, jüri provası.

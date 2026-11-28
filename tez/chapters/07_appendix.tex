@@ -1,0 +1,81 @@
+% Ekler: A güvenlik analizi (results/safety_analysis.md'den), B model parametreleri ve kaynakları
+% (bms_ecu/bms/common/bms_config.h, stress_model.h ile aynı; biri değişirse burayı da güncelle).
+\appendix
+
+\chapter{Safety analysis}\label{app:safety}
+
+\Cref{tab:fmea} summarises, in the style of a failure mode and effects analysis (FMEA), each hazard the BMS addresses, the mechanism that detects it, the reaction and the measured detection or reaction time. It is compiled from the test results of \cref{ch:results}. It is \emph{not} a full ISO 26262 process \citep{iso26262}: there is no hazard analysis and risk assessment, no ASIL assignment and no requirement traceability. The states are NORMAL, DERATE, LIMP-HOME (25\,\% current) and SAFE-STOP (zero current, contactor open, latched until restart).
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.035\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\caption{Hazards, detection mechanisms and measured reactions.}\label{tab:fmea}\\
+\toprule
+ID & Hazard and cause & Detection and threshold & Reaction & Measured & Limitation \\\midrule
+\endfirsthead
+\toprule
+ID & Hazard and cause & Detection and threshold & Reaction & Measured & Limitation \\\midrule
+\endhead
+\bottomrule
+\endfoot
+H1 & Cell overtemperature (high load, hot ambient) & Core-temperature observer and a measurement-based bound; 45\,°C derate, 55\,°C LIMP, 60\,°C SAFE & Graded current reduction, then contactor open & SAFE at a true core of 58.0--59.2\,°C (Monte Carlo), 60\,°C on the bench & Lumped two-node model; one temperature sensor for 19 groups \\
+H2 & Unexplained heating (external heat, onset of an internal short) & Thermal anomaly detector: surface 1.5\,°C above the no-cooling envelope for 1\,s & Latched LIMP-HOME & 8.0\,s median, 11.7\,s max.\ (Monte Carlo); 8--9\,s on the bench & Slow internal heat seen only above the known-heat margin \\
+H3 & Thermal event after shutdown & In SAFE, $|I| < 2$\,A, surface above ambient and rising $>$ 1\,°C/min for 1\,s & Latched warning ``leave the vehicle'' & 1.0\,s after SAFE on the bench; 90.8\,s without anomaly (simulation) & 1\,W per cell not detected; warning only on telemetry, not in the CAN cause byte \\
+H4 & Loss of cooling (cooling resistance $\times$4) & Online cooling-resistance estimate; alarm above 18\,K/W, off below 15\,K/W & DERATE & 105\,s on the bench; detected in 48\,\% of Monte Carlo runs (median 138\,s) & Needs heat flow to be observable; undetected runs stayed safe \\
+H5 & Wrong temperature reading (open, short, stuck, noise) & Range, frozen-value and rate checks & Latched LIMP-HOME & Same step (Monte Carlo); 1\,s on the bench & A 3\,°C jump is not caught (noise trade-off) \\
+H6 & Wrong SOC from a current-sensor offset & Zero-current check at start-up (contactor open 1\,s) and EKF offset state; $|b| > 3$\,A & LIMP-HOME; offset compensated & 0.9\,s for $|b| \ge 4$\,A & Drift during driving is seen only by the slow EKF state \\
+H7 & Cell over-discharge (high load at low SOC, weak group) & SOP limit on the lowest group voltage; $V_\mathrm{min} < 2.50$\,V for 1\,s & Current limited; SAFE as last layer & $V_\mathrm{min} \ge 2.8$\,V in all 25 sensitivity cases & Instantaneous SOP, no prediction horizon \\
+H8 & Cell overcharge (charging near full, regeneration) & SOP limit on the highest group voltage; $V_\mathrm{max} > 4.25$\,V for 1\,s & Charge current limited (DERATE); SAFE & $V_\mathrm{max} \le 4.20$\,V in all sensitivity cases; DERATE in 1\,s on the bench & As H7 \\
+H9 & Decisions on stale data (line broken, sender silent) & CAN timeout on the measurement frames; 250\,ms fault, 500\,ms SAFE & Latched SAFE-STOP & 1\,s on the bench & A lone node stays error-passive, no bus-off \\
+H10 & Corrupted or repeated data (bit errors, frozen sender) & CRC-8 SAE J1850 including the ID, 4-bit counter & Frame rejected; 4 losses in a row $\rightarrow$ SAFE & Frozen counter: SAFE 507\,ms after the last valid frame & Integrity only, no authentication (no SecOC) \\
+H11 & BMS stops running (software hang) & Independent watchdog ($\approx$100\,ms), reset cause read at start & Reset, latched SAFE-STOP & 2\,s on the bench & No external window watchdog \\
+H12 & Corrupt firmware & Flash CRC checked against a stored reference at start & SAFE-STOP at start & Every image without a reference stayed in SAFE & Integrity only, no secure boot \\
+H13 & Current above the allowed limit (inverter ignores it) & Hard limits of H1, H7, H8 & Contactor open & -- & No plausibility check of measured vs allowed current; no contactor-weld or pre-charge supervision \\
+\end{longtable}
+}
+
+The graded response (H1, H2, H4, H7, H8) limits the current before the pack is disconnected, because opening the contactor while driving can be more hazardous than the cause \citep{lelie2018}. The cases cover the fault classes of BMS testing \citep{barreras2016}: functional limits (H1, H4, H7, H8), sensor faults (H5, H6), interface faults (H9, H10) and system faults (H11, H12). Insulation monitoring, a redundant cell-voltage path, pre-charge and contactor-weld detection and cybersecurity are out of scope.
+
+\chapter{Model parameters}\label{app:params}
+
+\Cref{tab:params,tab:ageparams} list the parameters of the twin and the BMS model and where each comes from: \emph{datasheet} \citep{lgm50t}, \emph{measured data} (fitted in this work to the published M50T measurements \citep{kirkaldy2024,kirkaldy2024data}), \emph{literature} (taken from another study) or \emph{assumed} (chosen by design and checked in the sensitivity study of \cref{ch:results}). Twin and BMS use the same values unless the BMS estimates them online ($k_R$, capacity, cooling resistance).
+
+\begin{table}[htbp]\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Cell, thermal and pack parameters (LG INR21700 M50T, 25\,°C).}\label{tab:params}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Parameter & Symbol & Value & Type & Derivation \\\midrule
+Capacity & $Q$ & 4.85\,Ah & datasheet & minimum rating; C/10 mean 4.857\,Ah in \citep{kirkaldy2024} \\
+Charge end / design end voltage & -- & 4.20 / 2.80\,V & datasheet & cut-off 2.5\,V; 2.8\,V is a pack design limit \\
+Max.\ discharge / charge current & -- & 1.5C / 0.7C & datasheet & 0.5C discharge below 10\,°C, 0.3C charge below 25\,°C \\
+Open-circuit voltage & $U_\mathrm{OCV}$ & 23-point table & measured data & GITT tests; 17.0\,mV error on cells not used for fitting \\
+Ohmic resistance & $R_0$ & 26.4\,m$\Omega$ & measured data & 0.1\,s resistance at 52\,\% SOC, new cells \\
+RC branch 1 & $R_1$, $\tau_1$ & 9.3\,m$\Omega$, 10\,s & measured data & 10\,s minus 0.1\,s resistance \\
+RC branch 2 & $R_2$, $\tau_2$ & 12\,m$\Omega$, 180\,s & assumed & slow diffusion branch; RC choice changes RMSE by $<$ 2\,mV \\
+Activation energies & $E_{a,R_0}$, $E_{a,R_1}$, $E_{a,R_2}$ & 6.2, 17.5, 14.3\,kJ/mol & measured data & 8 cells, 15--40\,°C, 5\,A steps \\
+Resistance growth with ageing & $\beta$ & 1.31 & measured data & $R/R_\mathrm{new} = 1 + \beta(1-\mathrm{SOH})$, 40 cells, 224 tests \\
+Core / surface heat capacity & $C_c$, $C_s$ & 64 / 5\,J/K & literature & $m c_p$ with $c_p \approx 1000$\,J/(kg\,K) \citep{lin2014} \\
+Core--surface resistance & $R_c$ & 1.8\,K/W & literature & scaled from \citep{lin2014} \\
+Surface--ambient resistance & $R_u$ & 9\,K/W & assumed & natural convection in the pack; $\times$4 for a cooling fault \\
+Pack & -- & 19S12P & specification & 58.2\,Ah, $\approx$\,4\,kWh, 87.3\,A / 40.7\,A \\
+Group spread (twin) & -- & $\pm$1.2\,\% SOC, weak group & assumed & weak group $-5$\,\% capacity, $+15$\,\% resistance; real pack spread 20\,mV \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Ageing and BMS design parameters.}\label{tab:ageparams}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Parameter & Value & Type & Meaning \\\midrule
+Cycle fade law $a$, $z$ & $2.86\cdot10^{-3}$, 0.503 & measured data & fade $= a(\sum S\,\Delta\mathrm{EFC})^z$, hybrid model, 12 conditions \\
+Stress factor $S(T, m, d)$ & physics $\times \exp(r(T))$ & measured data & LOCO RMSE 3.52\,\% mean, 6.68\,\% worst \\
+Calendar fade & $\alpha(V, T)\,t^{0.75}$ & literature & \citep{schmalstieg2014}, NMC; not calibrated on the M50T \\
+$\Psi_A$ range & 1$\times$ $\rightarrow$ 8$\times$, floor 0.3C & assumed & reference rate 0.5C, 25\,°C, mean SOC 0.5, full depth \\
+$\Psi_T$, $\Psi_{\dot T}$ ranges & 45 $\rightarrow$ 55\,°C, 3 $\rightarrow$ 10\,°C/min & assumed & below the 60\,°C hard limit \\
+$\Psi_H$, $\Psi_B$ ranges & SOH 90 $\rightarrow$ 70\,\%, 50 $\rightarrow$ 150\,mV & assumed & display only; 80\,\% SOH as end of life \\
+Cooling alarm & 18 / 15\,K/W & assumed & twice the nominal $R_u$, with hysteresis \\
+Capacity learning & rest 20\,min, $|\Delta\mathrm{SOC}| \ge 0.3$ & assumed & relaxation $<$ 0.3\,mV after 20\,min; weight $w/(n+w)$, $n \le 5$ \\
+Hard limits & 4.25 / 2.50\,V, 60\,°C, 500\,ms & datasheet, design & SAFE-STOP after 1\,s (voltage, temperature) or timeout \\\bottomrule
+\end{tabularx}
+\end{table}
