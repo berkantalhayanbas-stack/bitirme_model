@@ -48,7 +48,7 @@ The graded response (H1, H2, H4, H7, H8) limits the current before the pack is d
 Parameter & Symbol & Value & Type & Derivation \\\midrule
 Capacity & $Q$ & 4.85\,Ah & datasheet & minimum rating; C/10 mean 4.857\,Ah in \citep{kirkaldy2024} \\
 Charge end / design end voltage & -- & 4.20 / 2.80\,V & datasheet & cut-off 2.5\,V; 2.8\,V is a pack design limit \\
-Max.\ discharge / charge current & -- & 1.5C / 0.7C & datasheet & 0.5C discharge below 10\,°C, 0.3C charge below 25\,°C \\
+Max.\ discharge / charge current & -- & 1.5C / 0.7C & datasheet & continuous ratings for 25--55\,°C; 0.5C discharge below 10\,°C, 3C at 10--25\,°C (not used), 0.3C charge below 25\,°C \\
 Open-circuit voltage & $U_\mathrm{OCV}$ & 23-point table & measured data & GITT tests; 17.0\,mV error on cells not used for fitting \\
 Ohmic resistance & $R_0$ & 26.4\,m$\Omega$ & measured data & 0.1\,s resistance at 52\,\% SOC, new cells \\
 RC branch 1 & $R_1$, $\tau_1$ & 9.3\,m$\Omega$, 10\,s & measured data & 10\,s minus 0.1\,s resistance \\
@@ -79,3 +79,5 @@ Capacity learning & rest 20\,min, $|\Delta\mathrm{SOC}| \ge 0.3$ & assumed & rel
 Hard limits & 4.25 / 2.50\,V, 60\,°C, 500\,ms & datasheet, design & SAFE-STOP after 1\,s (voltage, temperature) or timeout \\\bottomrule
 \end{tabularx}
 \end{table}
+
+Three datasheet values serve as independent checks of the fitted parameters \citep{lgm50t}. The discharge limit uses the 25--55\,°C rating (1.5C) rather than the 3C rating for 10--25\,°C, because the pack operates mostly above 25\,°C and a single conservative limit avoids a step in the allowed current at 25\,°C. The datasheet gives an AC impedance of at most 25\,m$\Omega$ at 1\,kHz; the fitted $R_0 = 26.4$\,m$\Omega$ is a 0.1\,s pulse resistance, which also contains a small part of the charge-transfer response and is therefore expected to be slightly higher. The datasheet guarantees at least 80\,\% of the initial energy after 300 cycles at 0.33C and 25\,°C; the cycle fade law of \cref{tab:ageparams} predicts about 9\,\% capacity loss for 300 full cycles at 25\,°C (mean SOC 0.5, $S = 3.36$), which is within that guarantee.

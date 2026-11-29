@@ -20,3 +20,6 @@ __pycache__/
 
 # tez: Overleaf zip (make_overleaf_zip.py)
 tez/build/
+
+# LG M50T datasheet (CONFIDENTIAL ibareli): yalnız yerelde, depoya koyma
+veri/LG_INR21700_M50T_datasheet.pdf
