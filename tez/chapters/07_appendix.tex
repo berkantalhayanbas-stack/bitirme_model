@@ -68,7 +68,7 @@ Group spread (twin) & -- & $\pm$1.2\,\% SOC, weak group & assumed & weak group $
 \caption{Ageing and BMS design parameters.}\label{tab:ageparams}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
 Parameter & Value & Type & Meaning \\\midrule
-Cycle fade law $a$, $z$ & $2.86\cdot10^{-3}$, 0.503 & measured data & fade $= a(\sum S\,\Delta\mathrm{EFC})^z$, hybrid model, 12 conditions \\
+Cycle fade law $a$, $z$ & $5.25\cdot10^{-3}$, 0.503 & measured data & fade $= a(\sum S\,\Delta\mathrm{EFC})^z$ with $S = 1$ at the reference, hybrid model, 12 conditions \\
 Stress factor $S(T, m, d)$ & physics $\times \exp(r(T))$ & measured data & LOCO RMSE 3.52\,\% mean, 6.68\,\% worst \\
 Calendar fade & $\alpha(V, T)\,t^{0.75}$ & literature & \citep{schmalstieg2014}, NMC; not calibrated on the M50T \\
 $\Psi_A$ range & 1$\times$ $\rightarrow$ 8$\times$, floor 0.3C & assumed & reference rate 0.5C, 25\,°C, mean SOC 0.5, full depth \\
@@ -80,4 +80,4 @@ Hard limits & 4.25 / 2.50\,V, 60\,°C, 500\,ms & datasheet, design & SAFE-STOP a
 \end{tabularx}
 \end{table}
 
-Three datasheet values serve as independent checks of the fitted parameters \citep{lgm50t}. The discharge limit uses the 25--55\,°C rating (1.5C) rather than the 3C rating for 10--25\,°C, because the pack operates mostly above 25\,°C and a single conservative limit avoids a step in the allowed current at 25\,°C. The datasheet gives an AC impedance of at most 25\,m$\Omega$ at 1\,kHz; the fitted $R_0 = 26.4$\,m$\Omega$ is a 0.1\,s pulse resistance, which also contains a small part of the charge-transfer response and is therefore expected to be slightly higher. The datasheet guarantees at least 80\,\% of the initial energy after 300 cycles at 0.33C and 25\,°C; the cycle fade law of \cref{tab:ageparams} predicts about 9\,\% capacity loss for 300 full cycles at 25\,°C (mean SOC 0.5, $S = 3.36$), which is within that guarantee.
+Three datasheet values serve as independent checks of the fitted parameters \citep{lgm50t}. The discharge limit uses the 25--55\,°C rating (1.5C) rather than the 3C rating for 10--25\,°C, because the pack operates mostly above 25\,°C and a single conservative limit avoids a step in the allowed current at 25\,°C. The datasheet gives an AC impedance of at most 25\,m$\Omega$ at 1\,kHz; the fitted $R_0 = 26.4$\,m$\Omega$ is a 0.1\,s pulse resistance, which also contains a small part of the charge-transfer response and is therefore expected to be slightly higher. The datasheet guarantees at least 80\,\% of the initial energy after 300 cycles at 0.33C and 25\,°C; the cycle fade law of \cref{tab:ageparams} predicts about 9\,\% capacity loss for 300 full cycles at 25\,°C (mean SOC 0.5, $S = 1$), which is within that guarantee.
