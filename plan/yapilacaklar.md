@@ -142,6 +142,8 @@ Tez yazımı ~2 Aralık'ta başlar. Öncelik sırası: A (güvenlik) > C (doğru
 - **Far LED'leri.** Kısa farda 8 sarı LED (ULN OUT1). Seçenek: 8 LED daha, tercihen uzun fara (OUT2, Nucleo D8; yazılım zaten sürüyor, izin >= %70'te yanar) -> tam / kısıtlı / SAFE üç kademe. Her LED'e ayrı direnç (sarı 150-220 Ω), eksi bacaklar tek sırada OUT'a, GND'ye değmez. USB ile toplam ~16 LED'e kadar; 20+ için ayrı 5V adaptör (GND ortak).
 - **Panel görsel cilası (2026-11-30; ilk tur yapıldı 2026-12-04: `?demo=1` kayıttan oynatma, koyu araç teması, durum bandı, araç çizimi + far/kontaktör, uyarı lambaları, yumuşak geçiş, tablet düzeni; kalan: hostinge yükleme (kullanıcı), tez/sunum görüntüleri).** Önce `?demo=1` kayıttan oynatma modu (savunmada donanım çökerse; tezgâhsız geliştirme), sonra Overview: koyu araç ekranı teması, tam genişlik durum bandı (tez durum renkleri, değişimde parlama), üstten araç SVG + kontaktör / kısa-uzun far simgeleri (gerçek PWM), SOC ve hız yumuşak geçiş; Technical details yalnız temaya uyar. Görsel hedef: CSS Electronics webCAN ve "Vibe Code a Car Dashboard" videosu (analiz bu tarihte). Buluttan komut yolu (cmd.php, 0x301) YOK: bulut tek yönlü kalır. Bitince tez/sunum panel görüntüleri yeniden çekilir. Gösterge paneli = PC + tablet (CrowPanel 7" ESP32 ekranı 2026-12-04 iptal); cilada tablet yatay düzeni (dokunmatik, ~1024-1280 px) de hedef.
 
+- **Simulink öğrenme + temiz model (2026-12-04).** Plan ve Seviye 1 anlatımı `plan/simulink_ogrenme.md`. Kullanıcı Seviye 1'i kurup Scope sonucunu gönderecek. Ayrıca bekleyen: tez/sunum panel görüntülerinin yeniden çekilmesi (`dashboard_overview.png`, `dashboard_technical.png`).
+
 ## Alınacaklar
 Uno'da boş kalanlar: A0 (pot artık kullanılmıyor), D6-D9, I2C (LCD ile ortak).
 
