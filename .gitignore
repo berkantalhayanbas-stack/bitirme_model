@@ -23,3 +23,6 @@ tez/build/
 
 # LG M50T datasheet (CONFIDENTIAL ibareli): yalnız yerelde, depoya koyma
 veri/LG_INR21700_M50T_datasheet.pdf
+
+# Literatür PDF'leri (yayıncı telifi, ~19 MB): yalnız yerelde
+makaleler/*.pdf

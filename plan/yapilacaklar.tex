@@ -169,20 +169,20 @@ Parçalara 4. haftaya kadar ihtiyaç yok, ama siparişi şimdi vermek gecikme ri
 
 \subsection*{3b. Güvenli karar mekanizması}
 \begin{gorev}
-  \item Durum makinesi (MATLAB Function, \texttt{switch-case}):
+  \item[$\boxtimes$] Durum makinesi (MATLAB Function, \texttt{switch-case}):
   \begin{itemize}[leftmargin=1.2em,itemsep=0pt]
     \item \textbf{NORMAL}: $I_\text{allow}=I_\text{nom}$
     \item \textbf{DERATE}: $I_\text{allow}=I_\text{nom}(1-\Psi_\text{stress})$, rampalı geçiş; $\Psi_\text{stress}$ çok kriterli: $\hat T_\text{core}$, $V_\text{cell,min}$, SOC, $\hat R_u$ alarmı, SOH, sensör bayrakları ve veri sayfasının sıcaklığa bağlı akım sınırları
     \item \textbf{LIMP-HOME}: $I_\text{allow}=I_\text{min}$ (lamba \%25, asla sönmez)
     \item \textbf{SAFE-STOP}: $I_\text{allow}=0$; $T>60$\,°C, $V_\text{cell}>4.25$ V, $V_\text{cell}<2.7$ V veya CAN zaman aşımı. Kilitlenir, sadece reset ile çıkılır.
   \end{itemize}
-  \cikti{\texttt{decision\_logic.m} ve tez için durum diyagramı}
-  \item Her geçişe histerezis ve süre filtresi ekle (örn. 40\,°C'de gir, 37\,°C'de 5 s bekleyerek çık).
-  \kabul{Sınır değerin etrafında salınan girdide durum titreşmiyor}
-  \item \artı Test matrisi: her durum geçişi için bir test senaryosu, beklenen sonuç ve gerçekleşen sonuç (basit FMEA tablosu).
-  \kabul{Tüm geçişler en az bir testle kapsanıyor; tüm testler geçiyor}
-  \item Kapalı çevrim simülasyonu: ikiz $\rightarrow$ sensör $\rightarrow$ EKF/ML $\rightarrow$ karar $\rightarrow$ akım sınırı $\rightarrow$ ikiz.
-  \kabul{Soğutma arızasında $T_\text{core}$ derating sayesinde 55\,°C altında kalıyor; derating olmadan aşıyor (karşılaştırmalı grafik)}
+  \cikti{\texttt{decision\_logic.m} (Python: \texttt{decision.py}); gerilim için eşik yerine akım sınırı (SOP); SAFE-STOP alçak gerilim 2,5 V/1 s}
+  \item[$\boxtimes$] Her geçişe histerezis ve süre filtresi ekle (örn. 40\,°C'de gir, 37\,°C'de 5 s bekleyerek çık).
+  \kabul{Sınır değerin etrafında salınan girdide durum titreşmiyor (sağlandı: 45\,°C'de gürültülü salınımda 2 geçiş)}
+  \item[$\boxtimes$] \artı Test matrisi: her durum geçişi için bir test senaryosu, beklenen sonuç ve gerçekleşen sonuç (basit FMEA tablosu).
+  \kabul{Tüm geçişler en az bir testle kapsanıyor; tüm testler geçiyor (sağlandı: 12 birim + 9 kapalı çevrim testi PASS)}
+  \item[$\boxtimes$] Kapalı çevrim simülasyonu: ikiz $\rightarrow$ sensör $\rightarrow$ EKF/ML $\rightarrow$ karar $\rightarrow$ akım sınırı $\rightarrow$ ikiz.
+  \kabul{Soğutma arızasında $T_\text{core}$ derating sayesinde 55\,°C altında kalıyor; derating olmadan aşıyor (sağlandı: 55,1 $\rightarrow$ 48,8\,°C)}
 \end{gorev}
 
 % =====================================================================
@@ -190,15 +190,15 @@ Parçalara 4. haftaya kadar ihtiyaç yok, ama siparişi şimdi vermek gecikme ri
 \begin{faz}{Hedef 2 + algoritmaların karta taşınması}{iki kart CAN'da konuşuyor}
 \end{faz}
 \begin{gorev}
-  \item \texttt{firmware/common/}: \texttt{ekf.c}, \texttt{thermal\_obs.c}, \texttt{stress\_tree.c}, \texttt{decision.c}, \texttt{bms\_can.c}. \texttt{float32}, dinamik bellek yok, platformdan bağımsız.
-  \item \textbf{SIL testi (kart gerekmez):} ortak C kodunu PC'de derle, MATLAB'ın ürettiği girdi CSV'sini işlet, çıktıyı MATLAB ile karşılaştır.
-  \kabul{SOC farkı $<0.05$ puan, durum geçişleri birebir aynı}
-  \item CAN protokolü (DBC dosyası):
+  \item[$\boxtimes$] \texttt{firmware/common/}: \texttt{bms\_algo.c} (EKF, gözlemci, teşhis, direnç, karar), \texttt{soh\_tree.c}, \texttt{bms\_can.c}. 7,4 KB flash, 232 B RAM. \texttt{float32}, dinamik bellek yok, platformdan bağımsız.
+  \item[$\boxtimes$] \textbf{SIL testi (kart gerekmez):} ortak C kodunu PC'de derle, MATLAB'ın ürettiği girdi CSV'sini işlet, çıktıyı MATLAB ile karşılaştır.
+  \kabul{SOC farkı $<0.05$ puan, durum geçişleri birebir aynı (Python ile sağlandı: 0,0011 puan; Simulink: \texttt{test\_sil.m})}
+  \item[$\boxtimes$] CAN protokolü (DBC dosyası; 0x102 eklendi: $V_\text{min}$, $V_\text{max}$, $T_\text{amb}$; 0x202 durum mesajı):
   0x101 Emülatör$\rightarrow$ECU ($V$, $I$, $T_\text{surf}$, $V_\text{zayıf}$),
   0x201 ECU$\rightarrow$Emülatör (SOC, $\hat T_\text{core}$, $\Psi$, $I_\text{allow}$, durum),
   0x301 komut/hata enjeksiyonu. Her mesajda 4 bitlik \emph{alive counter} ve CRC-8 (SAE J1850).
   \cikti{\texttt{bms.dbc} ve \texttt{bms\_can.c} kodlama/çözme fonksiyonları}
-  \item \artı Zaman aşımı izleyici: 0x101 mesajı 50 ms gelmezse hata, 100 ms gelmezse SAFE-STOP.
+  \item[$\boxtimes$] \artı Zaman aşımı izleyici: periyot 100 ms olduğu için revize edildi: 250 ms (2 kayıp) hata, 500 ms (5 kayıp) SAFE-STOP; tek kayıp çerçeve aracı durdurmaz. 13 C birim testi + cantools çapraz kontrolü PASS.
   \item \donanim ECU: CubeIDE proje iskeleti (CAN, TIM PWM 1 kHz, UART, DWT sayacı).
   \item \donanim Emülatör: Arduino Uno + MCP2515 (CAN kütüphanesi, A0 pedal, buton kesmeleri, UART). \textbf{MCP2515 modülündeki kristali kontrol et (genelde 8 MHz) ve kütüphanede aynısını seç; yanlış seçilirse CAN hiç çalışmaz.}
   \item \donanim Önce her iki düğümü kendi geri döngü (loopback) modunda ayrı ayrı test et (STM32 CAN ve MCP2515'te var; ikinci düğüm olmadan ACK alınamaz), sonra iki düğümü hatta bağla; CAN-H ile CAN-L arası $\approx60$ $\Omega$ ölçülmeli.
@@ -235,6 +235,16 @@ Parçalara 4. haftaya kadar ihtiyaç yok, ama siparişi şimdi vermek gecikme ri
 \end{gorev}
 
 % =====================================================================
+\section{Cilalama (ana kısım bittikten sonra)}
+Ana akış tamamlanınca, zaman kalırsa sırayla:
+\begin{gorev}
+  \item \artı Bağımsız donanım koruması: düzeltilmiş M50T analog OV/UV devresinin bir kanalı (\texttt{donanim/m50t\_cell\_monitor.cir}); Arduino PWM+RC ile emüle edilen hücre gerilimini izler, STM32'den bağımsız olarak lamba MOSFET'ini keser (iki katmanlı güvenlik). Parça: LM393/LM339.
+  \item İşletim modları (Standby / Drive / Charge) ve ön şarj (precharge) zaman aşımı arızası; demoda kontaktör LED'i (MathWorks BMS referans projesindeki yapı).
+  \item Arıza tablosu (ID, eşik, TimeToFail, TimeToPass, Sticky) tez/FMEA belgesi için.
+  \item Pasif dengeleme: ikizdeki zayıf grup + gerilim tabanlı algoritma (10 mV ölü bant, sadece şarj/beklemede).
+\end{gorev}
+
+% =====================================================================
 \section{Başarı ölçütleri (KPI)}
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
@@ -250,7 +260,7 @@ ML SOH doğruluğu & RMSE $<\%3.5$ & Leave-one-condition-out (gerçek veri) \\
 C ile MATLAB farkı (SIL) & SOC $<0.05$ puan & PC'de derlenmiş C \\
 ECU döngü süresi & $<1$ ms (hedef 200\,$\mu$s) & DWT sayacı \\
 CAN güvenilirliği & 0 kayıp / 10 dk & Firmware sayaçları + TEC = REC = 0 \\
-CAN zaman aşımı tepkisi & $<100$ ms $\rightarrow$ SAFE-STOP & Kablo çekme testi \\
+CAN zaman aşımı tepkisi & $\le 500$ ms $\rightarrow$ SAFE-STOP (revize) & Kablo çekme testi \\
 Limp-home tabanı & Duty $\ge\%25$ & Isıl stres testi \\
 Derating etkisi & $T_\text{core}<55$\,°C & Kapalı çevrim, derating var/yok \\
 \bottomrule
@@ -326,7 +336,7 @@ Xiong vd. (2019) & Gerçek BMS verisiyle sağlık prognozu, gömülü kısıtlar
 $\boxtimes$ Faz 0: Simulink paketi çalıştı, parçalar sipariş edildi &
 $\boxtimes$ H1: 6 senaryo ve yaşlanma modeli \\
 $\boxtimes$ H2: Kestirim karşılaştırma tablosu &
-$\square$ H3: Kapalı çevrimde derating \\
+$\boxtimes$ H3: Kapalı çevrimde derating \\
 $\square$ H4: SIL geçti, CAN 0 kayıp &
 $\square$ H5: Canlı demo ve video \\
 $\square$ H6: Tez teslim, sunum provası & \\
