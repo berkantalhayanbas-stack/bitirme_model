@@ -26,3 +26,7 @@ veri/LG_INR21700_M50T_datasheet.pdf
 
 # Literatür PDF'leri (yayıncı telifi, ~19 MB): yalnız yerelde
 makaleler/*.pdf
+
+# simulink_ogren: Simulink önbelleği ve şekil ara çıktısı (build_bms_v2 / export_bms_v2_figures yeniden üretir)
+simulink_ogren/slprj/
+simulink_ogren/figures/svg_raw/
