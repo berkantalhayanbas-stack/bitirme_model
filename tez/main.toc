@@ -1,0 +1,38 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Abstract}{i}{chapter*.1}%
+\contentsline {chapter}{Özet}{ii}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Background}{3}{chapter.2}%
+\contentsline {paragraph}{SOC estimation.}{3}{section*.6}%
+\contentsline {paragraph}{Ageing and state of health.}{3}{section*.7}%
+\contentsline {paragraph}{Thermal behaviour.}{3}{section*.8}%
+\contentsline {paragraph}{Digital twins and cloud BMS.}{3}{section*.9}%
+\contentsline {paragraph}{Hardware-in-the-loop testing.}{3}{section*.10}%
+\contentsline {chapter}{\numberline {3}Methodology}{4}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Digital twin of the pack}{4}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Real-time data acquisition}{5}{section.3.2}%
+\contentsline {section}{\numberline {3.3}SOC estimation}{5}{section.3.3}%
+\contentsline {section}{\numberline {3.4}State of health}{5}{section.3.4}%
+\contentsline {paragraph}{Capacity.}{5}{section*.12}%
+\contentsline {paragraph}{Resistance.}{6}{section*.13}%
+\contentsline {paragraph}{Persistence.}{6}{section*.14}%
+\contentsline {section}{\numberline {3.5}Battery stress index}{6}{section.3.5}%
+\contentsline {paragraph}{Ageing-rate model.}{7}{section*.16}%
+\contentsline {section}{\numberline {3.6}Decision and alert mechanism}{8}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Cloud integration and dashboard}{8}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Hardware setup}{9}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Results and discussion}{11}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Model accuracy}{11}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Real pack compared with the twin}{11}{section.5.2}%
+\contentsline {section}{\numberline {5.3}SOC estimation accuracy}{12}{section.5.3}%
+\contentsline {section}{\numberline {5.4}State-of-health learning}{14}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Stress index in closed loop}{15}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Fault detection and safety}{16}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Cloud synchronisation}{18}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Dashboard}{19}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Comparison with the base paper}{19}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Limitations}{19}{section.5.10}%
+\contentsline {chapter}{\numberline {6}Conclusion}{22}{chapter.6}%
+\contentsline {paragraph}{Future work.}{22}{section*.39}%
+\contentsline {chapter}{\numberline {A}Safety analysis}{26}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Model parameters}{28}{appendix.B}%

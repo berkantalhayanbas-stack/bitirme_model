@@ -1,0 +1,196 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Feng et~al.(2018)Feng, Ouyang, Liu, Lu, Xia, and He]{feng2018}
+Xuning Feng, Minggao Ouyang, Xiang Liu, Languang Lu, Yong Xia, and Xiangming
+  He.
+\newblock {Thermal runaway mechanism of lithium ion battery for electric
+  vehicles: A review}.
+\newblock \emph{Energy Storage Materials}, 10:\penalty0 246--267, 2018.
+\newblock \doi{10.1016/j.ensm.2017.05.013}.
+
+\bibitem[Li et~al.(2020)Li, Rentemeister, Badeda, Jöst, Schulte, and
+  Sauer]{li2020}
+Weihan Li, Monika Rentemeister, Julia Badeda, Dominik Jöst, Dominik Schulte,
+  and Dirk~Uwe Sauer.
+\newblock {Digital twin for battery systems: Cloud battery management system
+  with online state-of-charge and state-of-health estimation}.
+\newblock \emph{Journal of Energy Storage}, 30:\penalty0 101557, 2020.
+\newblock \doi{10.1016/j.est.2020.101557}.
+
+\bibitem[Nejakar et~al.(2025)Nejakar, Nejakar, A., and M.]{nejakar2025}
+Santosh~Y. Nejakar, Radhika~Y. Nejakar, Raganna A., and Devanathan M.
+\newblock {Cloud-Integrated Digital Twin for Intelligent Battery Monitoring and
+  SOC Prediction}.
+\newblock In \emph{2025 IEEE 4th International Conference on Technology,
+  Engineering, Management for Societal impact using Marketing, Entrepreneurship
+  and Talent (TEMSMET)}, pages 1--5, 2025.
+\newblock \doi{10.1109/TEMSMET65536.2025.11467356}.
+
+\bibitem[Kirkaldy et~al.(2024{\natexlab{a}})Kirkaldy, Samieian, Offer,
+  Marinescu, and Patel]{kirkaldy2024}
+Niall Kirkaldy, Mohammad~A. Samieian, Gregory~J. Offer, Monica Marinescu, and
+  Yatish Patel.
+\newblock {Lithium-ion battery degradation: Comprehensive cycle ageing data and
+  analysis for commercial 21700 cells}.
+\newblock \emph{Journal of Power Sources}, 603:\penalty0 234185,
+  2024{\natexlab{a}}.
+\newblock \doi{10.1016/j.jpowsour.2024.234185}.
+
+\bibitem[Plett(2004{\natexlab{a}})]{plett2004ekf}
+Gregory~L. Plett.
+\newblock {Extended Kalman filtering for battery management systems of
+  LiPB-based HEV battery packs: Part 3. State and parameter estimation}.
+\newblock \emph{Journal of Power Sources}, 134\penalty0 (2):\penalty0 277--292,
+  2004{\natexlab{a}}.
+\newblock \doi{10.1016/j.jpowsour.2004.02.033}.
+
+\bibitem[Plett(2015)]{plett2015}
+Gregory~L. Plett.
+\newblock \emph{{Battery Management Systems, Volume I: Battery Modeling}}.
+\newblock Artech House, Boston, 2015.
+
+\bibitem[Zhao et~al.(2017)Zhao, Duncan, and Howey]{zhao2017}
+Shi Zhao, Stephen~R. Duncan, and David~A. Howey.
+\newblock {Observability Analysis and State Estimation of Lithium-Ion Batteries
+  in the Presence of Sensor Biases}.
+\newblock \emph{IEEE Transactions on Control Systems Technology}, 25\penalty0
+  (1):\penalty0 326--333, 2017.
+\newblock \doi{10.1109/tcst.2016.2542115}.
+
+\bibitem[Schmalstieg et~al.(2014)Schmalstieg, Käbitz, Ecker, and
+  Sauer]{schmalstieg2014}
+Johannes Schmalstieg, Stefan Käbitz, Madeleine Ecker, and Dirk~Uwe Sauer.
+\newblock {A holistic aging model for Li(NiMnCo)O2 based 18650 lithium-ion
+  batteries}.
+\newblock \emph{Journal of Power Sources}, 257:\penalty0 325--334, 2014.
+\newblock \doi{10.1016/j.jpowsour.2014.02.012}.
+
+\bibitem[Birkl et~al.(2017)Birkl, Roberts, McTurk, Bruce, and Howey]{birkl2017}
+Christoph~R. Birkl, Matthew~R. Roberts, Euan McTurk, Peter~G. Bruce, and
+  David~A. Howey.
+\newblock {Degradation diagnostics for lithium ion cells}.
+\newblock \emph{Journal of Power Sources}, 341:\penalty0 373--386, 2017.
+\newblock \doi{10.1016/j.jpowsour.2016.12.011}.
+
+\bibitem[Millner(2010)]{millner2010}
+Alan Millner.
+\newblock {Modeling Lithium Ion battery degradation in electric vehicles}.
+\newblock In \emph{2010 IEEE Conference on Innovative Technologies for an
+  Efficient and Reliable Electricity Supply}, pages 349--356, 2010.
+\newblock \doi{10.1109/citres.2010.5619782}.
+
+\bibitem[Bernardi et~al.(1985)Bernardi, Pawlikowski, and Newman]{bernardi1985}
+D.~Bernardi, E.~Pawlikowski, and J.~Newman.
+\newblock {A General Energy Balance for Battery Systems}.
+\newblock \emph{Journal of The Electrochemical Society}, 132\penalty0
+  (1):\penalty0 5--12, 1985.
+\newblock \doi{10.1149/1.2113792}.
+
+\bibitem[Lin et~al.(2014)Lin, Perez, Mohan, Siegel, Stefanopoulou, Ding, and
+  Castanier]{lin2014}
+Xinfan Lin, Hector~E. Perez, Shankar Mohan, Jason~B. Siegel, Anna~G.
+  Stefanopoulou, Yi~Ding, and Matthew~P. Castanier.
+\newblock {A lumped-parameter electro-thermal model for cylindrical batteries}.
+\newblock \emph{Journal of Power Sources}, 257:\penalty0 1--11, 2014.
+\newblock \doi{10.1016/j.jpowsour.2014.01.097}.
+
+\bibitem[Naseri et~al.(2023)Naseri, Kazemi, Larsen, Arefi, and
+  Schaltz]{naseri2023}
+Farshid Naseri, Zahra Kazemi, Peter~Gorm Larsen, Mohammad~Mehdi Arefi, and Erik
+  Schaltz.
+\newblock {Cyber-Physical Cloud Battery Management Systems: Review of Security
+  Aspects}.
+\newblock \emph{Batteries}, 9\penalty0 (7):\penalty0 382, 2023.
+\newblock \doi{10.3390/batteries9070382}.
+
+\bibitem[Barreras et~al.(2016)Barreras, Fleischer, Christensen, Swierczynski,
+  Schaltz, Andreasen, and Sauer]{barreras2016}
+Jorge~Varela Barreras, Christian Fleischer, Andreas~Elkjaer Christensen, Maciej
+  Swierczynski, Erik Schaltz, Soren~Juhl Andreasen, and Dirk~Uwe Sauer.
+\newblock {An Advanced HIL Simulation Battery Model for Battery Management
+  System Testing}.
+\newblock \emph{IEEE Transactions on Industry Applications}, 52\penalty0
+  (6):\penalty0 5086--5099, 2016.
+\newblock \doi{10.1109/tia.2016.2585539}.
+
+\bibitem[Bui et~al.(2019)Bui, Niri, Worwood, Dinh, and Marco]{bui2019}
+Truong M.~N. Bui, Mona~Faraji Niri, Daniel Worwood, Truong~Q. Dinh, and James
+  Marco.
+\newblock {An Advanced Hardware-in-the-Loop Battery Simulation Platform for the
+  Experimental Testing of Battery Management System}.
+\newblock In \emph{2019 23rd International Conference on Mechatronics
+  Technology (ICMT)}, pages 1--6, 2019.
+\newblock \doi{10.1109/icmect.2019.8932115}.
+
+\bibitem[Haupt et~al.(2013)Haupt, Plöger, and Bracker]{haupt2013}
+Hagen Haupt, Markus Plöger, and Jörg Bracker.
+\newblock {Hardware-in-the-Loop Test of Battery Management Systems}.
+\newblock \emph{IFAC Proceedings Volumes}, 46\penalty0 (21):\penalty0 658--664,
+  2013.
+\newblock \doi{10.3182/20130904-4-jp-2042.00042}.
+
+\bibitem[{SAE International}()]{sae_j1850}
+{SAE International}.
+\newblock {SAE J1850: Class B Data Communications Network Interface}.
+\newblock CRC-8 polynomial 0x1D used for the CAN frame checksum.
+
+\bibitem[Plett(2004{\natexlab{b}})]{plett2004pow}
+G.L. Plett.
+\newblock {High-Performance Battery-Pack Power Estimation Using a Dynamic Cell
+  Model}.
+\newblock \emph{IEEE Transactions on Vehicular Technology}, 53\penalty0
+  (5):\penalty0 1586--1593, 2004{\natexlab{b}}.
+\newblock \doi{10.1109/tvt.2004.832408}.
+
+\bibitem[STM()]{rm0440}
+\emph{{RM0440 Reference Manual: STM32G4 Series Advanced Arm-based 32-bit
+  MCUs}}.
+\newblock STMicroelectronics.
+\newblock Rev. 8.
+
+\bibitem[NXP()]{tja1050}
+\emph{{TJA1050 High Speed CAN Transceiver, Product Data Sheet}}.
+\newblock NXP Semiconductors.
+
+\bibitem[Chen et~al.(2020)Chen, Brosa~Planella, O’Regan, Gastol, Widanage,
+  and Kendrick]{chen2020}
+Chang-Hui Chen, Ferran Brosa~Planella, Kieran O’Regan, Dominika Gastol,
+  W.~Dhammika Widanage, and Emma Kendrick.
+\newblock {Development of Experimental Techniques for Parameterization of
+  Multi-scale Lithium-ion Battery Models}.
+\newblock \emph{Journal of The Electrochemical Society}, 167\penalty0
+  (8):\penalty0 080534, 2020.
+\newblock \doi{10.1149/1945-7111/ab9050}.
+
+\bibitem[{International Organization for Standardization}(2018)]{iso26262}
+{International Organization for Standardization}.
+\newblock {ISO 26262:2018 Road vehicles -- Functional safety}, 2018.
+
+\bibitem[Lelie et~al.(2018)Lelie, Braun, Knips, Nordmann, Ringbeck, Zappen, and
+  Sauer]{lelie2018}
+Markus Lelie, Thomas Braun, Marcus Knips, Hannes Nordmann, Florian Ringbeck,
+  Hendrik Zappen, and Dirk~Uwe Sauer.
+\newblock {Battery Management System Hardware Concepts: An Overview}.
+\newblock \emph{Applied Sciences}, 8\penalty0 (4):\penalty0 534, 2018.
+\newblock \doi{10.3390/app8040534}.
+
+\bibitem[LG (2018)]{lgm50t}
+\emph{{Product Specification: Rechargeable Lithium Ion Battery, Model INR21700
+  M50T}}.
+\newblock LG Chem, 2018.
+\newblock Rev. 0, 16 July 2018.
+
+\bibitem[Kirkaldy et~al.(2024{\natexlab{b}})Kirkaldy, Samieian, Offer,
+  Marinescu, and Patel]{kirkaldy2024data}
+Niall Kirkaldy, Mohammad~Amin Samieian, Gregory Offer, Monica Marinescu, and
+  Yatish Patel.
+\newblock {Data from: ``Lithium-ion battery degradation: comprehensive cycle
+  ageing data and analysis for commercial 21700 cells''}, 2024{\natexlab{b}}.
+\newblock Dataset, CC BY 4.0.
+
+\end{thebibliography}

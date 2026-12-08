@@ -1,0 +1,52 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: unsrtnat.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+Warning--empty year in sae_j1850
+Warning--empty year in rm0440
+Warning--empty year in tja1050
+You've used 25 entries,
+            2481 wiz_defined-function locations,
+            713 strings with 9830 characters,
+and the built_in function-call counts, 10060 in all, are:
+= -- 827
+> -- 576
+< -- 9
++ -- 226
+- -- 174
+* -- 845
+:= -- 1625
+add.period$ -- 91
+call.type$ -- 25
+change.case$ -- 46
+chr.to.int$ -- 23
+cite$ -- 28
+duplicate$ -- 479
+empty$ -- 891
+format.name$ -- 196
+if$ -- 2107
+int.to.chr$ -- 3
+int.to.str$ -- 26
+missing$ -- 20
+newline$ -- 149
+num.names$ -- 66
+pop$ -- 207
+preamble$ -- 1
+purify$ -- 25
+quote$ -- 0
+skip$ -- 269
+stack$ -- 0
+substring$ -- 433
+swap$ -- 79
+text.length$ -- 3
+text.prefix$ -- 3
+top$ -- 0
+type$ -- 172
+warning$ -- 3
+while$ -- 78
+width$ -- 0
+write$ -- 355
+(There were 3 warnings)
