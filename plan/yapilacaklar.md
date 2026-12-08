@@ -144,6 +144,8 @@ Tez yazımı ~2 Aralık'ta başlar. Öncelik sırası: A (güvenlik) > C (doğru
 
 - **Simulink öğrenme + temiz model (2026-12-04).** Plan ve Seviye 1 anlatımı `plan/simulink_ogrenme.md`. Kullanıcı Seviye 1'i kurup Scope sonucunu gönderecek. Ayrıca bekleyen: tez/sunum panel görüntülerinin yeniden çekilmesi (`dashboard_overview.png`, `dashboard_technical.png`).
 
+- **Karar (2026-12-08, en az işlem):** Ψ panelde: birleşik Ψ_s Overview'da 6 Aralık'ta kaldırılmıştı ("Battery wear"), Technical details'te de yerine Ψ_P kondu (bms_ecu bd9fd12); ECU değişmedi. Diğer üçü kod değişmeden tezde sınırlama: (a) dolu batarya butonu gösterim kısayolu, fiziksel olmayan SOC sıçraması; EKF bunu dirence yüklüyor (ECU doğru davranıyor), gösterimden sonra NEW_PACK; (b) soğutma alarmının açılıp kapanması yalnız sert koşulda (otoyol x8, 35 °C), 4 Aralık tezgâh denemesinde görülmedi; bilinen çözüm "sürüş boyunca kilitle" (OBD operation cycle) gelecek çalışma; (c) yaşlanma modelinde takvim/çevrim ayrımı varsayıma dayalı, toplam kayıp doğrulandı (LOCO %3,52), `yaslanma_literatur_karsilastirma.md` 3.1-3.5.
+
 ## Alınacaklar
 Uno'da boş kalanlar: A0 (pot artık kullanılmıyor), D6-D9, I2C (LCD ile ortak).
 
