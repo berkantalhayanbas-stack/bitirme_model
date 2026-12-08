@@ -151,7 +151,7 @@ Validation & real use & 1000 on-target runs + HIL bench \\\bottomrule
   \item The twin sends its measurements over CAN, so the analog measurement hardware of a real BMS is not tested, and the real pack was measured only with a multimeter.
   \item The capacity is learned only across long rests; the 600\,s Monte Carlo runs contain none, so their aged runs still show SOC errors up to 4.9\,\%.
   \item The twin and the BMS share the same RC parameters, so the relaxation after a rest is modelled ideally; an OCV model error of 3\,mV would bias the learned capacity by about 2\,\%.
-  \item The ageing data do not vary the charging rate, the calendar-ageing term is taken from the literature and is not calibrated on the M50T, and the thresholds of $\Psi_A$ and its 0.3C floor are assumptions.
+  \item The ageing data do not vary the charging rate, the calendar-ageing term is taken from the literature and is not calibrated on the M50T, and the thresholds of $\Psi_A$ and its 0.3C floor are assumptions. Because the calendar term is subtracted before the cycle stress is fitted, the split between the two cannot be identified from the cycling data alone: above 30\,°C the fitted cycle stress falls, while the literature reports cycle ageing that grows with temperature \citep{xu2018,kiefer2026}. The total fade is fitted well (\cref{tab:loco}), but the share of each part rests on the transferred calendar term.
   \item Under external heat the core-temperature estimate after SAFE-STOP errs on the hot side.
   \item All results come from a simulated pack; a test on real cells remains future work.
 \end{itemize}

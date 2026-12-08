@@ -1,6 +1,6 @@
 \chapter{Introduction}\label{ch:intro}
 
-Electric vehicles depend on lithium-ion packs that are safe only inside a narrow window of voltage, current and temperature \citep{feng2018}. The battery management system (BMS) keeps the pack inside this window: it measures cell voltages, current and temperature, estimates hidden quantities such as the state of charge (SOC) and the core temperature, and decides how much current the vehicle may use.
+Electric vehicles depend on lithium-ion packs that are safe only inside a narrow window of voltage, current and temperature \citep{feng2018}. The battery management system (BMS) keeps the pack inside this window: it measures cell voltages, current and temperature, estimates hidden quantities such as the state of charge (SOC) and the core temperature, and decides how much current the vehicle may use \citep{ananthraj2021}.
 
 Recent work combines the BMS with a \emph{digital twin}, a virtual replica of the battery that is kept in sync with the real one, and with cloud services for remote monitoring \citep{li2020,nejakar2025}. Nejakar et al.\ built such a system with an ESP32, low-cost sensors, a Firebase database and a web dashboard, and estimated the SOC with a hybrid Kalman filter and recurrent neural network \citep{nejakar2025}. Their system monitors and raises threshold alerts, but it does not control the battery, and it is tested on a single 12\,V battery.
 
