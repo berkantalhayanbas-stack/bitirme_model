@@ -1,6 +1,6 @@
 # Thesis references (2026-11-22)
 
-33 entries in `references.bib`: 24 papers + 1 dataset (verified by DOI against Crossref / DataCite) and 8 manual entries (book, datasheets, standards).
+40 entries in `references.bib`: 31 papers + 1 dataset (verified by DOI against Crossref / DataCite) and 8 manual entries (book, datasheets, standards).
 
 ## Papers and dataset (DOI verified)
 
@@ -31,6 +31,12 @@
 | feng2018 | Feng 2018 | Energy Storage Materials | 10.1016/j.ensm.2017.05.013 | thermal runaway mechanism |
 | waldmann2018 | Waldmann 2018 | Journal of Power Sources | 10.1016/j.jpowsour.2018.02.063 | Li plating (cold charging limits) |
 | kirkaldy2024data | Kirkaldy 2024 | Zenodo (dataset) | 10.5281/zenodo.10637534 | raw / summary M50T data used in veri/*.py |
+| xu2018 | Xu 2018 | IEEE Transactions on Smart Grid | 10.1109/TSG.2016.2578950 | rainflow + SEI ageing model (comparison, `yaslanma_literatur_karsilastirma.md`) |
+| kiefer2026 | Kiefer 2026 | Journal of Power Sources | 10.1016/j.jpowsour.2025.238815 | stress-factor separation, NMC (comparison) |
+| pelletier2017 | Pelletier 2017 | Transportation Research Part B | 10.1016/j.trb.2017.01.020 | review of degradation models (comparison) |
+| das2023 | Das 2023 | Clean Energy | 10.1093/ce/zkad054 | review: ML SOH estimation |
+| xiong2019 | Xiong 2019 | IEEE Transactions on Vehicular Technology | 10.1109/TVT.2018.2864688 | SOH prognosis from real EV BMS data |
+| ananthraj2021 | Ananthraj 2021 | ICNTE 2021 | 10.1109/ICNTE51185.2021.9487762 | BMS overview |
 
 ## Manual entries (check version/year at final proof-read)
 
@@ -47,4 +53,4 @@
 
 ## Not included (future work / limitations only, add if cited)
 
-Stress-criteria candidates in `bms_ecu/docs/stress_criteria_review.md` (Yang 2018, Tomaszewska 2019, Keil 2016, Preger 2020, Ouyang 2015, Feng 2016, Guo 2016, Jung 2017, Ryu 2018, Smith 2017, Xu 2018, Wang 2011, Wildfeuer 2023, Kirkaldy 2022, Waldmann 2014). Khan 2025 (I2ITCON, LTC6804 + STM32F4 BMS) as related work. ISO 6469-1 / UN ECE R100 if insulation monitoring is mentioned as a limitation.
+Stress-criteria candidates in `bms_ecu/docs/stress_criteria_review.md` (Yang 2018, Tomaszewska 2019, Keil 2016, Preger 2020, Ouyang 2015, Feng 2016, Guo 2016, Jung 2017, Ryu 2018, Smith 2017, Wang 2011, Wildfeuer 2023, Kirkaldy 2022, Waldmann 2014). Khan 2025 (I2ITCON, LTC6804 + STM32F4 BMS) as related work. ISO 6469-1 / UN ECE R100 if insulation monitoring is mentioned as a limitation.
