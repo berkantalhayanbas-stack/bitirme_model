@@ -7,6 +7,7 @@ This thesis built a digital-twin-based BMS with cloud monitoring on four pillars
 \subsection*{Pillar 1: Digital twin and battery emulator}
 \begin{enumerate}
   \item \textbf{Ageing raises the resistance in a fixed ratio.} Across 40 cells the resistance grows as $1 + 1.31\,(1-\mathrm{SOH})$, which lets one SOH value age both the capacity and the resistance of the twin.
+  \item \textbf{One twin, three implementations.} The pack model exists in Python, in C on the Uno and as Simulink blocks; the Simulink pack matches the Python twin within 0.001\,mV, and its Stateflow chart agrees with the reference decision logic on all 34\,830 test vectors.
   \item \textbf{The twin looks like a real pack.} Its OCV error is 17\,mV on unseen cells (64.7\,mV with a literature curve), and a real 19S12P pack showed the same 20\,mV group spread the twin assumes. The same measurement showed that a multimeter cannot decide balancing: with 10\,mV resolution about ten groups would appear to exceed the threshold even if all were within $\pm$5\,mV.
 \end{enumerate}
 \subsection*{Pillar 2: Bidirectional CAN network}
@@ -27,7 +28,7 @@ This thesis built a digital-twin-based BMS with cloud monitoring on four pillars
   \item \textbf{Hardware tests find what simulation misses.} The bench revealed three design flaws that every simulation had passed: a toggling cooling alarm, a false alarm after a warm restart, and a lagging core-temperature estimate. With the fix the safe stop under external heat comes at a true core temperature of 60\,°C instead of 66\,°C.
 \end{enumerate}
 
-Around the four pillars, the Simulink model agreed with the reference decision logic on all 34\,830 test vectors, and the cloud link delivered all 18\,046 rows of a 30-minute test with a median round trip of 102\,ms.
+Around the four pillars, the cloud link delivered all 18\,046 rows of a 30-minute test with a median round trip of 102\,ms.
 
 Compared with cloud monitoring systems such as \citet{nejakar2025}, the main step forward is control: the BMS does not only report a problem, it protects the battery and explains why, and the digital twin makes it possible to test this safely.
 

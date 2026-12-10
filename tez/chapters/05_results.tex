@@ -3,7 +3,7 @@
 The results follow the four pillars of \cref{ch:method}. For each pillar the chapter asks one question, does it work and how well, and opens with the short answer. Every number comes from the twin, from the microcontroller or from the bench, and the text says which.
 
 \section{Pillar 1: Is the twin a believable pack?}\label{sec:res_p1}
-\emph{Short answer: yes.} Its OCV error is 17\,mV on cells it was not fitted to, and a real pack of the same design shows the same balance as the twin assumes.
+\emph{Short answer: yes.} Its OCV error is 17\,mV on cells it was not fitted to, a real pack of the same design shows the same balance as the twin assumes, and the block-built Simulink pack matches the Python twin within 0.001\,mV over 24\,940 steps (\cref{sec:simulink}).
 
 \subsection{Model accuracy}\label{sec:modelacc}
 The twin is only as good as its cell model. The OCV curve was rebuilt from the GITT tests of the M50T data set and validated on cells that were not used to build it: the voltage error fell from 64.7\,mV with a literature curve for the sister cell \citep{chen2020} to 17.0\,mV (\cref{fig:ocv}). The temperature dependence of the resistances and the resistance growth with ageing (\cref{eq:agedR}; 40 cells, giving $R/R_\mathrm{new} = 1.26$ at the end-of-life SOH of 80\,\%) were also fitted to the measurements.

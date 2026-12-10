@@ -1,12 +1,12 @@
 \chapter{Methodology}\label{ch:method}
 
-The work rests on four pillars, and this chapter takes them in order (\cref{tab:pillars}). Each one answers a single question: \emph{what does the BMS listen to} (pillar 1, a twin that behaves like the pack), \emph{how does it hear and answer} (pillar 2, the CAN network), \emph{what does it understand from the signals} (pillar 3, signal processing and machine learning), and \emph{what does it do about it} (pillar 4, the decision that cuts power safely). The Simulink model and the cloud dashboard at the end of the chapter are tools that check and show all four.
+The work rests on four pillars, and this chapter takes them in order (\cref{tab:pillars}). Each one answers a single question: \emph{what does the BMS listen to} (pillar 1, a twin that behaves like the pack), \emph{how does it hear and answer} (pillar 2, the CAN network), \emph{what does it understand from the signals} (pillar 3, signal processing and machine learning), and \emph{what does it do about it} (pillar 4, the decision that cuts power safely). The twin exists twice, on the emulator board and as a Simulink model, and the Simulink model also closes the loop around all four pillars; the cloud dashboard at the end of the chapter shows them at work.
 
 \begin{table}[htbp]\centering\small
 \caption{The four pillars of the system.}\label{tab:pillars}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}\toprule
 Pillar & What it is & Runs on \\\midrule
-1. Digital twin and emulator & A model of the 19S12P pack fitted to measured M50T data, on a small board that stands in for the real pack & Arduino Uno + MCP2515 \\
+1. Digital twin and emulator & A model of the 19S12P pack fitted to measured M50T data, on a small board that stands in for the real pack & Arduino Uno + MCP2515; Simulink \\
 2. Bidirectional CAN network & Measurements flow to the BMS, limits and commands flow back, every frame protected by a counter and a CRC & FDCAN (STM32) and MCP2515 \\
 3. Signal processing and machine learning & Two Kalman filters, health learning and a hybrid physics and data ageing model & STM32G431 \\
 4. Decision that cuts power safely & Stress index, four graded states, contactor and watchdog & STM32G431 \\\bottomrule
@@ -19,7 +19,7 @@ Seen as layers (\cref{fig:arch}), the twin is the \emph{physical layer}, the BMS
 
 \section{Pillar 1: Digital twin and battery emulator}\label{sec:p1}
 % Sütun 1 (taslak 6): dijital ikiz + taklit devre (emülatör Uno)
-\emph{What:} a model of the whole pack, and a small circuit board that runs it and pretends to be the pack. \emph{Why:} a 4\,kWh pack cannot be overheated, shorted or aged on a student bench, yet a BMS must be tested against exactly these cases. \emph{How:} the model is fitted to measured cells, runs on an Arduino Uno at 10\,Hz and talks to the BMS only over CAN, as a real pack would. \emph{Key finding:} the twin's OCV error on cells it was not fitted to is 17\,mV, and a real pack of the same design is as balanced as the twin assumes (20 against 24\,mV spread, \cref{sec:res_p1}).
+\emph{What:} a model of the whole pack, and a small circuit board that runs it and pretends to be the pack. \emph{Why:} a 4\,kWh pack cannot be overheated, shorted or aged on a student bench, yet a BMS must be tested against exactly these cases. \emph{How:} the model is fitted to measured cells, runs on an Arduino Uno at 10\,Hz and talks to the BMS only over CAN, as a real pack would; a block-built copy in Simulink checks it and shows the signal flow. \emph{Key finding:} the twin's OCV error on cells it was not fitted to is 17\,mV, and a real pack of the same design is as balanced as the twin assumes (20 against 24\,mV spread, \cref{sec:res_p1}).
 
 \subsection{The pack model}
 The twin stands in for the real pack. If it does not behave like real cells, a test of the BMS proves little, so its parameters come from measured data. The twin simulates a 19S12P pack (58.2\,Ah, about 4\,kWh): 19 series groups, each with its own SOC and a two-RC electrical model, a two-node thermal model and a simple vehicle model that turns a drive cycle into a current demand. Its parameters come from public measurements of 40 LG M50T cells \citep{kirkaldy2024}: the OCV curve, the resistances and their temperature dependence. The groups differ slightly (a fixed spread table with one weak group and an initial SOC spread of $\pm$1.2\,\%), so the BMS sees a realistic cell imbalance.
@@ -33,6 +33,21 @@ a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds 
 
 \subsection{The emulator board}
 The model alone is a program; the emulator board turns it into something the BMS can be wired to. An Arduino Uno runs the model every 100\,ms and sends the measurements on the bus through an MCP2515 CAN controller, so to the BMS the board looks like a pack with its own measurement unit. It reads the limit the BMS sends back and draws no more current than allowed, which closes the loop. Five push buttons start fault scenarios (a hot fast charge, a cooling failure, a broken temperature sensor, a lost measurement line, overheating and a software hang), and a potentiometer sets how severe they are; a small display shows the mode and the fault. Every scenario is repeatable to the button press, which is what a fault test on real cells can never be. The wiring is given in \cref{ch:hardware}.
+
+\subsection{The twin and the whole loop in Simulink}\label{sec:simulink}
+% Sütun 1'in üçüncü parçası: ikiz Simulink'te bloklarla; tüm döngü burada
+% Simulink (taslak 5): ne, neden, nasıl (simulink_ogren/MODEL_REHBERI.md)
+\emph{What:} the same pack model built a second time, from Simulink blocks, inside a model of the whole closed loop from the driver to the BMS. \emph{Why:} it shows the signal flow at a glance, it is the common tool of automotive control design, and it gives an independent check of the C code. \emph{How:} the battery is built from basic blocks, the BMS calls the same functions that were translated to C, and the results are compared with Python and C.
+
+The model has four subsystems, coloured by role (\cref{fig:slx}). The \emph{driver} turns the drive cycle into a current request and clips it to the limit the BMS sent one step earlier, as an inverter would after receiving frame 0x201. The \emph{battery pack} is built from blocks: a discrete integrator counts the charge, a lookup table gives the OCV, and the RC branches and the two thermal nodes are explicit first-order loops. The \emph{sensors and CAN} block adds noise, offset, faults and the CAN resolution, and hands the BMS a single bus; the BMS sees nothing else. The \emph{BMS} runs CAN reception, sensor checks, the two Kalman filters, resistance estimation and the decision logic.
+
+\fig{0_top_level}{0.95}{Top level of the Simulink model: driver, battery pack (truth), sensors and CAN, and BMS; the allowed current returns to the driver with a one-step delay, as over CAN.}{fig:slx}
+
+A Stateflow chart owns the operating mode (\cref{fig:stateflow}). A hard limit (core above 60\,°C, cell voltage out of range for 1\,s, lost CAN) leads to SAFE-STOP and stays there. A stricter mode starts at once; a milder one only after the request has held for 10\,s, so the state cannot flicker.
+
+\fig{4a_operating_mode_stateflow}{0.9}{Stateflow chart of the operating mode.}{fig:stateflow}
+
+Three checks tie the model to the other versions. The block-built pack matches the Python twin over 24\,940 steps within 0.001\,mV. The Stateflow chart gives the same state as the reference decision logic on all 34\,830 test vectors. Seven closed-loop scenarios (open and closed loop, hot day with a cooling fault, open temperature sensor, CAN loss, weak group, aged pack) give identical results in all twelve logged signals. Together with the C--Python agreement of \cref{sec:ekf}, this means the figures in this thesis do not depend on which version produced them.
 
 \section{Pillar 2: Bidirectional CAN network}\label{sec:can}
 % Sütun 2: çift yönlü CAN. Kaynak: bms_can.h/.c
@@ -201,21 +216,6 @@ The decision logic turns all estimates into the one number the vehicle needs: ho
 Two estimators feed this logic. The thermal Kalman filter (\cref{sec:ekf}) estimates the core temperature and the cooling resistance, which reveals a failing cooling system. A thermal anomaly detector checks whether the measured surface temperature rises faster than the known heat could explain even without any cooling (an ``adiabatic envelope''); if so, an unknown heat source is present and the BMS goes to LIMP-HOME. If the surface keeps warming after a SAFE-STOP although no current flows, the BMS raises a \emph{thermal event} and the dashboard tells the occupants to leave the vehicle, in the spirit of the thermal-propagation warning required by UN GTR No.\,20.
 
 The cut itself is kept simple, so that it works even when the rest of the software does not. In SAFE-STOP the BMS sends zero allowed current on CAN \emph{and} opens a contactor relay that it drives directly. A watchdog resets the controller if the software stops answering for about 100\,ms, and a flash checksum is verified at start-up; after either event the BMS starts in SAFE-STOP and stays there until it is restarted on purpose. A milder state is left only after the cause has been gone for 10\,s, so the limit cannot flicker. On the bench an LED bar driven by PWM brightens and dims with the allowed current, so the limit can be seen (\cref{ch:hardware}).
-
-\section{Simulink model and cross-verification}\label{sec:simulink}
-% Destek aracı: dört sütunu da tek modelde gösterir
-% Simulink (taslak 5): ne, neden, nasıl (simulink_ogren/MODEL_REHBERI.md)
-\emph{What:} a Simulink model of the whole closed loop, from the driver to the BMS. \emph{Why:} it shows the signal flow at a glance, it is the common tool of automotive control design, and it gives an independent check of the C code. \emph{How:} the battery is built from basic blocks, the BMS calls the same functions that were translated to C, and the results are compared with Python and C.
-
-The model has four subsystems, coloured by role (\cref{fig:slx}). The \emph{driver} turns the drive cycle into a current request and clips it to the limit the BMS sent one step earlier, as an inverter would after receiving frame 0x201. The \emph{battery pack} is built from blocks: a discrete integrator counts the charge, a lookup table gives the OCV, and the RC branches and the two thermal nodes are explicit first-order loops. The \emph{sensors and CAN} block adds noise, offset, faults and the CAN resolution, and hands the BMS a single bus; the BMS sees nothing else. The \emph{BMS} runs CAN reception, sensor checks, the two Kalman filters, resistance estimation and the decision logic.
-
-\fig{0_top_level}{0.95}{Top level of the Simulink model: driver, battery pack (truth), sensors and CAN, and BMS; the allowed current returns to the driver with a one-step delay, as over CAN.}{fig:slx}
-
-A Stateflow chart owns the operating mode (\cref{fig:stateflow}). A hard limit (core above 60\,°C, cell voltage out of range for 1\,s, lost CAN) leads to SAFE-STOP and stays there. A stricter mode starts at once; a milder one only after the request has held for 10\,s, so the state cannot flicker.
-
-\fig{4a_operating_mode_stateflow}{0.9}{Stateflow chart of the operating mode.}{fig:stateflow}
-
-Three checks tie the model to the other versions. The block-built pack matches the Python twin over 24\,940 steps within 0.001\,mV. The Stateflow chart gives the same state as the reference decision logic on all 34\,830 test vectors. Seven closed-loop scenarios (open and closed loop, hot day with a cooling fault, open temperature sensor, CAN loss, weak group, aged pack) give identical results in all twelve logged signals. Together with the C--Python agreement of \cref{sec:ekf}, this means the figures in this thesis do not depend on which version produced them.
 
 \section{Cloud integration and dashboard}
 The cloud part lets a person follow the battery from anywhere. It only watches; it never sends commands to the BMS. The BMS writes one telemetry line per step to its serial port (SOC, SOH, temperatures, allowed current, state, stress sub-indices) and an event line whenever its state changes. A Python gateway on a PC groups the lines into 1\,s batches and sends them over HTTPS to a PHP server with an SQLite database. The gateway authenticates with an API key and numbers each batch, so the server rejects repeated batches \citep{naseri2023}. The dashboard only monitors; all safety decisions stay on the BMS.
