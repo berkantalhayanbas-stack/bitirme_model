@@ -2,6 +2,20 @@
 
 This thesis built a digital-twin-based BMS with cloud monitoring. A twin of a 19S12P pack, fitted to measured M50T data and checked against a real pack of the same design, feeds a BMS controller on an STM32 over CAN, and a gateway forwards the telemetry to a web dashboard. The BMS estimates the SOC with 0.28\,\% RMSE, learns the remaining capacity within 1.2\,\% and keeps it across restarts, detects unexplained heating within seconds and limits the current in four graded states. A stress index combines thermal, ageing, health and imbalance conditions; only the thermal share limits the driving power, while ageing limits the charge current. The BMS passed 1000 randomised runs on the microcontroller and the fault scenarios on the hardware bench, and the cloud link delivered all telemetry without loss.
 
+\section*{Main findings}
+% Ana bulgular (taslak 4): her biri sonuç bölümündeki bir ölçüme dayanır
+\begin{enumerate}
+  \item \textbf{Accurate SOC on a microcontroller.} The 5-state EKF reaches 0.28\,\% RMSE, three times better than Coulomb counting (0.86\,\%), and a one-second zero-current check finds a current-sensor offset of 4\,A in 0.9\,s instead of more than 1000\,s.
+  \item \textbf{Learning the capacity matters for the SOC.} On a pack aged to 80\,\% SOH the SOC error falls from 3.08 to 0.89\,\% once the learned capacity is fed back; the learned value stays within 1.15 points of the truth over 100 simulated days with daily restarts.
+  \item \textbf{Hardware tests find what simulation misses.} The bench revealed three design flaws that every simulation had passed: a toggling cooling alarm, a false alarm after a warm restart, and a lagging core-temperature estimate. With the fix the safe stop under external heat comes at a true core temperature of 60\,°C instead of 66\,°C.
+  \item \textbf{Unexplained heat is found in seconds.} An external heat source was detected after a median of 8.0\,s in 151 randomised runs, with no false alarm in 178 fault-free runs.
+  \item \textbf{Separating power and information keeps an old pack usable.} In an aged pack on a hot day with a cooling fault the total stress reaches 0.97 while the current is cut only by the thermal share (below 0.60).
+  \item \textbf{Cold, shallow cycles age the M50T less than expected.} In the Kirkaldy data shallow cycles at 10\,°C age the cell less per cycle than full cycles at 25\,°C (stress factor 0.94--2.7 against 2.76); only full-depth cold cycles are worse. The fitted hybrid ageing model predicts unseen conditions with 3.52\,\% mean error.
+  \item \textbf{Ageing raises the resistance in a fixed ratio.} Across 40 cells the resistance grows as $1 + 1.31\,(1-\mathrm{SOH})$, which lets one SOH value age both the capacity and the resistance of the twin.
+  \item \textbf{A multimeter cannot decide balancing.} On the real pack the group spread was 20\,mV, but with a 10\,mV meter resolution about ten groups would appear to exceed the balancing threshold even if the true voltages were within $\pm$5\,mV.
+  \item \textbf{The CAN and cloud links are not the bottleneck.} The periodic CAN traffic uses 2.3\,\% of the bus with end-to-end protection, and the cloud link delivered all 18\,046 rows of a 30-minute test with a median round trip of 102\,ms.
+\end{enumerate}
+
 Compared with cloud monitoring systems such as \citet{nejakar2025}, the main step forward is control: the BMS does not only report a problem, it protects the battery and explains why, and the digital twin makes it possible to test this safely.
 
 \paragraph{Future work.}

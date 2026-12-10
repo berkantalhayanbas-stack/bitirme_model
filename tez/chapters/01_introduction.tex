@@ -16,4 +16,14 @@ This thesis takes the same three building blocks (digital twin, SOC estimation, 
   \item Verification from simulation to the hardware bench, including 1000 randomised runs on the microcontroller.
 \end{enumerate}
 
-\Cref{ch:background} gives the background, \cref{ch:method} the methodology, \cref{ch:hardware} the hardware, \cref{ch:results} the results and \cref{ch:conclusion} the conclusion.
+\section*{What is new}
+% Yenilik iddiaları (taslak 4): yalnız atıf yapılan çalışmalara göre, abartısız
+Compared with the works cited in this thesis, four aspects go beyond what they report. The claims are limited to these works; a full survey of commercial BMS products was not possible.
+\begin{enumerate}
+  \item \textbf{From monitoring to control.} The cloud BMS of \citet{nejakar2025} reports and raises threshold alarms; here the same building blocks (twin, SOC estimation, cloud) are joined with a controller that limits the current in four graded states and states the reason for every limit.
+  \item \textbf{A stress index that separates power from information.} Six conditions are combined with a probabilistic OR, but only the thermal share cuts the driving power and only the ageing rate cuts the charge current; health and imbalance are shown, not enforced. In an aged, hot pack this keeps the vehicle drivable (power share 0.60) while the total stress reads 0.97 (\cref{sec:stress}).
+  \item \textbf{Detection of unexplained heat with an adiabatic envelope.} Lin et al.\ detect a changed cooling resistance with a thermal observer \citep{lin2014}; the detector here instead asks whether the measured temperature rises faster than the known heat could explain \emph{even without any cooling}, which separates an external heat source from poor cooling within seconds and without a threshold on the temperature itself.
+  \item \textbf{A low-cost, CAN-only hardware-in-the-loop bench with on-target statistics.} Laboratory HIL rigs use real-time simulators and cell emulators \citep{barreras2016,bui2019}, and digital twins have recently been proposed as HIL plants \citep{pandit2023,jacob2025}. Here the twin runs on an 8-bit microcontroller and meets the BMS only on the CAN bus with end-to-end protection, and the same twin and BMS code ran 1000 randomised closed-loop scenarios on the STM32 itself, with verdicts identical to the PC build.
+\end{enumerate}
+
+The main findings that support these contributions are summarised in \cref{ch:conclusion}. \Cref{ch:background} gives the background, \cref{ch:method} the methodology, \cref{ch:hardware} the hardware, \cref{ch:results} the results and \cref{ch:conclusion} the conclusion.
