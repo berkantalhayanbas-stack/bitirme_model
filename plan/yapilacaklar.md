@@ -1,5 +1,11 @@
 # Bitirme: yapılacaklar ve alınacaklar (2026-11-19, güncelleme 2026-11-26)
 
+## Güncelleme 10 Aralık (teslim 31 Aralık)
+- Tez taslak 4: kapak (İYTE EHM, danışman M. Z. Ünlü), arka plan ve donanım bölümleri genişletildi (ECM/EKF/ısıl denklemler, blok şema, kablolama ve CAN tabloları); 43 sayfa, derleme temiz.
+- Savunma sunumu: 14 slayt + Türkçe prova notları (claude.ai artifact "Thesis defense: Digital-twin BMS").
+- README'ler yenilendi (iki depo). mcp2515_bridge yazılımla SPI'ya taşındı (hasarlı D11), can_replay artık bu Uno'da koşabilir.
+- Tezgâhta kalanlar (dolu batarya butonu denemesi, can_replay, demo videosu): `plan/son_adimlar.md`.
+
 ## Güncelleme 21-22 Kasım (yapılanlar)
 - Termal anomali dedektörü (adyabatik zarf): gizli ısı -> kilitli LIMP; MC dış ısı 151/151, medyan 8 s.
 - Termal olay (SAFE'te akımsız ısınma, neden 2048); CAN Rx FIFO taşması (yazılım tamponu) ve
