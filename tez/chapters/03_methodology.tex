@@ -1,10 +1,27 @@
 \chapter{Methodology}\label{ch:method}
 
-The system has four layers (\cref{fig:arch}): the \emph{physical layer} is the digital twin of the pack, the \emph{edge layer} is the BMS controller, the \emph{cloud layer} is the gateway and server, and the \emph{user interface} is the web dashboard. The methodology follows the structure of \citet{nejakar2025} and adds the two parts a vehicle BMS needs on top of monitoring: battery health and a current limit that protects the pack.
+The work rests on four pillars, and this chapter takes them in order (\cref{tab:pillars}). Each one answers a single question: \emph{what does the BMS listen to} (pillar 1, a twin that behaves like the pack), \emph{how does it hear and answer} (pillar 2, the CAN network), \emph{what does it understand from the signals} (pillar 3, signal processing and machine learning), and \emph{what does it do about it} (pillar 4, the decision that cuts power safely). The Simulink model and the cloud dashboard at the end of the chapter are tools that check and show all four.
+
+\begin{table}[htbp]\centering\small
+\caption{The four pillars of the system.}\label{tab:pillars}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}\toprule
+Pillar & What it is & Runs on \\\midrule
+1. Digital twin and emulator & A model of the 19S12P pack fitted to measured M50T data, on a small board that stands in for the real pack & Arduino Uno + MCP2515 \\
+2. Bidirectional CAN network & Measurements flow to the BMS, limits and commands flow back, every frame protected by a counter and a CRC & FDCAN (STM32) and MCP2515 \\
+3. Signal processing and machine learning & Two Kalman filters, health learning and a hybrid physics and data ageing model & STM32G431 \\
+4. Decision that cuts power safely & Stress index, four graded states, contactor and watchdog & STM32G431 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+Seen as layers (\cref{fig:arch}), the twin is the \emph{physical layer}, the BMS controller the \emph{edge layer}, the gateway and server the \emph{cloud layer}, and the web dashboard the \emph{user interface}. This follows the structure of \citet{nejakar2025} and adds what a vehicle BMS needs on top of monitoring: battery health and a current limit that protects the pack.
 
 \fig{system_block_diagram}{0.95}{System architecture.}{fig:arch}
 
-\section{Digital twin of the pack}
+\section{Pillar 1: Digital twin and battery emulator}\label{sec:p1}
+% Sütun 1 (taslak 6): dijital ikiz + taklit devre (emülatör Uno)
+\emph{What:} a model of the whole pack, and a small circuit board that runs it and pretends to be the pack. \emph{Why:} a 4\,kWh pack cannot be overheated, shorted or aged on a student bench, yet a BMS must be tested against exactly these cases. \emph{How:} the model is fitted to measured cells, runs on an Arduino Uno at 10\,Hz and talks to the BMS only over CAN, as a real pack would. \emph{Key finding:} the twin's OCV error on cells it was not fitted to is 17\,mV, and a real pack of the same design is as balanced as the twin assumes (20 against 24\,mV spread, \cref{sec:res_p1}).
+
+\subsection{The pack model}
 The twin stands in for the real pack. If it does not behave like real cells, a test of the BMS proves little, so its parameters come from measured data. The twin simulates a 19S12P pack (58.2\,Ah, about 4\,kWh): 19 series groups, each with its own SOC and a two-RC electrical model, a two-node thermal model and a simple vehicle model that turns a drive cycle into a current demand. Its parameters come from public measurements of 40 LG M50T cells \citep{kirkaldy2024}: the OCV curve, the resistances and their temperature dependence. The groups differ slightly (a fixed spread table with one weak group and an initial SOC spread of $\pm$1.2\,\%), so the BMS sees a realistic cell imbalance.
 
 The twin can also be aged. For a state of health SOH it scales the capacity by SOH and all resistances by
@@ -12,11 +29,14 @@ The twin can also be aged. For a state of health SOH it scales the capacity by S
   R/R_\mathrm{new} = 1 + 1.31\,(1-\mathrm{SOH}),
   \label{eq:agedR}
 \end{equation}
-a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds realistic sensor noise and clips its current to the limit sent by the BMS, which closes the loop. It runs at 10\,Hz on an Arduino Uno. \Cref{app:params} lists all parameters and their sources.
+a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds realistic sensor noise and clips its current to the limit sent by the BMS, which closes the loop. \Cref{app:params} lists all parameters and their sources.
 
-\section{CAN communication}\label{sec:can}
-% CAN (taslak 5): ne, neden, nasıl. Kaynak: bms_can.h/.c
-\emph{What:} the twin and the BMS talk only over a CAN bus. \emph{Why:} a vehicle BMS receives its measurements this way, and a lost or corrupted message must never be taken for a valid one. \emph{How:} compact frames, a counter and a checksum in every frame, and timeouts that end in a safe stop.
+\subsection{The emulator board}
+The model alone is a program; the emulator board turns it into something the BMS can be wired to. An Arduino Uno runs the model every 100\,ms and sends the measurements on the bus through an MCP2515 CAN controller, so to the BMS the board looks like a pack with its own measurement unit. It reads the limit the BMS sends back and draws no more current than allowed, which closes the loop. Five push buttons start fault scenarios (a hot fast charge, a cooling failure, a broken temperature sensor, a lost measurement line, overheating and a software hang), and a potentiometer sets how severe they are; a small display shows the mode and the fault. Every scenario is repeatable to the button press, which is what a fault test on real cells can never be. The wiring is given in \cref{ch:hardware}.
+
+\section{Pillar 2: Bidirectional CAN network}\label{sec:can}
+% Sütun 2: çift yönlü CAN. Kaynak: bms_can.h/.c
+\emph{What:} the twin and the BMS talk only over a CAN bus, in both directions: measurements come in, current limits, balancing and status go out, and commands can reach either side. \emph{Why:} a vehicle BMS receives its measurements this way and sends its limits to the inverter and charger; a lost or corrupted message must never be taken for a valid one. \emph{How:} compact frames, a counter and a checksum in every frame, and timeouts that end in a safe stop. Two different CAN controllers (the STM32's own FDCAN and a Microchip MCP2515) share the bus, as ECUs from different suppliers do in a car. \emph{Key finding:} not one frame was lost in ten minutes, a lost measurement line ends in SAFE-STOP, and the whole periodic traffic uses only 2.3\,\% of the bus (\cref{sec:res_can}).
 
 \paragraph{Messages.} Eleven messages run at 500\,kbit/s (\cref{tab:canmsg}). Every 100\,ms the twin sends the pack voltage, current and surface temperature (0x101), the lowest and highest group voltage with the ambient temperature (0x102) and the 19 group voltages (0x110--0x114). The BMS answers with the allowed current (0x201), its status (0x202) and the balancing command (0x210). A command message (0x301) restarts the BMS, sets the SOC or injects faults into the twin.
 
@@ -34,13 +54,17 @@ a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds 
 
 \fig{can_bus_load}{0.9}{Bus load of the measurement frames: signal packing against one frame per signal, and the load measured on the bus.}{fig:canload}
 
-\section{State estimation with extended Kalman filters}\label{sec:ekf}
+\section{Pillar 3: Signal processing and machine learning}\label{sec:p3}
+% Sütun 3: sinyal işleme (EKF'ler, ofset, kapı) + öğrenme (SOH, hibrit yaşlanma modeli)
+\emph{What:} the part of the BMS that turns noisy measurements into the quantities a decision needs: SOC, core temperature, cooling state, health and ageing rate. \emph{Why:} none of these can be measured directly, and a decision is only as good as what it knows. \emph{How:} model-based signal processing (two Kalman filters with offset removal and spike gating), learning from the pack's own data (capacity between rests) and a hybrid physics and machine-learning model for the ageing rate. \emph{Key finding:} SOC error 0.28\,\% RMSE, three times better than a fixed-resistance EKF, and a learned capacity that brings the SOC error of an aged pack from 3.08 to 0.89\,\% (\cref{sec:res_p3}).
+
+\subsection{State estimation with extended Kalman filters}\label{sec:ekf}
 % EKF (taslak 5): ne, neden, nasıl; sabitler bms_config.h ile aynı
 \emph{What:} two extended Kalman filters, one for the SOC and one for the temperatures. \emph{Why:} the SOC, the core temperature and the state of the cooling cannot be measured, yet every current limit depends on them. \emph{How:} each filter predicts with the cell model of \cref{ch:background} and corrects itself with the measurement every 100\,ms. The thermal filter needs the heat, which depends on the SOC, so it runs second.
 
 Both filters are written in single-precision C. The covariance is updated in Joseph form, which keeps it symmetric and positive in 32-bit floating point. The C and Python versions agree within 0.0013 SOC points with the same state in every step.
 
-\subsection{SOC filter}
+\subsubsection*{SOC filter}
 The filter tracks five states:
 \begin{equation}
   x = [\,z,\ v_1,\ v_2,\ b_I,\ k_R\,]^\top,
@@ -87,14 +111,14 @@ Thermal filter $R_e$ & (0.3\,°C)$^2$ + quantisation & sensor noise and 0.1\,°C
   \item \emph{Physical limits.} The SOC is kept within $[0, 1]$ and $k_R$ within $[0.5, 2.0]$; before this, a restart on an empty pack pushed the SOC to $-21$\,\%.
 \end{itemize}
 
-\subsection{Thermal filter}
+\subsubsection*{Thermal filter}
 The thermal filter tracks three states with the two-node model of \cref{sec:bg_thermal}:
 \begin{equation}
   x_T = [\,T_c,\ T_s,\ g\,]^\top, \qquad g = 1/R_u,
 \end{equation}
 the core temperature, the surface temperature and the cooling conductance. It takes the heat $q = i\,(U_\mathrm{OCV}(\hat z) - v)$ from the SOC estimate and corrects itself with the measured surface temperature. The conductance can be seen whenever heat flows from the pack to the air. If the estimated $R_u$ rises above 18\,K/W, twice the normal value, the BMS raises a cooling alarm, which clears below 15\,K/W. If the temperature sensor fails, the filter keeps running on the model alone, so the core temperature stays available.
 
-\section{State of health}\label{sec:soh}
+\subsection{State of health}\label{sec:soh}
 An aged pack holds less charge, and a SOC filter that assumes the nominal capacity drifts. The BMS therefore measures the remaining capacity itself, between long rests, and keeps it in flash. Battery health is shown the way consumer devices show it: as the remaining \emph{maximum capacity} in per cent of the nominal 58.2\,Ah, together with the resistance growth and the number of equivalent full cycles. Capacity and resistance are estimated separately.
 
 \paragraph{Capacity.} After a long rest the cell voltage equals the OCV, which gives the SOC independently of the capacity. Between two such rest points A and B the BMS integrates the current, so the capacity follows without using the EKF SOC (which itself depends on the capacity):
@@ -116,30 +140,8 @@ where $n$ is the number of accepted measurements, capped at 5 so the estimate ke
 
 A decision tree that estimated the SOH from usage and resistance was also tried. It needed a resistance value from sharp current steps, which a smooth drive rarely provides, so its output stayed near 100\,\% on the bench; it was replaced by the capacity measurement above.
 
-\section{Battery stress index}\label{sec:stress}
-Hard limits act only when something is already wrong. The stress index acts earlier: it rates how hard the present conditions load the battery and lowers the current step by step. The stress index $\Psi \in [0, 1]$ summarises how hard the current conditions load the battery. Each condition $i$ gives a sub-index $\Psi_i \in [0, 1]$, and the sub-indices are combined with a probabilistic OR:
-\begin{equation}
-  \Psi = 1 - \prod_i \left(1 - \Psi_i\right).
-  \label{eq:psi}
-\end{equation}
-For small values $\Psi \approx \sum_i \Psi_i$, so several mild conditions add up; a single condition at 1 gives $\Psi = 1$; and $\Psi$ never exceeds 1 and needs no tuning constant. Each condition takes its share of the margin that is left. The largest sub-index is reported as the dominant cause, so the dashboard can say \emph{why} the battery is stressed. \Cref{tab:psi} lists the six conditions.
-
-\begin{table}[htbp]\centering\small
-\caption{Conditions of the stress index. ``Limits'' shows which current limit the condition reduces.}\label{tab:psi}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\linewidth}l@{}}\toprule
- & Condition & Range $0 \rightarrow 1$ & Limits \\\midrule
-$\Psi_T$ & core temperature (estimated) & 45 $\rightarrow$ 55\,°C & discharge, charge \\
-$\Psi_{\dot T}$ & temperature rise rate & 3 $\rightarrow$ 10\,°C/min & discharge, charge \\
-$\Psi_C$ & cooling degraded (estimated cooling resistance) & alarm, capped at 0.3 & discharge, charge \\
-$\Psi_A$ & ageing rate (hybrid model below) & 1$\times$ $\rightarrow$ 8$\times$ reference rate & charge (floor 0.3C) \\
-$\Psi_H$ & health: capacity SOH or $k_R$ & 90 $\rightarrow$ 70\,\%; 1.2 $\rightarrow$ 1.3 & display only \\
-$\Psi_B$ & cell imbalance $V_\mathrm{max}-V_\mathrm{min}$ at rest & 50 $\rightarrow$ 150\,mV & display only \\\bottomrule
-\end{tabularx}
-\end{table}
-
-The thermal conditions form the power-limiting index $\Psi_P = \mathrm{OR}(\Psi_T, \Psi_{\dot T}, \Psi_C)$, and the allowed discharge current is $I_\mathrm{ds}(1-\Psi_P)$, further limited by the state-of-power (SOP) voltage margins \citep{plett2004pow}. Ageing reduces only the charge current: driving power is never cut for ageing, but charging gently when the cell ages fast is the same strategy electric vehicles use in the cold and near full charge. Charge current is therefore limited by $\mathrm{OR}(\Psi_P, \Psi_A)$, with a floor of 0.3C for the ageing part so that the vehicle can always be charged. Health and imbalance cannot be improved by limiting the current, so they are shown but do not limit it; balancing remains the actuator for imbalance. Hard limits (LIMP-HOME, SAFE-STOP, datasheet limits) stay deterministic and act independently of $\Psi$.
-
-\paragraph{Ageing-rate model.} $\Psi_A$ compares the present ageing rate with a reference. The capacity fade is modelled as
+\subsection{Ageing-rate model: physics plus machine learning}\label{sec:ageml}
+How fast is the battery ageing right now? The stress index needs this number (\cref{sec:stress}), and no sensor gives it. A model learned from ageing tests answers it. The capacity fade is modelled as
 \begin{equation}
   \text{fade} = a\left(\textstyle\sum S(T, m, d)\,\Delta\mathrm{EFC}\right)^{z} + \text{calendar}(V, T, t),
 \end{equation}
@@ -160,7 +162,34 @@ On the BMS, every 0.1\,s the cycle ageing rate is $R_\mathrm{cyc} = S(T, m, d)/S
 
 The ageing model is generated from one training script into C for the BMS, Python for the simulation and MATLAB for the Simulink model, and the three versions are checked against each other.
 
-\section{Decision and alert mechanism}
+\section{Pillar 4: Decision that cuts power safely}\label{sec:p4}
+% Sütun 4: gücü güvenle kesen karar algoritması
+\emph{What:} the logic that turns every estimate into one number, the current the vehicle may draw, and that opens the contactor when nothing else is safe. \emph{Why:} estimates protect nothing by themselves; a BMS earns its place when it limits power early, explains why, and still lets the driver get home where that is safe. \emph{How:} a stress index lowers the current gently, four graded states take over when a limit is reached, and a contactor, a watchdog and a flash check make the final cut independent of the rest of the software. \emph{Key finding:} 1000 of 1000 randomised runs on the STM32 pass, with no false alarm in 178 fault-free runs and external heat found in a median 8\,s (\cref{sec:res_p4}).
+
+\subsection{Battery stress index}\label{sec:stress}
+Hard limits act only when something is already wrong. The stress index acts earlier: it rates how hard the present conditions load the battery and lowers the current step by step. The stress index $\Psi \in [0, 1]$ summarises how hard the current conditions load the battery. Each condition $i$ gives a sub-index $\Psi_i \in [0, 1]$, and the sub-indices are combined with a probabilistic OR:
+\begin{equation}
+  \Psi = 1 - \prod_i \left(1 - \Psi_i\right).
+  \label{eq:psi}
+\end{equation}
+For small values $\Psi \approx \sum_i \Psi_i$, so several mild conditions add up; a single condition at 1 gives $\Psi = 1$; and $\Psi$ never exceeds 1 and needs no tuning constant. Each condition takes its share of the margin that is left. The largest sub-index is reported as the dominant cause, so the dashboard can say \emph{why} the battery is stressed. \Cref{tab:psi} lists the six conditions.
+
+\begin{table}[htbp]\centering\small
+\caption{Conditions of the stress index. ``Limits'' shows which current limit the condition reduces.}\label{tab:psi}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\linewidth}l@{}}\toprule
+ & Condition & Range $0 \rightarrow 1$ & Limits \\\midrule
+$\Psi_T$ & core temperature (estimated) & 45 $\rightarrow$ 55\,°C & discharge, charge \\
+$\Psi_{\dot T}$ & temperature rise rate & 3 $\rightarrow$ 10\,°C/min & discharge, charge \\
+$\Psi_C$ & cooling degraded (estimated cooling resistance) & alarm, capped at 0.3 & discharge, charge \\
+$\Psi_A$ & ageing rate (\cref{sec:ageml}) & 1$\times$ $\rightarrow$ 8$\times$ reference rate & charge (floor 0.3C) \\
+$\Psi_H$ & health: capacity SOH or $k_R$ & 90 $\rightarrow$ 70\,\%; 1.2 $\rightarrow$ 1.3 & display only \\
+$\Psi_B$ & cell imbalance $V_\mathrm{max}-V_\mathrm{min}$ at rest & 50 $\rightarrow$ 150\,mV & display only \\\bottomrule
+\end{tabularx}
+\end{table}
+
+The thermal conditions form the power-limiting index $\Psi_P = \mathrm{OR}(\Psi_T, \Psi_{\dot T}, \Psi_C)$, and the allowed discharge current is $I_\mathrm{ds}(1-\Psi_P)$, further limited by the state-of-power (SOP) voltage margins \citep{plett2004pow}. Ageing reduces only the charge current: driving power is never cut for ageing, but charging gently when the cell ages fast is the same strategy electric vehicles use in the cold and near full charge. Charge current is therefore limited by $\mathrm{OR}(\Psi_P, \Psi_A)$, with a floor of 0.3C for the ageing part so that the vehicle can always be charged. Health and imbalance cannot be improved by limiting the current, so they are shown but do not limit it; balancing remains the actuator for imbalance. Hard limits (LIMP-HOME, SAFE-STOP, datasheet limits) stay deterministic and act independently of $\Psi$.
+
+\subsection{Graded states and the safe cut}\label{sec:decision}
 The decision logic turns all estimates into the one number the vehicle needs: how much current it may draw. Instead of fixed alarm thresholds, the BMS limits the current in four graded states:
 \begin{description}
   \item[NORMAL] datasheet current, reduced only by the stress index and the SOP margins;
@@ -171,7 +200,10 @@ The decision logic turns all estimates into the one number the vehicle needs: ho
 
 Two estimators feed this logic. The thermal Kalman filter (\cref{sec:ekf}) estimates the core temperature and the cooling resistance, which reveals a failing cooling system. A thermal anomaly detector checks whether the measured surface temperature rises faster than the known heat could explain even without any cooling (an ``adiabatic envelope''); if so, an unknown heat source is present and the BMS goes to LIMP-HOME. If the surface keeps warming after a SAFE-STOP although no current flows, the BMS raises a \emph{thermal event} and the dashboard tells the occupants to leave the vehicle, in the spirit of the thermal-propagation warning required by UN GTR No.\,20.
 
+The cut itself is kept simple, so that it works even when the rest of the software does not. In SAFE-STOP the BMS sends zero allowed current on CAN \emph{and} opens a contactor relay that it drives directly. A watchdog resets the controller if the software stops answering for about 100\,ms, and a flash checksum is verified at start-up; after either event the BMS starts in SAFE-STOP and stays there until it is restarted on purpose. A milder state is left only after the cause has been gone for 10\,s, so the limit cannot flicker. On the bench an LED bar driven by PWM brightens and dims with the allowed current, so the limit can be seen (\cref{ch:hardware}).
+
 \section{Simulink model and cross-verification}\label{sec:simulink}
+% Destek aracı: dört sütunu da tek modelde gösterir
 % Simulink (taslak 5): ne, neden, nasıl (simulink_ogren/MODEL_REHBERI.md)
 \emph{What:} a Simulink model of the whole closed loop, from the driver to the BMS. \emph{Why:} it shows the signal flow at a glance, it is the common tool of automotive control design, and it gives an independent check of the C code. \emph{How:} the battery is built from basic blocks, the BMS calls the same functions that were translated to C, and the results are compared with Python and C.
 
