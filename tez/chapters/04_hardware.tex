@@ -75,7 +75,7 @@ Uno A0 & Potentiometer wiper & Fault severity \\\bottomrule
 \end{table}
 
 \section{CAN messages}
-\Cref{tab:canmsg} lists the messages on the bus. All signals are little-endian; every message carries a 4-bit alive counter in byte 6 and the CRC-8 of bytes 0--6 in byte 7 (\cref{sec:bg_can}). The periodic messages are sent every 100\,ms: the twin's two measurement frames start each BMS step, the BMS answers with its control, status and balancing frames, and the five cell-voltage frames follow at 5\,ms intervals. The logic analyser measured 112--122 bits per frame including stuff bits, so the eleven periodic frames use about 1.2\,kbit per period, or 2.3\,\% of the 500\,kbit/s bus.
+\Cref{tab:canmsg} lists the messages on the bus. All signals are little-endian; every message carries a 4-bit alive counter in byte 6 and in byte 7 the CRC-8 over the identifier and bytes 0--6 (\cref{sec:can}). The periodic messages are sent every 100\,ms: the twin's two measurement frames start each BMS step, the BMS answers with its control, status and balancing frames, and the five cell-voltage frames follow at 5\,ms intervals. The logic analyser measured 112--122 bits per frame including stuff bits, so the eleven periodic frames use about 1.2\,kbit per period, or 2.3\,\% of the 500\,kbit/s bus.
 
 \begin{table}[htbp]\centering\small
 \caption{CAN messages (11-bit identifiers, 8 data bytes, 100\,ms period unless noted).}\label{tab:canmsg}
