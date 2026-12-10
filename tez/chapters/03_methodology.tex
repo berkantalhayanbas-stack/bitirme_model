@@ -5,7 +5,7 @@ The system has four layers (\cref{fig:arch}): the \emph{physical layer} is the d
 \fig{system_block_diagram}{0.95}{System architecture.}{fig:arch}
 
 \section{Digital twin of the pack}
-The twin simulates a 19S12P pack (58.2\,Ah, about 4\,kWh): 19 series groups, each with its own SOC and a two-RC electrical model, a two-node thermal model and a simple vehicle model that turns a drive cycle into a current demand. Its parameters come from public measurements of 40 LG M50T cells \citep{kirkaldy2024}: the OCV curve, the resistances and their temperature dependence. The groups differ slightly (a fixed spread table with one weak group and an initial SOC spread of $\pm$1.2\,\%), so the BMS sees a realistic cell imbalance.
+The twin stands in for the real pack. If it does not behave like real cells, a test of the BMS proves little, so its parameters come from measured data. The twin simulates a 19S12P pack (58.2\,Ah, about 4\,kWh): 19 series groups, each with its own SOC and a two-RC electrical model, a two-node thermal model and a simple vehicle model that turns a drive cycle into a current demand. Its parameters come from public measurements of 40 LG M50T cells \citep{kirkaldy2024}: the OCV curve, the resistances and their temperature dependence. The groups differ slightly (a fixed spread table with one weak group and an initial SOC spread of $\pm$1.2\,\%), so the BMS sees a realistic cell imbalance.
 
 The twin can also be aged. For a state of health SOH it scales the capacity by SOH and all resistances by
 \begin{equation}
@@ -15,47 +15,54 @@ The twin can also be aged. For a state of health SOH it scales the capacity by S
 a relation fitted to the 40 Kirkaldy cells (\cref{sec:modelacc}). The twin adds realistic sensor noise and clips its current to the limit sent by the BMS, which closes the loop. It runs at 10\,Hz on an Arduino Uno. \Cref{app:params} lists all parameters and their sources.
 
 \section{CAN communication}\label{sec:can}
-% CAN (taslak 4): E2E koruma, alıcı izleyicisi, zaman aşımları, DBC/Wireshark, hat yükü. Kaynak: bms_can.h/.c
-The twin and the BMS exchange eleven messages over classical CAN at 500\,kbit/s (\cref{tab:canmsg} in \cref{ch:hardware}). Every 100\,ms the twin sends the pack voltage, current and surface temperature (0x101), the minimum and maximum group voltage and the ambient temperature (0x102) and the 19 group voltages in five frames (0x110--0x114); the BMS answers with its control (0x201), status (0x202) and balancing (0x210) frames. A command message (0x301) restarts the BMS, sets the SOC, resets the health record or injects faults into the twin.
+% CAN (taslak 5): ne, neden, nasıl. Kaynak: bms_can.h/.c
+\emph{What:} the twin and the BMS talk only over a CAN bus. \emph{Why:} a vehicle BMS receives its measurements this way, and a lost or corrupted message must never be taken for a valid one. \emph{How:} compact frames, a counter and a checksum in every frame, and timeouts that end in a safe stop.
 
-\paragraph{Packing.} Signals are packed little-endian with fixed scaling: 0.1\,V, 0.1\,A and 0.1\,°C for the pack, 12 bits with 1\,mV resolution and a 1\,V offset for the group voltages, so four groups fit into one frame (\cref{fig:canlayout}). Compared with one frame per signal, the packing reduces the bus time of the measurements by about 60\,\% (\cref{fig:canload}).
+\paragraph{Messages.} Eleven messages run at 500\,kbit/s (\cref{tab:canmsg}). Every 100\,ms the twin sends the pack voltage, current and surface temperature (0x101), the lowest and highest group voltage with the ambient temperature (0x102) and the 19 group voltages (0x110--0x114). The BMS answers with the allowed current (0x201), its status (0x202) and the balancing command (0x210). A command message (0x301) restarts the BMS, sets the SOC or injects faults into the twin.
+
+\paragraph{Packing.} Signals are scaled to whole numbers (0.1\,V, 0.1\,A, 0.1\,°C) and the group voltages to 12 bits with 1\,mV resolution, so four groups fit into one frame (\cref{fig:canlayout}). This uses about 60\,\% less bus time than one frame per signal (\cref{fig:canload}).
 
 \fig{can_frame_layout}{0.95}{Layout of the pack measurement frame 0x101 and of a cell-voltage frame.}{fig:canlayout}
 
-\paragraph{End-to-end protection.} The CAN controller protects each frame on the wire, but it cannot see a sender that stops, repeats an old frame or corrupts the data before sending it. Every frame therefore carries a 4-bit alive counter in byte 6 and, in byte 7, a CRC-8 (SAE J1850 polynomial 0x1D \citep{sae_j1850}) over the two bytes of the identifier and data bytes 0--6. Including the identifier means that a frame received under the wrong identifier fails the check, as in the ``data ID'' of AUTOSAR end-to-end protection.
+\paragraph{End-to-end protection.} CAN already checks each frame on the wire, but it cannot tell when a sender stops, repeats an old frame or sends wrong data. So every frame carries a 4-bit counter and a CRC-8 (SAE J1850 \citep{sae_j1850}) over the identifier and the data. Because the identifier is included, a frame that arrives under the wrong identifier also fails the check.
 
-\paragraph{Receiver monitoring.} For each periodic message the BMS keeps a monitor with the last valid counter and the time of the last valid frame. A frame is accepted if its CRC is correct and its counter advanced by one; a step of two or three is accepted and the missing frames are counted as lost; a repeated counter (frozen sender) or a larger jump is rejected and the counter is re-synchronised. After 250\,ms without a valid frame the monitor raises a fault flag, and after 500\,ms it declares the measurement line lost, which latches SAFE-STOP: in practice four consecutive lost frames stop the vehicle (\cref{fig:canmon}a). At power-up the first frame may take up to 2\,s while the other nodes start, so the timeout is extended to 2\,s until the first valid frame (\cref{fig:canmon}b). Commands are accepted only with a correct CRC and a new counter value, and during the first second after start-up all commands are ignored, because frames sent while the BMS was off wait in the sender's buffer and would otherwise be delivered at once. Seventeen unit tests with shared test vectors cover lost, frozen, jumping and corrupted frames in the Python and MATLAB models of the monitor, which follow the C code step by step.
+\paragraph{Receiver rules.} The BMS accepts a frame only if the checksum is right and the counter has moved on. A jump of two or three is accepted and counted as lost frames; a frozen or wildly jumping counter is rejected. After 250\,ms without a valid frame the BMS raises a fault, and after 500\,ms, about four lost frames, it stops the pack (\cref{fig:canmon}a). At power-up the other nodes need time to start, so the first frame may take up to 2\,s (\cref{fig:canmon}b). Commands are ignored for one second after start-up, because frames sent while the BMS was off are still waiting in the sender and would otherwise all arrive at once. Seventeen unit tests with shared vectors check these rules.
 
 \fig{can_monitor}{0.95}{CAN timeout handling: (a) a frame loss of 0.3\,s only raises the fault flag, a loss of 0.5\,s leads to SAFE-STOP; (b) no measurements from power-up: SAFE-STOP after the 2\,s start-up timeout.}{fig:canmon}
 
-\paragraph{Tooling and bus load.} All messages are described in a CAN database (DBC) file. A test encodes 14\,000 random frames with the firmware encoder and checks that the DBC decodes every signal identically, and a Wireshark dissector generated from the DBC decodes the bus, checks the CRC and the counter and reports the length of every frame including stuff bits. A logic analyser built from the STM32 itself (timer-triggered DMA sampling of the CAN receive pin) measured 112--122 bits per frame; the periodic traffic uses about 2.3\,\% of the bus, so the latency of the high-priority measurement frames is bounded by one frame time (about 0.24\,ms).
+\paragraph{Tools and bus load.} A CAN database (DBC) file describes every message, so standard tools can read the bus; a test encodes 14\,000 random frames with the firmware and checks that the DBC decodes them identically. A Wireshark plug-in generated from the DBC also checks the CRC and the counter. A logic analyser built from the STM32 itself measured 112--122 bits per frame, so the periodic traffic uses only 2.3\,\% of the bus.
 
 \fig{can_bus_load}{0.9}{Bus load of the measurement frames: signal packing against one frame per signal, and the load measured on the bus.}{fig:canload}
 
 \section{State estimation with extended Kalman filters}\label{sec:ekf}
-% EKF (taslak 4): SOC EKF (5 durum) ve ısıl EKF (3 durum); sabitler bms_config.h ile aynı
-Two extended Kalman filters run in every 100\,ms step (\cref{sec:bg_soc}): one for the SOC and the electrical states, one for the temperatures and the cooling. The second uses the SOC estimate of the first to compute the heat, so they run in this order. Both are written in single-precision C with a Joseph-form covariance update, which keeps the covariance symmetric and positive in float32; the same equations exist in Python and MATLAB, and the C and Python versions agree within 0.0013 SOC points with the same state in every step.
+% EKF (taslak 5): ne, neden, nasıl; sabitler bms_config.h ile aynı
+\emph{What:} two extended Kalman filters, one for the SOC and one for the temperatures. \emph{Why:} the SOC, the core temperature and the state of the cooling cannot be measured, yet every current limit depends on them. \emph{How:} each filter predicts with the cell model of \cref{ch:background} and corrects itself with the measurement every 100\,ms. The thermal filter needs the heat, which depends on the SOC, so it runs second.
+
+Both filters are written in single-precision C. The covariance is updated in Joseph form, which keeps it symmetric and positive in 32-bit floating point. The C and Python versions agree within 0.0013 SOC points with the same state in every step.
 
 \subsection{SOC filter}
-The state of the SOC filter is
+The filter tracks five states:
 \begin{equation}
   x = [\,z,\ v_1,\ v_2,\ b_I,\ k_R\,]^\top,
 \end{equation}
-the SOC $z$, the two RC voltages of the pack, the current-sensor offset $b_I$ and the resistance scale $k_R$ (the ratio of the present to the nominal series resistance). With the corrected current $i = i_\mathrm{meas} - b_I$ the prediction is
+the SOC $z$, the two RC voltages, the current-sensor offset $b_I$ and the resistance scale $k_R$ (present over nominal series resistance). The offset state removes the slow drift of Coulomb counting; the resistance state lets the filter follow an ageing cell.
+
+\paragraph{Prediction.} With the corrected current $i = i_\mathrm{meas} - b_I$:
 \begin{align}
   z^- &= z - \frac{\Delta t}{3600\,Q}\, i, \\
-  v_k^- &= a_k v_k + R_k (1 - a_k)\, i, \qquad a_k = e^{-\Delta t/(R_k C_k)},\quad k = 1, 2,\\
-  b_I^- &= b_I, \qquad k_R^- = k_R,
+  v_k^- &= a_k v_k + R_k (1 - a_k)\, i, \qquad a_k = e^{-\Delta t/(R_k C_k)},\quad k = 1, 2,
 \end{align}
-where $Q$ is the pack capacity (the learned capacity once available, \cref{sec:soh}) and all resistances follow the Arrhenius law (\cref{eq:bg_arrhenius}) with the estimated temperature. The offset and the resistance scale are modelled as random walks. The measurement is the pack voltage of frame 0x101,
+while $b_I$ and $k_R$ stay constant apart from process noise. $Q$ is the pack capacity, the learned one once available (\cref{sec:soh}), and the resistances follow the Arrhenius law (\cref{eq:bg_arrhenius}).
+
+\paragraph{Correction.} The filter compares its prediction with the measured pack voltage,
 \begin{equation}
   y = N_s\, U_\mathrm{OCV}(z) - k_R R_0\, i - v_1 - v_2,
 \end{equation}
-with the OCV given by a 7th-order polynomial fitted to the measured M50T table. The output Jacobian is
+where the OCV is a 7th-order polynomial fitted to the measured M50T table. The output Jacobian
 \begin{equation}
-  C = \left[\, N_s\, U_\mathrm{OCV}'(z),\ -1,\ -1,\ k_R R_0,\ -R_0\, i \,\right],
+  C = \left[\, N_s\, U_\mathrm{OCV}'(z),\ -1,\ -1,\ k_R R_0,\ -R_0\, i \,\right]
 \end{equation}
-which shows where each state becomes observable: the SOC through the slope of the OCV curve, the offset through the voltage drop it causes, and the resistance scale only when current flows. \Cref{tab:ekftune} lists the tuning.
+shows when each state can be seen: the SOC through the slope of the OCV curve, the offset through the voltage drop it causes, and the resistance only while current flows. \Cref{tab:ekftune} gives the tuning.
 
 \begin{table}[htbp]\centering\small
 \caption{Tuning of the two Kalman filters (per 100\,ms step).}\label{tab:ekftune}
@@ -72,17 +79,23 @@ Thermal filter $R_e$ & (0.3\,°C)$^2$ + quantisation & sensor noise and 0.1\,°C
 \end{tabularx}
 \end{table}
 
-Four measures make the filter robust on the real bench. First, at start-up the contactor stays open for one second, so the measured current is pure offset: the filter starts with this value for $b_I$, and an offset above 3\,A is reported as a sensor fault. Second, the gain of $k_R$ is held at zero for the first 120\,s, because the filter starts at 50\,\% SOC and would otherwise explain the initial voltage error as a resistance change (this drove $k_R$ to its limit of 2.0 in an early bench test). Third, an innovation larger than ten standard deviations is rejected as a measurement spike, but after five rejections in a row the update is accepted again, so a real step cannot lock the filter out. Fourth, after every update the SOC is limited to $[0, 1]$ and $k_R$ to $[0.5, 2.0]$; without the limit, a restart on an empty pack had driven the SOC to $-21$\,\%.
+\paragraph{Lessons from the bench.} A textbook EKF was not enough on real hardware; four small additions made it reliable.
+\begin{itemize}
+  \item \emph{Offset at start-up.} The contactor stays open for one second, so the measured current is pure offset. The filter starts from it, and an offset above 3\,A is reported as a sensor fault.
+  \item \emph{Resistance frozen for 120\,s.} The filter starts at 50\,\% SOC; without the freeze it read the first voltage error as a resistance change and drove $k_R$ to its limit of 2.0.
+  \item \emph{Spike gate.} An innovation above ten standard deviations is ignored, but never more than five times in a row, so a real change cannot lock the filter out.
+  \item \emph{Physical limits.} The SOC is kept within $[0, 1]$ and $k_R$ within $[0.5, 2.0]$; before this, a restart on an empty pack pushed the SOC to $-21$\,\%.
+\end{itemize}
 
 \subsection{Thermal filter}
-The thermal filter uses the two-node model of \cref{sec:bg_thermal} with the state
+The thermal filter tracks three states with the two-node model of \cref{sec:bg_thermal}:
 \begin{equation}
   x_T = [\,T_c,\ T_s,\ g\,]^\top, \qquad g = 1/R_u,
 \end{equation}
-the core temperature, the surface temperature and the cooling conductance. The heat input $q = i\,(U_\mathrm{OCV}(\hat z) - v)$ per cell uses the SOC estimate of the first filter, and the only measurement is the surface temperature of frame 0x101. The conductance is a random walk; because it multiplies $T_a - T_s$ in the model, it becomes observable whenever heat flows from the pack to the ambient. A falling $g$, i.e.\ an estimated $R_u$ above 18\,K/W (twice the nominal value), raises the cooling alarm, which is cleared below 15\,K/W. A lower bound of $0.2/R_u$ keeps $g$ physical. When the temperature sensor is declared invalid, the filter runs on the model alone, so the core temperature remains available for the decision logic in LIMP-HOME.
+the core temperature, the surface temperature and the cooling conductance. It takes the heat $q = i\,(U_\mathrm{OCV}(\hat z) - v)$ from the SOC estimate and corrects itself with the measured surface temperature. The conductance can be seen whenever heat flows from the pack to the air. If the estimated $R_u$ rises above 18\,K/W, twice the normal value, the BMS raises a cooling alarm, which clears below 15\,K/W. If the temperature sensor fails, the filter keeps running on the model alone, so the core temperature stays available.
 
 \section{State of health}\label{sec:soh}
-Battery health is shown the way consumer devices show it: as the remaining \emph{maximum capacity} in per cent of the nominal 58.2\,Ah, together with the resistance growth and the number of equivalent full cycles. Capacity and resistance are estimated separately.
+An aged pack holds less charge, and a SOC filter that assumes the nominal capacity drifts. The BMS therefore measures the remaining capacity itself, between long rests, and keeps it in flash. Battery health is shown the way consumer devices show it: as the remaining \emph{maximum capacity} in per cent of the nominal 58.2\,Ah, together with the resistance growth and the number of equivalent full cycles. Capacity and resistance are estimated separately.
 
 \paragraph{Capacity.} After a long rest the cell voltage equals the OCV, which gives the SOC independently of the capacity. Between two such rest points A and B the BMS integrates the current, so the capacity follows without using the EKF SOC (which itself depends on the capacity):
 \begin{equation}
@@ -104,7 +117,7 @@ where $n$ is the number of accepted measurements, capped at 5 so the estimate ke
 A decision tree that estimated the SOH from usage and resistance was also tried. It needed a resistance value from sharp current steps, which a smooth drive rarely provides, so its output stayed near 100\,\% on the bench; it was replaced by the capacity measurement above.
 
 \section{Battery stress index}\label{sec:stress}
-The stress index $\Psi \in [0, 1]$ summarises how hard the current conditions load the battery. Each condition $i$ gives a sub-index $\Psi_i \in [0, 1]$, and the sub-indices are combined with a probabilistic OR:
+Hard limits act only when something is already wrong. The stress index acts earlier: it rates how hard the present conditions load the battery and lowers the current step by step. The stress index $\Psi \in [0, 1]$ summarises how hard the current conditions load the battery. Each condition $i$ gives a sub-index $\Psi_i \in [0, 1]$, and the sub-indices are combined with a probabilistic OR:
 \begin{equation}
   \Psi = 1 - \prod_i \left(1 - \Psi_i\right).
   \label{eq:psi}
@@ -148,7 +161,7 @@ On the BMS, every 0.1\,s the cycle ageing rate is $R_\mathrm{cyc} = S(T, m, d)/S
 The ageing model is generated from one training script into C for the BMS, Python for the simulation and MATLAB for the Simulink model, and the three versions are checked against each other.
 
 \section{Decision and alert mechanism}
-Instead of fixed alarm thresholds, the BMS limits the current in four graded states:
+The decision logic turns all estimates into the one number the vehicle needs: how much current it may draw. Instead of fixed alarm thresholds, the BMS limits the current in four graded states:
 \begin{description}
   \item[NORMAL] datasheet current, reduced only by the stress index and the SOP margins;
   \item[DERATE] reduced current because of high temperature, a cooling problem, a fast temperature rise or low voltage headroom;
@@ -159,20 +172,20 @@ Instead of fixed alarm thresholds, the BMS limits the current in four graded sta
 Two estimators feed this logic. The thermal Kalman filter (\cref{sec:ekf}) estimates the core temperature and the cooling resistance, which reveals a failing cooling system. A thermal anomaly detector checks whether the measured surface temperature rises faster than the known heat could explain even without any cooling (an ``adiabatic envelope''); if so, an unknown heat source is present and the BMS goes to LIMP-HOME. If the surface keeps warming after a SAFE-STOP although no current flows, the BMS raises a \emph{thermal event} and the dashboard tells the occupants to leave the vehicle, in the spirit of the thermal-propagation warning required by UN GTR No.\,20.
 
 \section{Simulink model and cross-verification}\label{sec:simulink}
-% Simulink (taslak 4): bms_v2 modeli (simulink_ogren/), Stateflow, eşdeğerlik testleri (MODEL_REHBERI.md)
-Every BMS function exists in three languages: Python for design and studies, MATLAB/Simulink for a closed-loop system model, and C for the microcontroller. Simulink makes the signal flow visible and is the common language of automotive control development; the C code is the one that runs on the vehicle. Keeping the three equal is part of the method: a change in one is not accepted until the others agree.
+% Simulink (taslak 5): ne, neden, nasıl (simulink_ogren/MODEL_REHBERI.md)
+\emph{What:} a Simulink model of the whole closed loop, from the driver to the BMS. \emph{Why:} it shows the signal flow at a glance, it is the common tool of automotive control design, and it gives an independent check of the C code. \emph{How:} the battery is built from basic blocks, the BMS calls the same functions that were translated to C, and the results are compared with Python and C.
 
-The Simulink model (\cref{fig:slx}) has four subsystems coloured by role. The \emph{driver} subsystem turns the drive cycle into a current demand and clips it to the current allowed by the BMS one step earlier, as the inverter does after receiving frame 0x201. The \emph{battery pack} is built from basic blocks: Coulomb counting with a discrete integrator, the OCV as a lookup table, the RC branches as explicit first-order loops with temperature-dependent coefficients, and the two-node thermal model. The \emph{sensors and CAN} subsystem adds noise, offset, faults and the CAN resolution, and passes a single bus to the BMS, which sees nothing else. The \emph{BMS} subsystem calls the same MATLAB functions that were translated to C: CAN reception, sensor diagnostics, the two Kalman filters, resistance estimation and the decision logic.
+The model has four subsystems, coloured by role (\cref{fig:slx}). The \emph{driver} turns the drive cycle into a current request and clips it to the limit the BMS sent one step earlier, as an inverter would after receiving frame 0x201. The \emph{battery pack} is built from blocks: a discrete integrator counts the charge, a lookup table gives the OCV, and the RC branches and the two thermal nodes are explicit first-order loops. The \emph{sensors and CAN} block adds noise, offset, faults and the CAN resolution, and hands the BMS a single bus; the BMS sees nothing else. The \emph{BMS} runs CAN reception, sensor checks, the two Kalman filters, resistance estimation and the decision logic.
 
 \fig{0_top_level}{0.95}{Top level of the Simulink model: driver, battery pack (truth), sensors and CAN, and BMS; the allowed current returns to the driver with a one-step delay, as over CAN.}{fig:slx}
 
-The operating mode is a Stateflow chart (\cref{fig:stateflow}). The decision function computes the requested mode and the hard-limit flag; the chart owns the transitions. A hard limit (core above 60\,°C, cell voltage outside its limits for 1\,s, lost CAN) leads to SAFE-STOP, which is latched; a stricter mode is entered at once, and a less strict mode only after the request has held for 10\,s, which prevents the state from toggling.
+A Stateflow chart owns the operating mode (\cref{fig:stateflow}). A hard limit (core above 60\,°C, cell voltage out of range for 1\,s, lost CAN) leads to SAFE-STOP and stays there. A stricter mode starts at once; a milder one only after the request has held for 10\,s, so the state cannot flicker.
 
 \fig{4a_operating_mode_stateflow}{0.9}{Stateflow chart of the operating mode.}{fig:stateflow}
 
-Three checks tie the model to the other implementations. The block-built pack reproduces the Python twin over 24\,940 steps with a pack-voltage difference below 0.001\,mV. The Stateflow chart gives the same state as the reference decision logic on all 34\,830 unit-test vectors. Seven closed-loop scenarios (open and closed loop, hot day with a cooling fault, open temperature sensor, CAN loss, weak group, aged pack) give identical results in the block model and in the earlier function-based model in all twelve logged signals. Between C and Python, the SOC differs by at most 0.0013 points with identical states, and the SOH learning gives identical results in all 321\,366 steps of the 100-day run (\cref{ch:results}); the processor-in-the-loop test then checks that the board reproduces the PC build of the C code.
+Three checks tie the model to the other versions. The block-built pack matches the Python twin over 24\,940 steps within 0.001\,mV. The Stateflow chart gives the same state as the reference decision logic on all 34\,830 test vectors. Seven closed-loop scenarios (open and closed loop, hot day with a cooling fault, open temperature sensor, CAN loss, weak group, aged pack) give identical results in all twelve logged signals. Together with the C--Python agreement of \cref{sec:ekf}, this means the figures in this thesis do not depend on which version produced them.
 
 \section{Cloud integration and dashboard}
-The BMS writes one telemetry line per step to its serial port (SOC, SOH, temperatures, allowed current, state, stress sub-indices) and an event line whenever its state changes. A Python gateway on a PC groups the lines into 1\,s batches and sends them over HTTPS to a PHP server with an SQLite database. The gateway authenticates with an API key and numbers each batch, so the server rejects repeated batches \citep{naseri2023}. The dashboard only monitors; all safety decisions stay on the BMS.
+The cloud part lets a person follow the battery from anywhere. It only watches; it never sends commands to the BMS. The BMS writes one telemetry line per step to its serial port (SOC, SOH, temperatures, allowed current, state, stress sub-indices) and an event line whenever its state changes. A Python gateway on a PC groups the lines into 1\,s batches and sends them over HTTPS to a PHP server with an SQLite database. The gateway authenticates with an API key and numbers each batch, so the server rejects repeated batches \citep{naseri2023}. The dashboard only monitors; all safety decisions stay on the BMS.
 
 The dashboard has two views. The \emph{overview} looks like the instrument cluster of an electric vehicle: a battery arc with SOC and estimated range, the speed, a power arc with the BMS charge and discharge limits marked on it, the state, and a battery-health card with the maximum capacity, the cycle count and the stress index with its dominant cause. The \emph{technical details} view shows every signal over time: currents and limits, temperatures, group voltage spread, the six stress sub-indices, ageing rates and damage, $k_R$, SOH, CAN error counters and the reaction times of the bench fault tests.

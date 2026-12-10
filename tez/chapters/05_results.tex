@@ -1,5 +1,7 @@
 \chapter{Results and discussion}\label{ch:results}
 
+Each section of this chapter answers one question: does this part work, and how well? Every number comes from the twin, from the microcontroller or from the bench, and the section says which.
+
 \section{Model accuracy}\label{sec:modelacc}
 The twin is only as good as its cell model. The OCV curve was rebuilt from the GITT tests of the M50T data set and validated on cells that were not used to build it: the voltage error fell from 64.7\,mV with a literature curve for the sister cell \citep{chen2020} to 17.0\,mV (\cref{fig:ocv}). The temperature dependence of the resistances and the resistance growth with ageing (\cref{eq:agedR}; 40 cells, giving $R/R_\mathrm{new} = 1.26$ at the end-of-life SOH of 80\,\%) were also fitted to the measurements.
 
@@ -29,7 +31,7 @@ The age and mileage of the pack are unknown, so its health was estimated with th
 \fig{real_pack_age_estimate}{0.95}{Expected SOH of the real pack for different use: (a) over age, (b) cycle and calendar contributions.}{fig:realage}
 
 \section{SOC estimation accuracy}
-\Cref{tab:soc} compares SOC estimators on the same reference drive. The EKF with temperature-dependent resistance and offset state has the lowest error.
+How close is the SOC of the BMS to the truth? \Cref{tab:soc} compares four estimators on the same reference drive. The EKF with temperature-dependent resistance and offset state has the lowest error.
 
 \begin{table}[htbp]\centering\small
 \caption{SOC estimation error on the reference drive (after 60\,s).}\label{tab:soc}
