@@ -6,6 +6,17 @@ Recent work combines the BMS with a \emph{digital twin}, a virtual replica of th
 
 This thesis takes the same three building blocks (digital twin, SOC estimation, cloud monitoring) and adds the part a vehicle needs: a BMS controller that limits the current and reacts safely to faults. The digital twin is used in a second role as well: it replaces the physical pack on the test bench, so that faults which are too dangerous for real cells can be tested repeatably.
 
+\section*{Four pillars}
+% Dört temel mekanik (taslak 6): tezin omurgası
+The work stands on four pillars. Each one has its own question, and the chapters follow them in this order.
+\begin{enumerate}
+  \item \textbf{Digital twin and battery emulator.} \emph{What:} a model of the pack, running on a small board that pretends to be the pack. \emph{Why:} a real pack cannot be overheated or shorted on a student bench, yet these are the cases a BMS exists for. \emph{How:} the model is fitted to measured LG M50T cells, runs on an Arduino Uno that speaks CAN, and is built a second time from Simulink blocks inside a model of the whole loop. \emph{Finding:} 17\,mV OCV error on unseen cells, a real pack of the same design as balanced as the twin, and the Simulink pack within 0.001\,mV of the Python twin.
+  \item \textbf{Bidirectional CAN network.} \emph{What:} the only link between pack and BMS; measurements go one way, limits and commands the other. \emph{Why:} that is how a vehicle works, and a lost or corrupted message must never pass as valid. \emph{How:} packed signals, a counter and a CRC in every frame, and timeouts that end in a safe stop. \emph{Finding:} zero lost frames in ten minutes at 2.3\,\% bus load; a dead line stops the pack.
+  \item \textbf{Signal processing and machine learning.} \emph{What:} turning noisy voltage, current and temperature into SOC, core temperature, cooling state, health and ageing rate. \emph{Why:} none of these can be measured, and every decision depends on them. \emph{How:} two Kalman filters, capacity learning between rests, and an ageing model that joins physics with a learned correction. \emph{Finding:} 0.28\,\% SOC RMSE, and 0.89 instead of 3.08\,\% on an aged pack once the capacity is learned.
+  \item \textbf{Decision that cuts power safely.} \emph{What:} one number for the vehicle, the allowed current, and a contactor that opens when nothing else is safe. \emph{Why:} estimates protect nothing by themselves. \emph{How:} a stress index lowers the current early, four graded states take over at hard limits, and a watchdog and a flash check guard the software itself. \emph{Finding:} 1000 of 1000 randomised runs on the STM32 pass, with no false alarm and external heat found in a median 8\,s.
+\end{enumerate}
+A cloud dashboard shows all four at work.
+
 \section*{Contributions}
 \begin{enumerate}
   \item A BMS controller for a 19S12P pack on an STM32 microcontroller: SOC estimation with an extended Kalman filter (EKF), core-temperature estimation, detection of unexplained heating and a graded current limit (NORMAL, DERATE, LIMP-HOME, SAFE-STOP).
@@ -16,4 +27,14 @@ This thesis takes the same three building blocks (digital twin, SOC estimation, 
   \item Verification from simulation to the hardware bench, including 1000 randomised runs on the microcontroller.
 \end{enumerate}
 
-\Cref{ch:background} gives the background, \cref{ch:method} the methodology, \cref{ch:hardware} the hardware, \cref{ch:results} the results and \cref{ch:conclusion} the conclusion.
+\section*{What is new}
+% Yenilik iddiaları (taslak 4): yalnız atıf yapılan çalışmalara göre, abartısız
+Compared with the works cited in this thesis, four aspects go beyond what they report. The claims are limited to these works; a full survey of commercial BMS products was not possible.
+\begin{enumerate}
+  \item \textbf{From monitoring to control.} The cloud BMS of \citet{nejakar2025} reports and raises threshold alarms; here the same building blocks (twin, SOC estimation, cloud) are joined with a controller that limits the current in four graded states and states the reason for every limit.
+  \item \textbf{A stress index that separates power from information.} Six conditions are combined with a probabilistic OR, but only the thermal share cuts the driving power and only the ageing rate cuts the charge current; health and imbalance are shown, not enforced. In an aged, hot pack this keeps the vehicle drivable (power share 0.60) while the total stress reads 0.97 (\cref{sec:stress}).
+  \item \textbf{Detection of unexplained heat with an adiabatic envelope.} Lin et al.\ detect a changed cooling resistance with a thermal observer \citep{lin2014}; the detector here instead asks whether the measured temperature rises faster than the known heat could explain \emph{even without any cooling}, which separates an external heat source from poor cooling within seconds and without a threshold on the temperature itself.
+  \item \textbf{A low-cost, CAN-only hardware-in-the-loop bench with on-target statistics.} Laboratory HIL rigs use real-time simulators and cell emulators \citep{barreras2016,bui2019}, and digital twins have recently been proposed as HIL plants \citep{pandit2023,jacob2025}. Here the twin runs on an 8-bit microcontroller and meets the BMS only on the CAN bus with end-to-end protection, and the same twin and BMS code ran 1000 randomised closed-loop scenarios on the STM32 itself, with verdicts identical to the PC build.
+\end{enumerate}
+
+The main findings that support these contributions are summarised in \cref{ch:conclusion}. \Cref{ch:background} gives the background, \cref{ch:method} the methodology pillar by pillar, \cref{ch:hardware} the hardware, \cref{ch:results} the results in the same order and \cref{ch:conclusion} the conclusion.

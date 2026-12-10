@@ -1,26 +1,109 @@
 \chapter{Hardware setup}\label{ch:hardware}
+% Donanım (taslak 4, 2026-12-10): blok şema, bileşenler, kablolama, CAN mesajları, yazılım yapısı,
+% tezgâh fotoğrafı, tezgâhtan dersler. Pin ve mesaj bilgisi bms_ecu deposundan (docs/bench_wiring.md, bms.dbc).
 
-\Cref{tab:hw} lists the bench. The BMS and the twin run on separate boards and share only the CAN bus, so the BMS sees the same kind of data it would get from a real pack.
+The test bench is a hardware-in-the-loop setup: the BMS runs on its own microcontroller and the pack is replaced by the digital twin on a second microcontroller. The two boards share only the CAN bus and a common ground, so the BMS sees the same kind of data it would get from the measurement electronics of a real pack. \Cref{fig:hwblock} shows the structure and \cref{tab:hw} lists the components.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.92, transform shape,
+  blk/.style={draw, rounded corners=2pt, align=center, minimum height=1.0cm, font=\small, fill=gray!8},
+  sm/.style={draw, rounded corners=2pt, align=center, minimum height=0.7cm, font=\footnotesize},
+  lnk/.style={-{Latex[length=2mm]}, thick},
+  bus/.style={thick, double distance=1.5pt},
+  lbl/.style={font=\scriptsize, align=center}]
+  % ECU tarafı
+  \node[blk, minimum width=3.4cm] (ecu) at (0,0) {BMS controller\\ STM32G431 (NUCLEO)};
+  \node[sm] (tja) at (0,-1.9) {TJA1050\\ transceiver};
+  \node[sm] (relay) at (-4.9,0.7) {Relay\\ (contactor)};
+  \node[sm] (uln) at (-4.9,-0.7) {ULN2003\\ + LED bar};
+  \node[sm] (pc) at (0,2.1) {PC gateway\\ (USB serial)};
+  \node[sm] (cloud) at (-4.9,2.1) {Web server\\ + dashboard};
+  % ikiz tarafı
+  \node[blk, minimum width=3.4cm] (twin) at (6.2,0) {Digital twin\\ Arduino Uno};
+  \node[sm] (mcp) at (6.2,-1.9) {MCP2515\\ + transceiver};
+  \node[sm] (btn) at (9.3,0.9) {5 buttons\\ + potentiometer};
+  \node[sm] (lcd) at (9.3,-0.6) {LM35, I$^2$C LCD\\ (optional)};
+  \node[sm] (pc2) at (6.2,2.1) {PC (USB serial)\\ commands, log};
+  % bağlantılar
+  \draw[lnk] ([yshift=0.2cm]ecu.west) -- ++(-1.4,0) node[lbl, midway, above] {PB5} |- (relay.east);
+  \draw[lnk] ([yshift=-0.2cm]ecu.west) -- ++(-1.4,0) node[lbl, midway, below] {PA8 PWM} |- (uln.east);
+  \draw[lnk] (ecu.north) -- (pc.south) node[lbl, midway, right] {LPUART1\\ 115\,200 bit/s};
+  \draw[lnk] (pc.west) -- (cloud.east) node[lbl, midway, above] {HTTPS};
+  \draw[lnk, <->] (ecu.south) -- (tja.north) node[lbl, midway, right] {FDCAN1\\ PA11/PA12};
+  \draw[lnk, <->] (twin.south) -- (mcp.north) node[lbl, midway, left] {SPI};
+  \draw[lnk] (btn.west) -- ++(-0.7,0) |- ([yshift=0.25cm]twin.east);
+  \draw[lnk] (lcd.west) -- ++(-0.7,0) |- ([yshift=-0.25cm]twin.east);
+  \draw[lnk, <->] (twin.north) -- (pc2.south);
+  \draw[bus] (tja.east) -- (mcp.west) node[lbl, midway, above] {CAN bus, 500\,kbit/s}
+    node[lbl, midway, below] {2 $\times$ 120\,$\Omega$ termination};
+\end{tikzpicture}
+\caption{Block diagram of the test bench. Only the CAN bus (and ground) crosses between the BMS (left) and the digital twin (right).}\label{fig:hwblock}
+\end{figure}
 
 \begin{table}[htbp]\centering\small
 \caption{Hardware of the test bench.}\label{tab:hw}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
 Component & Role \\\midrule
-STM32 NUCLEO-G431RB (Cortex-M4F, 170\,MHz) & BMS controller; floating-point unit, CAN controller, watchdog \citep{rm0440} \\
+STM32 NUCLEO-G431RB (Cortex-M4F, 170\,MHz) & BMS controller; floating-point unit, CAN controller, watchdog, CRC unit \citep{rm0440,ds12589} \\
 Arduino Uno + MCP2515 & Digital twin of the pack; CAN controller over SPI \\
 2 $\times$ TJA1050 & CAN transceivers, 500\,kbit/s \citep{tja1050} \\
-LM35 & Ambient temperature for the twin \\
+LM35 & Ambient temperature for the twin (optional) \\
 Push buttons, potentiometer & Fault scenarios and their severity \\
-I$^2$C LCD & Local display of state, SOC and allowed current \\
+I$^2$C LCD & Local display of state, SOC and allowed current (optional) \\
 LEDs via ULN2003, relay & ``Headlights'' showing the allowed current; relay as main contactor \\
-PC & Gateway to the cloud server \\\bottomrule
+PC & Gateway to the cloud server; flashing and logging \\\bottomrule
 \end{tabularx}
 \end{table}
 
+\section{Wiring}
+\Cref{tab:wiring} gives the connections that the system needs; the outputs, buttons and display are optional and the firmware runs without them. The CAN pins of the STM32 are 5\,V tolerant, which is needed because the receive output of the 5\,V transceiver drives 5\,V; no internal pull-up or pull-down is enabled on them \citep{ds12589}. The bus is terminated by exactly two 120\,$\Omega$ resistors, one on each transceiver module, which gives the 60\,$\Omega$ measured between CANH and CANL with the power off.
+
+\begin{table}[htbp]\centering\small
+\caption{Main connections of the bench.}\label{tab:wiring}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+From & To & Function \\\midrule
+NUCLEO PA12 / PA11 & TJA1050 TXD / RXD & CAN transmit / receive (FDCAN1, alternate function 9) \\
+TJA1050 CANH / CANL & MCP2515 module CANH / CANL & CAN bus, twisted pair \\
+NUCLEO GND & Uno GND & Common ground \\
+Uno D10, D9, D12, D13, D2 & MCP2515 CS, SI, SO, SCK, INT & SPI to the twin's CAN controller (software SPI, see \cref{sec:hwlessons}) \\
+NUCLEO PB5 (D4) & Relay input & Main contactor, active low, open drain \\
+NUCLEO PA8 (D7) & ULN2003 IN1 $\rightarrow$ LED bar & Low beam, 1\,kHz PWM proportional to the allowed current \\
+NUCLEO PA2 / PA3 & ST-LINK virtual COM port & Telemetry to the PC gateway \\
+Uno D3, A2, A3, D4, D5 & Push buttons to ground & Fault scenarios (internal pull-ups) \\
+Uno A0 & Potentiometer wiper & Fault severity \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{CAN messages}
+\Cref{tab:canmsg} lists the messages on the bus. All signals are little-endian; every message carries a 4-bit alive counter in byte 6 and in byte 7 the CRC-8 over the identifier and bytes 0--6 (\cref{sec:can}). The periodic messages are sent every 100\,ms: the twin's two measurement frames start each BMS step, the BMS answers with its control, status and balancing frames, and the five cell-voltage frames follow at 5\,ms intervals. The logic analyser measured 112--122 bits per frame including stuff bits, so the eleven periodic frames use about 1.2\,kbit per period, or 2.3\,\% of the 500\,kbit/s bus.
+
+\begin{table}[htbp]\centering\small
+\caption{CAN messages (11-bit identifiers, 8 data bytes, 100\,ms period unless noted).}\label{tab:canmsg}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+ID & Direction & Content (scaling) \\\midrule
+0x101 & twin $\rightarrow$ BMS & Pack voltage (0.1\,V), pack current (0.1\,A, positive in discharge), surface temperature (0.1\,°C) \\
+0x102 & twin $\rightarrow$ BMS & Minimum and maximum group voltage (1\,mV), ambient temperature (0.1\,°C) \\
+0x110--0x114 & twin $\rightarrow$ BMS & 19 group voltages, four per frame (12 bit, 1\,mV, offset 1\,V), balancing-switch feedback \\
+0x201 & BMS $\rightarrow$ twin & Allowed discharge and charge current (0.1\,A), state (NORMAL \ldots\ SAFE-STOP), cause \\
+0x202 & BMS $\rightarrow$ twin & SOC (0.01\,\%), estimated core temperature (0.1\,°C), SOH (0.5\,\%), stress index (0.005) \\
+0x210 & BMS $\rightarrow$ twin & Balancing mask (19 bits), flags, group voltage spread (0.1\,mV) \\
+0x301 & PC $\rightarrow$ both & Command and value: restart, set SOC, new pack, watchdog test, fault injection (event, not periodic) \\\bottomrule
+\end{tabularx}
+\end{table}
+
+The receiver checks the CRC and the counter of every frame. A counter step of one is normal; a step of two or three is accepted and counted as lost frames, while a repeated or frozen counter and larger jumps are rejected. After 250\,ms without a valid frame the BMS flags a fault, and after 500\,ms it treats the measurement line as lost and goes to SAFE-STOP. The command message is accepted only with a correct CRC and a new counter value, and commands that restart the BMS or erase the health record additionally need an unlock value and a pack current below 1\,A.
+
+\section{Firmware}
+The BMS firmware is written in C at register level, without a vendor hardware library, and uses single-precision floating point only, which the Cortex-M4F executes in hardware. It has three layers: a board-support layer for the clock, serial port, CAN controller, watchdog, outputs and flash; a platform-independent algorithm layer (estimators, decision logic, CAN encoding, balancing, health learning) that is compiled unchanged for the microcontroller and for the PC simulations; and the applications that connect them. The same source can be built as the BMS, as a processor-in-the-loop test that receives inputs over the serial port, as a CAN loopback or soak test, as a logic analyser, or as the on-board Monte Carlo test of \cref{ch:results}.
+
+The main loop polls the CAN controller and runs one control step whenever both measurement frames of a period have arrived. One step, including the stress index and the SOH learning, takes at most 116\,\textmu s, about 0.1\,\% of the 100\,ms period. Telemetry is written through an interrupt-driven ring buffer so that the step is never delayed by the serial port. The relay is held closed only while the BMS actively drives it, so a crash or power loss disconnects the pack. An independent watchdog resets a hung controller within about 100\,ms, a CRC-32 of the firmware image is verified at every start, and the reset cause is read at start-up: after a watchdog reset or a checksum error the BMS stays in SAFE-STOP. The health record lives in two flash pages outside the checked image, so it survives firmware updates.
+
+The twin firmware runs the pack model of \cref{sec:bg_ecm,sec:bg_thermal} for 19 groups at 10\,Hz on the 16\,MHz Arduino. One model step takes about 18\,ms; the remaining work of each period (sending the cell frames, a status report or one LCD line) is placed in fixed time windows so that the two receive buffers of the MCP2515 are always emptied before the BMS answers.
+
+\section{The bench}
 \Cref{fig:bench} shows the bench. The STM32 board (top left) and the Arduino Uno with its MCP2515 CAN module (top right) are joined by the CAN transceivers on the centre breadboard. The yellow LED bar shows the allowed current, the LCD shows the twin's core, surface and ambient temperatures, and the buttons and potentiometer on the right inject faults.
 
 \fig{bench_photo}{0.85}{The test bench.}{fig:bench}
 
-The BMS firmware is written in C at register level without a vendor library. One control step, including the stress index and the SOH learning, takes at most 116\,\textmu s, about 0.1\,\% of the 100\,ms period. The relay is held closed only while the BMS actively drives it, so a crash or power loss disconnects the pack. A watchdog resets a hung controller, a checksum of the firmware is verified at every start, and the health record lives in two flash pages outside the checked image, so it survives firmware updates.
-
-Two practical lessons came from the bench. Blocking serial output delayed the main loop long enough to overflow the three-frame CAN receive buffer, so telemetry is sent through an interrupt-driven ring buffer. And when the SPI data line of the Arduino failed, the CAN controller of the twin was moved to a software SPI on another pin; the BMS was unaffected because it only sees the CAN bus.
+\section{Lessons from the bench}\label{sec:hwlessons}
+Three practical problems were found on the bench and not in simulation. Blocking serial output delayed the main loop long enough to overflow the three-frame CAN receive buffer of the STM32, so telemetry is sent through an interrupt-driven ring buffer and received frames are copied to a software buffer. Driving the LED bar directly from a microcontroller pin while the relay switched caused enough ground noise for the CAN controller to go bus-off; the LEDs are now driven through the ULN2003. And when the SPI data output of the Arduino failed, the CAN controller of the twin was moved to a software SPI on another pin; the BMS was unaffected because it only sees the CAN bus, which illustrates the value of keeping the two sides apart.

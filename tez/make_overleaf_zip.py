@@ -11,6 +11,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "results")
+SLX = os.path.join(HERE, "..", "simulink_ogren", "figures")   # Simulink model şekilleri
 OUT = os.path.join(HERE, "build", "tez_overleaf.zip")
 
 tex_files = ["main.tex"] + sorted(glob.glob(os.path.join(HERE, "chapters", "*.tex")))
@@ -24,7 +25,8 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(os.path.join(HERE, f), os.path.relpath(os.path.join(HERE, f), HERE))
     z.write(os.path.join(HERE, "references.bib"), "references.bib")
     for n in names:
-        src = next((os.path.join(RES, n + e) for e in (".pdf", ".png", ".jpg") if os.path.exists(os.path.join(RES, n + e))), None)
+        src = next((os.path.join(d, n + e) for d in (RES, SLX) for e in (".pdf", ".png", ".jpg")
+                    if os.path.exists(os.path.join(d, n + e))), None)
         if src:
             z.write(src, "figures/" + os.path.basename(src))
         else:

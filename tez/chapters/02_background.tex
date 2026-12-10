@@ -1,11 +1,113 @@
 \chapter{Background}\label{ch:background}
+% Arka plan (taslak 4, 2026-12-10): hücre modeli, SOC kestirimi, ısıl model, yaşlanma/SOH,
+% BMS işlevleri, CAN, dijital ikiz ve HIL. Yalnız references.bib'deki kaynaklar kullanılır.
 
-\paragraph{SOC estimation.} Coulomb counting integrates the current; it is cheap but drifts with sensor offset and noise. Reading the SOC from the open-circuit voltage (OCV) works only after the cell has rested. Model-based estimators combine both: an extended Kalman filter (EKF) predicts the cell state with an equivalent circuit model and corrects it with the measured voltage \citep{plett2004ekf}. The model used here is a resistance $R_0$ in series with two resistor--capacitor branches; all resistances depend on temperature through the Arrhenius law \citep{plett2015}. A sensor offset can be added to the filter state, but it is observable only where the OCV curve is curved \citep{zhao2017}. Data-driven estimators such as recurrent neural networks can learn the non-linear behaviour from history \citep{nejakar2025}.
+This chapter summarises the models and methods the thesis builds on: the equivalent circuit model of the cell, state-of-charge estimation with a Kalman filter, the thermal model, ageing and state of health, the functions of a battery management system, the CAN bus, and digital twins with hardware-in-the-loop testing.
 
-\paragraph{Ageing and state of health.} A cell loses capacity and gains resistance as it ages. Cycle ageing depends on the charge throughput and on how the cell is cycled (temperature, mean SOC, depth of discharge); calendar ageing proceeds even at rest and grows with temperature and voltage \citep{schmalstieg2014,birkl2017}. The state of health (SOH) is commonly the remaining capacity relative to the new cell, with 80\,\% taken as the end of life in vehicles; resistance growth is a second, faster indicator. Empirical fade models multiply a stress factor for the cycling conditions with the throughput \citep{millner2010}. Semi-empirical models count irregular cycles with the rainflow method and add a solid-electrolyte-interphase term for the fast early fade \citep{xu2018}, or separate the contributions of temperature, SOC, depth of discharge and C-rate along measured time series \citep{kiefer2026}; Pelletier et al.\ review such models for vehicle use \citep{pelletier2017}. Data-driven SOH estimators learn the health from features of the measured signals \citep{das2023}, and Xiong et al.\ predicted the health of vehicle packs from the data of a real BMS \citep{xiong2019}. Kirkaldy et al.\ published long-term cycling data of 40 LG M50T cells under twelve conditions \citep{kirkaldy2024}, which is the basis of the ageing model in this work.
+\section{The lithium-ion cell}\label{sec:bg_cell}
+A lithium-ion cell stores energy by moving lithium ions between a graphite-based negative electrode and a metal-oxide positive electrode. The LG INR21700 M50T used in this work is a cylindrical high-energy cell with a nickel-rich NMC positive electrode and a graphite--silicon negative electrode, a nominal capacity of about 5\,Ah and a voltage window of 2.5--4.2\,V \citep{lgm50t,chen2020}. The cell is safe only inside a narrow window of voltage, current and temperature: overcharge, deep discharge and overheating start side reactions that can lead to thermal runaway \citep{feng2018}, while charging at low temperature or high rate deposits metallic lithium on the negative electrode \citep{waldmann2018}. Keeping each cell inside this window is the first task of the BMS.
 
-\paragraph{Thermal behaviour.} Heat generated in the cell is $q = i\,(\mathrm{OCV} - v)$ \citep{bernardi1985}. A cylindrical cell is modelled by two thermal nodes, core and surface \citep{lin2014}. Only the surface can be measured, so the core temperature has to be estimated.
+The M50 family is one of the best-documented commercial cells. Chen et al.\ measured the parameters of its electrochemical model \citep{chen2020}, O'Regan et al.\ its thermal and electrochemical parameters over temperature \citep{oregan2022}, and Kirkaldy et al.\ published long-term cycling data of 40 M50T cells under twelve conditions, together with open-circuit voltage and pulse tests \citep{kirkaldy2024,kirkaldy2024data}. These open data make it possible to fit the twin of this work to a real cell without own cell tests.
 
-\paragraph{Digital twins and cloud BMS.} A digital twin mirrors the battery's state in software. Li et al.\ ran SOC and state-of-health estimation in the cloud \citep{li2020}; Nejakar et al.\ synchronised an ESP32 monitor with a cloud database and a dashboard \citep{nejakar2025}. Connecting a BMS to the cloud also opens security risks \citep{naseri2023}, so safety decisions should stay on the vehicle.
+Cells of the same type are never identical. Rumpf et al.\ measured 1100 commercial cells and quantified the cell-to-cell spread of capacity and resistance and the correlation between them \citep{rumpf2017}. In a series string the weakest group limits the usable capacity, which is why a pack BMS measures every series group and balances them.
 
-\paragraph{Hardware-in-the-loop testing.} In hardware-in-the-loop (HIL) testing a real controller runs against a simulated plant. Laboratory BMS rigs use real-time simulators and cell-voltage emulators \citep{barreras2016,bui2019}. When only the control strategy is tested, it is sufficient to simulate the cell modules over CAN \citep{haupt2013}, which is the approach taken here.
+\section{Equivalent circuit model}\label{sec:bg_ecm}
+The BMS needs a cell model that is accurate enough to estimate the SOC and simple enough to run ten times a second on a microcontroller. For control and estimation the cell is described by an equivalent circuit model (ECM) rather than by its electrochemistry \citep{plett2015}. The model used here (\cref{fig:ecm}) has an open-circuit voltage source that depends on the SOC $z$, a series resistance $R_0$ for the immediate voltage drop, and two resistor--capacitor branches for the faster (charge transfer) and slower (diffusion) relaxation. With the current $i$ positive in discharge,
+\begin{align}
+  \dot z &= -\frac{i}{3600\,Q}, \label{eq:bg_soc}\\
+  \dot v_k &= -\frac{v_k}{\tau_k} + \frac{i}{C_k}, \qquad \tau_k = R_k C_k,\quad k = 1,2, \\
+  v &= U_\mathrm{OCV}(z) - R_0\, i - v_1 - v_2, \label{eq:bg_v}
+\end{align}
+where $Q$ is the capacity in ampere-hours and $v$ the terminal voltage. For a sampling period $\Delta t$ with the current held constant, the RC states are updated exactly as
+\begin{equation}
+  v_k[n+1] = e^{-\Delta t/\tau_k}\, v_k[n] + R_k\left(1 - e^{-\Delta t/\tau_k}\right) i[n].
+\end{equation}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  \draw (0,0.4) circle (0.4); \node[left] at (-0.45,0.4) {$U_\mathrm{OCV}(z)$}; \draw (0,0.15) -- (0,0.3); \node at (0,0.55) {\scriptsize $+$};
+  \draw (0,0.8) -- (0,1.6) -- (0.6,1.6);
+  \draw (0.6,1.45) rectangle (1.6,1.75) node[midway,above=4pt] {$R_0$};
+  \draw (1.6,1.6) -- (2.2,1.6);
+  % RC 1
+  \draw (2.2,1.6) -- (2.2,2.1) -- (2.6,2.1); \draw (2.6,1.95) rectangle (3.6,2.25) node[midway,above=4pt] {$R_1$}; \draw (3.6,2.1) -- (4.0,2.1) -- (4.0,1.6);
+  \draw (2.2,1.6) -- (2.2,1.1) -- (3.0,1.1); \draw (3.0,0.85) -- (3.0,1.35); \draw (3.2,0.85) -- (3.2,1.35); \draw (3.2,1.1) -- (4.0,1.1) -- (4.0,1.6);
+  \node at (3.1,0.6) {$C_1$};
+  \draw (4.0,1.6) -- (4.6,1.6);
+  % RC 2
+  \draw (4.6,1.6) -- (4.6,2.1) -- (5.0,2.1); \draw (5.0,1.95) rectangle (6.0,2.25) node[midway,above=4pt] {$R_2$}; \draw (6.0,2.1) -- (6.4,2.1) -- (6.4,1.6);
+  \draw (4.6,1.6) -- (4.6,1.1) -- (5.4,1.1); \draw (5.4,0.85) -- (5.4,1.35); \draw (5.6,0.85) -- (5.6,1.35); \draw (5.6,1.1) -- (6.4,1.1) -- (6.4,1.6);
+  \node at (5.5,0.6) {$C_2$};
+  \draw (6.4,1.6) -- (7.4,1.6); \fill (7.4,1.6) circle (0.05) node[right] {$+$};
+  \draw (0,0) -- (7.4,0); \fill (7.4,0) circle (0.05) node[right] {$-$};
+  \draw[->] (6.7,1.8) -- (7.2,1.8) node[midway,above] {$i$};
+  \draw[->] (7.7,0.1) -- (7.7,1.5) node[midway,right] {$v$};
+\end{tikzpicture}
+\caption{Equivalent circuit model of one cell: open-circuit voltage, series resistance and two RC branches.}\label{fig:ecm}
+\end{figure}
+
+The open-circuit voltage is a non-linear function of the SOC and is stored as a table measured with slow or intermittent (GITT) tests. All resistances fall with temperature; their dependence follows the Arrhenius law
+\begin{equation}
+  R(T) = R(T_\mathrm{ref}) \exp\!\left[\frac{E_a}{R_g}\left(\frac{1}{T} - \frac{1}{T_\mathrm{ref}}\right)\right],
+  \label{eq:bg_arrhenius}
+\end{equation}
+with the activation energy $E_a$, the gas constant $R_g$ and absolute temperatures \citep{plett2015}. A pack of $N_s$ series groups of $N_p$ parallel cells is modelled by scaling: the group capacity is $N_p Q$, its resistances are $R/N_p$ and the pack voltage is the sum of the group voltages. \Cref{app:params} lists the parameter values fitted to the M50T data.
+
+\section{State-of-charge estimation}\label{sec:bg_soc}
+The SOC is the fraction of the capacity still stored in the cell. It cannot be measured directly, so it is estimated from the current, the voltage and the temperature. \emph{Coulomb counting} integrates \cref{eq:bg_soc}; it is simple and smooth but needs the initial SOC and drifts with any offset of the current sensor: an offset of 0.5\,A on a 58\,Ah pack adds about 1\,\% SOC error per 70 minutes. Reading the SOC from the \emph{open-circuit voltage} has no drift, but it is valid only after the cell has rested long enough for the RC voltages to decay, and it is inaccurate where the OCV curve is flat.
+
+Model-based estimators combine both. The extended Kalman filter (EKF) \citep{plett2004ekf} writes the model as
+\begin{equation}
+  x_{n+1} = f(x_n, i_n) + w_n, \qquad y_n = h(x_n, i_n) + e_n,
+\end{equation}
+with the state $x$ (SOC and RC voltages), the measured voltage $y$ and the process and measurement noises $w$ and $e$ with covariances $Q_w$ and $R_e$. Each step predicts the state and its covariance and then corrects them with the measured voltage:
+\begin{align}
+  \hat x^- &= f(\hat x, i), & P^- &= A P A^\top + Q_w, \\
+  K &= P^- C^\top \left(C P^- C^\top + R_e\right)^{-1}, & \hat x &= \hat x^- + K\left(y - h(\hat x^-, i)\right), \\
+  P &= (I - K C)\, P^-,
+\end{align}
+where $A = \partial f/\partial x$ and $C = \partial h/\partial x$ are evaluated at the current estimate; the slope of the OCV curve enters $C$. The filter therefore trusts the current integration where the OCV curve is flat and the voltage where it is steep. Augmenting the state with the current-sensor offset removes the drift of Coulomb counting, but the offset is observable only where the OCV curve is curved, so it converges slowly \citep{zhao2017}. A resistance scale in the state lets the filter follow the resistance growth of an ageing cell. Sigma-point Kalman filters and particle filters handle the non-linearity better at a higher cost \citep{plett2015}; data-driven estimators such as recurrent neural networks learn the behaviour from history and can be combined with a Kalman filter \citep{nejakar2025}. Pack-level SOC and state-of-energy estimators have also been verified on hardware-in-the-loop benches \citep{zhang2017}.
+
+\section{Thermal model}\label{sec:bg_thermal}
+The sensor sits on the surface, but the core is hotter and decides how safe the cell is. A small thermal model lets the BMS estimate the core from the surface. The heat generated in a cell is approximately
+\begin{equation}
+  q = i\left(U_\mathrm{OCV} - v\right),
+\end{equation}
+the irreversible (ohmic and polarisation) part of Bernardi's energy balance; the reversible entropic term is small at moderate rates and is neglected here \citep{bernardi1985}. A cylindrical cell has a large internal temperature gradient, so it is modelled by two thermal nodes, the core temperature $T_c$ and the surface temperature $T_s$ \citep{lin2014}:
+\begin{align}
+  C_c\, \dot T_c &= q - \frac{T_c - T_s}{R_c}, \\
+  C_s\, \dot T_s &= \frac{T_c - T_s}{R_c} - \frac{T_s - T_a}{R_u},
+\end{align}
+with the heat capacities $C_c$, $C_s$, the internal conduction resistance $R_c$, the surface-to-ambient resistance $R_u$ and the ambient temperature $T_a$. Only the surface temperature can be measured in a pack, while the core is hotter and limits the safe operation; at steady state the core exceeds the surface by $R_c/R_u\,(T_s - T_a)$. Lin et al.\ estimated the core temperature with an observer on this model and identified $R_u$ on-line, so that a change of the cooling can be detected \citep{lin2014}. The thermal parameters of the M50 family were measured by O'Regan et al.\ \citep{oregan2022}.
+
+\section{Ageing and state of health}\label{sec:bg_ageing}
+A cell loses capacity and gains resistance as it ages. The main mechanisms are the growth of the solid-electrolyte interphase on the negative electrode, which consumes cyclable lithium, lithium plating at low temperature and high charging rates, and the cracking and loss of active material of the electrodes \citep{edge2021,waldmann2018}. \emph{Cycle ageing} depends on the charge throughput and on how the cell is cycled (temperature, mean SOC, depth of discharge and C-rate); \emph{calendar ageing} proceeds even at rest and grows with temperature and storage voltage \citep{schmalstieg2014,birkl2017}.
+
+Empirical fade models describe the capacity loss as a power law of the throughput, weighted by a stress factor for the cycling conditions,
+\begin{equation}
+  \Delta Q / Q = a\left(\textstyle\sum S\, \Delta\mathrm{EFC}\right)^{z},
+\end{equation}
+where $\Delta\mathrm{EFC}$ is the throughput in equivalent full cycles and $S$ a stress factor that grows with temperature through an Arrhenius term and with depth of discharge \citep{millner2010}. Calendar ageing is commonly modelled as proportional to $t^{0.75}$ with a factor that depends on voltage and temperature \citep{schmalstieg2014}. Semi-empirical models count irregular cycles with the rainflow method and add a solid-electrolyte-interphase term for the fast early fade \citep{xu2018}, or separate the contributions of temperature, SOC, depth of discharge and C-rate along measured time series \citep{kiefer2026}; Pelletier et al.\ review such models for vehicle use \citep{pelletier2017}.
+
+The state of health (SOH) is commonly defined as the remaining capacity relative to the new cell,
+\begin{equation}
+  \mathrm{SOH}_C = Q / Q_\mathrm{new},
+\end{equation}
+with 80\,\% taken as the end of life in vehicles; the resistance growth $R/R_\mathrm{new}$ is a second indicator that changes earlier and affects the available power. Because the capacity cannot be measured during normal driving, it is estimated: from the charge between two known SOC points, from the EKF with the capacity as an additional state, or with data-driven estimators that learn the health from features of the measured signals \citep{das2023}. Xiong et al.\ predicted the health of vehicle packs from the data of a real BMS \citep{xiong2019}. Kirkaldy et al.'s M50T data \citep{kirkaldy2024} are the basis of the ageing model and of the resistance--capacity relation of this work.
+
+\section{Functions of a battery management system}\label{sec:bg_bms}
+A BMS measures the cell group voltages, the pack current and temperatures, estimates the SOC, the core temperature and the health, protects the pack and balances the groups \citep{lelie2018,ananthraj2021}. Protection has two levels. Hard limits (voltage, temperature, loss of measurement) open the main contactor; below them the BMS reports the current the vehicle may draw or feed back, the \emph{state of power} (SOP), so that the vehicle reduces its demand before a hard limit is reached \citep{plett2004pow}. Derating the allowed current with temperature, SOC and health keeps the cells away from the hard limits and slows ageing.
+
+Balancing equalises the groups of a series string. Passive balancing discharges the fuller groups through resistors and turns the excess into heat; active balancing moves the charge between groups and is more efficient but more complex \citep{lelie2018}. Passive balancing at rest or while charging is the common choice in vehicle packs and is used in this work.
+
+A vehicle BMS is a safety-relevant system and is developed under the functional-safety standard ISO~26262 \citep{iso26262}: hazards are analysed, safety goals are derived, and diagnostics such as watchdogs, memory checksums and end-to-end protection of messages detect faults of the controller itself. Learned components such as a neural-network estimator need additional argumentation, which ISO/PAS~8800 addresses \citep{isopas8800}; this is one reason why the safety decisions in this work use transparent model-based rules.
+
+\section{The CAN bus}\label{sec:bg_can}
+In this work the CAN bus is the only link between the twin and the BMS, so its rules decide what the BMS can trust. The Controller Area Network (CAN) is the standard bus between the control units of a vehicle. All nodes share a differential two-wire bus terminated by 120\,$\Omega$ at both ends; a transceiver converts between the controller's logic levels and the bus levels \citep{tja1050}. A classical CAN frame carries an identifier of 11 bits and up to 8 data bytes. The identifier sets the priority: when two nodes start at once, the frame with the lower identifier wins the arbitration without delay. The bit rate in vehicle power-train networks is typically 500\,kbit/s; after five equal bits the transmitter inserts a complementary \emph{stuff bit}, so the length of a frame depends on its content.
+
+Every frame is protected by a 15-bit CRC and acknowledged by the receivers, and the controller counts transmit and receive errors and goes \emph{bus-off} after too many. These mechanisms detect corruption on the wire, but not a sender that stops, repeats an old frame or is corrupted before transmission. Safety-relevant messages therefore carry an additional \emph{end-to-end} protection: an alive counter that increases with every frame and a checksum over the payload, here the CRC-8 of SAE J1850 \citep{sae_j1850}; the receiver also monitors the time since the last valid frame. The layout of the messages and the scaling of their signals are described in a CAN database (DBC) file, which analysis tools use to decode the bus.
+
+\section{Digital twins, cloud BMS and hardware-in-the-loop testing}\label{sec:bg_twin}
+A digital twin mirrors the state of a physical asset in software and is kept in sync with it by measurements. For batteries, the twin is a cell or pack model running next to, or instead of, the real pack. Li et al.\ ran SOC and SOH estimation for vehicle packs in the cloud \citep{li2020}; Nejakar et al.\ synchronised an ESP32 monitor with a cloud database and a dashboard and estimated the SOC with a hybrid Kalman filter and recurrent network \citep{nejakar2025}. Connecting a BMS to the cloud also opens security risks \citep{naseri2023}, so safety decisions should stay on the vehicle and the cloud link should be one-way for control.
+
+In hardware-in-the-loop (HIL) testing a real controller runs against a simulated plant, so that faults which are too dangerous or too slow for real cells can be repeated. Laboratory BMS rigs use real-time simulators and cell-voltage emulators that reproduce the analog measurement hardware \citep{barreras2016,bui2019}. Recent work uses the digital twin itself as the HIL plant, from model-in-the-loop to hardware-in-the-loop \citep{pandit2023,jacob2025}. When only the control strategy is tested, it is sufficient to simulate the cell modules over CAN \citep{haupt2013}, which is the approach taken here: the twin runs on its own microcontroller and talks to the BMS only through the CAN bus.

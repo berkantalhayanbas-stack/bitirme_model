@@ -1,6 +1,34 @@
 \chapter{Conclusion}\label{ch:conclusion}
 
-This thesis built a digital-twin-based BMS with cloud monitoring. A twin of a 19S12P pack, fitted to measured M50T data and checked against a real pack of the same design, feeds a BMS controller on an STM32 over CAN, and a gateway forwards the telemetry to a web dashboard. The BMS estimates the SOC with 0.28\,\% RMSE, learns the remaining capacity within 1.2\,\% and keeps it across restarts, detects unexplained heating within seconds and limits the current in four graded states. A stress index combines thermal, ageing, health and imbalance conditions; only the thermal share limits the driving power, while ageing limits the charge current. The BMS passed 1000 randomised runs on the microcontroller and the fault scenarios on the hardware bench, and the cloud link delivered all telemetry without loss.
+This thesis built a digital-twin-based BMS with cloud monitoring on four pillars: a digital twin with a battery emulator, a bidirectional CAN network, signal processing with machine learning, and a decision that cuts power safely. A twin of a 19S12P pack, fitted to measured M50T data and checked against a real pack of the same design, feeds a BMS controller on an STM32 over CAN, and a gateway forwards the telemetry to a web dashboard. The BMS estimates the SOC with 0.28\,\% RMSE, learns the remaining capacity within 1.2\,\% and keeps it across restarts, detects unexplained heating within seconds and limits the current in four graded states. A stress index combines thermal, ageing, health and imbalance conditions; only the thermal share limits the driving power, while ageing limits the charge current. The BMS passed 1000 randomised runs on the microcontroller and the fault scenarios on the hardware bench, and the cloud link delivered all telemetry without loss.
+
+\section*{Main findings, by pillar}
+% Ana bulgular (taslak 6): dört sütuna göre; her biri sonuç bölümündeki bir ölçüme dayanır
+\subsection*{Pillar 1: Digital twin and battery emulator}
+\begin{enumerate}
+  \item \textbf{Ageing raises the resistance in a fixed ratio.} Across 40 cells the resistance grows as $1 + 1.31\,(1-\mathrm{SOH})$, which lets one SOH value age both the capacity and the resistance of the twin.
+  \item \textbf{One twin, three implementations.} The pack model exists in Python, in C on the Uno and as Simulink blocks; the Simulink pack matches the Python twin within 0.001\,mV, and its Stateflow chart agrees with the reference decision logic on all 34\,830 test vectors.
+  \item \textbf{The twin looks like a real pack.} Its OCV error is 17\,mV on unseen cells (64.7\,mV with a literature curve), and a real 19S12P pack showed the same 20\,mV group spread the twin assumes. The same measurement showed that a multimeter cannot decide balancing: with 10\,mV resolution about ten groups would appear to exceed the threshold even if all were within $\pm$5\,mV.
+\end{enumerate}
+\subsection*{Pillar 2: Bidirectional CAN network}
+\begin{enumerate}[resume]
+  \item \textbf{Protected and still light.} With a counter and a CRC-8 in every frame, every single-bit error and every misrouted frame was rejected, no frame was lost in ten minutes, and the periodic traffic uses only 2.3\,\% of the bus.
+  \item \textbf{The timeout follows the frame period.} One lost frame at 10\,Hz must not stop the vehicle, a dead line must: 250\,ms for a fault and 500\,ms for SAFE-STOP do both.
+\end{enumerate}
+\subsection*{Pillar 3: Signal processing and machine learning}
+\begin{enumerate}[resume]
+  \item \textbf{Accurate SOC on a microcontroller.} The 5-state EKF reaches 0.28\,\% RMSE, three times better than Coulomb counting (0.86\,\%), and a one-second zero-current check finds a current-sensor offset of 4\,A in 0.9\,s instead of more than 1000\,s.
+  \item \textbf{Learning the capacity matters for the SOC.} On a pack aged to 80\,\% SOH the SOC error falls from 3.08 to 0.89\,\% once the learned capacity is fed back; the learned value stays within 1.15 points of the truth over 100 simulated days with daily restarts.
+  \item \textbf{Physics plus data beats data alone.} With only twelve ageing conditions, pure machine-learning models overfit (5.2--5.6\,\% mean error), while the hybrid model predicts unseen conditions with 3.52\,\%. It also showed that shallow cycles at 10\,°C age the M50T less per cycle than full cycles at 25\,°C (stress factor 0.94--2.7 against 2.76).
+\end{enumerate}
+\subsection*{Pillar 4: Decision that cuts power safely}
+\begin{enumerate}[resume]
+  \item \textbf{Unexplained heat is found in seconds, without false alarms.} An external heat source was detected after a median of 8.0\,s in 151 randomised runs, with no false alarm in 178 fault-free runs; all 1000 runs on the STM32 passed.
+  \item \textbf{Separating power and information keeps an old pack usable.} In an aged pack on a hot day with a cooling fault the total stress reaches 0.97 while the current is cut only by the thermal share (below 0.60).
+  \item \textbf{Hardware tests find what simulation misses.} The bench revealed three design flaws that every simulation had passed: a toggling cooling alarm, a false alarm after a warm restart, and a lagging core-temperature estimate. With the fix the safe stop under external heat comes at a true core temperature of 60\,°C instead of 66\,°C.
+\end{enumerate}
+
+Around the four pillars, the cloud link delivered all 18\,046 rows of a 30-minute test with a median round trip of 102\,ms.
 
 Compared with cloud monitoring systems such as \citet{nejakar2025}, the main step forward is control: the BMS does not only report a problem, it protects the battery and explains why, and the digital twin makes it possible to test this safely.
 
