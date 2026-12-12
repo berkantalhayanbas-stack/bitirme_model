@@ -1,0 +1,513 @@
+% Tez savunma sunumu (15-20 dk): ~20 içerik çerçevesi + yedekler (\appendix sonrası).
+% Derleme: latexmk -pdf sunum.tex   (şekiller ../results, tezle aynı dosyalar)
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{theme}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\graphicspath{{../results/}}
+\sisetup{detect-all}
+
+\title{Digital-Twin-Based Battery Management for Electric Vehicles}
+\subtitle{EKF State Estimation, CAN-Based Hardware-in-the-Loop Validation and Cloud Monitoring}
+\author{Berkan Talha Yanbaş}
+\institute{İzmir Institute of Technology\\Department of Electrical and Electronics Engineering}
+\date{Supervisor: Assist.\ Prof.\ M.\ Zübeyir Ünlü}
+
+\tikzset{
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}},
+  box/.style={draw=axisc, fill=lightc, rounded corners=3pt, align=center, minimum height=0.95cm, inner sep=4pt, font=\small},
+  hot/.style={draw=acc, fill=acc!8, very thick},
+  arr/.style={-{Stealth[length=2mm]}, thick, color=ink2},
+  lbl/.style={font=\scriptsize, color=ink2, align=center}
+}
+
+\begin{document}
+
+% ------------------------------------------------------------------ kapak
+\begin{frame}[plain,noframenumbering]
+  \vspace{0.6cm}
+  {\small\color{acc}BSc thesis defence\par}\vspace{0.3cm}
+  {\LARGE\bfseries Digital-Twin-Based Battery Management\\ for Electric Vehicles\par}\vspace{0.25cm}
+  {\large\color{ink2}EKF State Estimation, CAN-Based Hardware-in-the-Loop\\ Validation and Cloud Monitoring\par}
+  \vspace{0.3cm}{\color{acc}\rule{3cm}{1.5pt}}\vspace{0.5cm}
+
+  Berkan Talha Yanbaş\\[0.1cm]
+  {\small\color{ink2}Supervisor: Assist.\ Prof.\ M.\ Zübeyir Ünlü\\
+  İzmir Institute of Technology, Department of Electrical and Electronics Engineering}
+\end{frame}
+
+% ================================================================== 1
+\section{The problem}
+
+\begin{frame}{A lithium-ion cell is safe only inside a narrow window}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{tikzpicture}[x=0.95cm,y=0.95cm]
+      % pencere: sıcaklık (x) - gerilim (y)
+      \fill[stS!12] (0,0) rectangle (7,4.2);
+      \fill[stN!18] (1.2,0.8) rectangle (5.4,3.4);
+      \draw[axisc] (0,0) rectangle (7,4.2);
+      \node[font=\small\bfseries, text=stN!70!black] at (3.3,2.1) {safe window};
+      \node[lbl, anchor=north] at (3.5,-0.05) {temperature};
+      \node[lbl, rotate=90, anchor=south] at (-0.05,2.1) {cell voltage};
+      \node[lbl] at (3.3,3.8) {over-voltage: plating, gas};
+      \node[lbl] at (3.3,0.4) {under-voltage: copper dissolution};
+      \node[lbl, rotate=90] at (0.6,2.1) {cold: plating};
+      \node[lbl, rotate=90] at (6.2,2.1) {hot: runaway};
+      \node[font=\scriptsize, color=ink2] at (1.2,-0.3) {$\approx$0\,°C};
+      \node[font=\scriptsize, color=ink2] at (5.4,-0.3) {60\,°C};
+      \node[font=\scriptsize, color=ink2, anchor=east] at (-0.05,3.4) {4.2\,V};
+      \node[font=\scriptsize, color=ink2, anchor=east] at (-0.05,0.8) {2.5\,V};
+    \end{tikzpicture}
+    \column{0.44\textwidth}
+    \begin{itemize}
+      \item<2-> The \textbf{battery management system} keeps the pack inside the window.
+      \item<3-> It \textbf{measures} cell voltages, current and temperatures.
+      \item<4-> It \textbf{estimates} what cannot be measured: state of charge, core temperature, health.
+      \item<5-> It \textbf{decides} how much current the vehicle may use, and disconnects the pack if needed.
+    \end{itemize}
+  \end{columns}
+  \vfill\src{Pack: 19S12P, 72\,V, LG INR21700 M50T cells.}
+\end{frame}
+
+\begin{frame}{The BMS is an ECU like any other}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm and 1.2cm, scale=0.74, every node/.append style={transform shape}]
+    \node[box, minimum width=2.6cm] (s1) {cell voltages};
+    \node[box, minimum width=2.6cm, below=0.25cm of s1] (s2) {current};
+    \node[box, minimum width=2.6cm, below=0.25cm of s2] (s3) {temperatures};
+    \node[lbl, above=0.1cm of s1] {\textbf{sensors}};
+    \node[box, hot, minimum width=3cm, minimum height=2.6cm, right=1.3cm of s2] (bms) {\textbf{BMS}\\[0.1cm]{\footnotesize estimate}\\{\footnotesize decide}};
+    \draw[arr] (s1.east) -- (bms.west |- s1.east);
+    \draw[arr] (s2) -- (bms);
+    \draw[arr] (s3.east) -- (bms.west |- s3.east);
+    \uncover<2->{
+      \node[box, minimum width=2.6cm, right=1.3cm of bms] (k) {contactor};
+      \node[lbl, above=0.1cm of k] {\textbf{actuator}};
+      \draw[arr] (bms) -- (k);}
+    \uncover<3->{
+      \draw[very thick, color=acc] ($(s3.south west)+(0,-0.9)$) -- ($(k.south east |- s3.south)+(0,-0.9)$) node[right, font=\small, color=acc]{CAN};
+      \draw[arr] (bms.south) -- ($(bms.south |- s3.south)+(0,-0.9)$);
+      \foreach \n/\x in {inverter/-2.6, charger/0.6, vehicle controller/3.8} {
+        \node[box, font=\footnotesize, minimum width=2.4cm] at ($(bms.south |- s3.south)+(\x,-1.75)$) (n) {\n};
+        \draw[arr, <->] (n.north) -- ++(0,0.35);}}
+  \end{tikzpicture}
+  \uncover<4->{\begin{block}{}\small Whether the BMS protects the pack depends as much on its \textbf{messages, timing and reactions to lost data} as on the accuracy of its estimates. It has to be tested as a whole.\end{block}}
+\end{frame}
+
+\begin{frame}{The gap, and the aim of this thesis}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{Recent work: twin + cloud, but monitoring only}
+    \begin{itemize}
+      \item Nejakar et al.\ (2025): ESP32, Firebase, Kalman + RNN SOC, threshold alerts.
+      \item No control of the battery; one 12\,V battery.
+    \end{itemize}
+    \vspace{0.3cm}
+    \uncover<2->{\textbf{Testing a BMS is hard}
+    \begin{itemize}
+      \item Overheating, failed cooling, broken sensors are too dangerous or too slow to provoke on real cells.
+    \end{itemize}}
+    \column{0.48\textwidth}
+    \uncover<3->{\begin{block}{Aim}
+      A BMS that \textbf{controls} a 72\,V pack: estimates its state, limits the current in graded steps, reacts safely to faults and explains its decisions remotely.
+    \end{block}}
+    \uncover<4->{\begin{block}{Idea}
+      A \textbf{digital twin} of the pack replaces the cells on the bench and talks to the real BMS only over CAN.
+    \end{block}}
+  \end{columns}
+\end{frame}
+
+% ================================================================== 2
+\section{The system}
+
+\begin{frame}{The system, piece by piece}
+  \centering
+  \begin{tikzpicture}
+    \node[box, minimum width=3.2cm, minimum height=1.6cm, alt=<1>{hot}{}] (tw) at (0,0) {\textbf{Digital twin}\\{\footnotesize Arduino Uno + MCP2515}\\{\footnotesize 19 groups, thermal, vehicle}};
+    \uncover<2->{\draw[very thick, color=acc] (-1.8,-1.6) -- (8.6,-1.6) node[right, font=\small]{CAN 500\,kbit/s};
+      \draw[arr,<->] (tw.south) -- (0,-1.6);
+      \node[lbl] at (3.4,-1.9) {measurements 0x101/0x102/0x110--0x114 \quad limits 0x201/0x202};}
+    \uncover<3->{\node[box, minimum width=3.2cm, minimum height=1.6cm, alt=<3>{hot}{}] (ecu) at (6.8,0) {\textbf{BMS}\\{\footnotesize STM32G431, Cortex-M4F}\\{\footnotesize EKF, decision, SOH}};
+      \draw[arr,<->] (ecu.south) -- (6.8,-1.6);}
+    \uncover<4->{\node[box, minimum width=2.6cm, alt=<4>{hot}{}] (act) at (6.8,2.2) {contactor, headlights};
+      \draw[arr] (ecu) -- (act);}
+    \uncover<5->{\node[box, minimum width=2.2cm, alt=<5>{hot}{}] (gw) at (11.2,0) {PC gateway};
+      \node[box, minimum width=2.2cm, alt=<5>{hot}{}] (srv) at (11.2,2.2) {server + dashboard};
+      \draw[arr] (ecu) -- node[above, lbl]{UART} (gw);
+      \draw[arr] (gw) -- node[right, lbl]{HTTPS} (srv);}
+    \uncover<1>{\node[lbl, text width=4cm] at (3.4,1.6) {replaces the pack: the BMS cannot look into it};}
+  \end{tikzpicture}
+  \vfill
+  \only<1>{\small The twin sends the same frames a measurement board on a real pack would send.}
+  \only<2>{\small One bus, like in a vehicle; the BMS sees nothing but CAN frames.}
+  \only<3>{\small The BMS runs the estimators and the decision logic every 100\,ms.}
+  \only<4>{\small A relay stands for the main contactor; LED brightness shows the allowed current.}
+  \only<5>{\small Telemetry goes to the cloud; all safety decisions stay on the vehicle.}
+\end{frame}
+
+\begin{frame}{The digital twin is fitted to measured cells}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \includegraphics[width=\linewidth]{ocv_dogrulama}
+    \column{0.47\textwidth}
+    \begin{itemize}
+      \item Two-RC cell model, two thermal nodes (core, surface), 19 series groups with spread.
+      \item Parameters from published M50T tests (Kirkaldy et al.\ 2024).
+      \item<2-> OCV error on unseen cells: \textbf{64.7 $\rightarrow$ 17.0\,mV}.
+      \item<3-> A real 19S12P pack of the same design: rest spread \textbf{20\,mV}, twin assumes 24\,mV.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The test bench}
+  \begin{columns}[c]
+    \column{0.58\textwidth}
+    \includegraphics[width=\linewidth]{bench_photo}
+    \column{0.39\textwidth}\small
+    \begin{itemize}
+      \item STM32 NUCLEO-G431RB: the BMS.
+      \item Arduino Uno + MCP2515: the twin.
+      \item 2 $\times$ TJA1050, 120\,$\Omega$ at both ends.
+      \item Buttons + potentiometer inject faults and their severity.
+      \item Relay = contactor, LEDs = allowed current.
+      \item LM35: the only real sensor (ambient).
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The CAN network is designed as in a vehicle}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \only<1-2>{\includegraphics[width=\linewidth]{can_frame_layout}}
+    \only<3->{\includegraphics[width=\linewidth]{can_la_frame_0x110}}
+    \column{0.42\textwidth}\small
+    \begin{itemize}
+      \item \textbf{Packing:} 19 group voltages in 5 frames, not 19; one sampling instant per frame. \textbf{60\,\%} less bus time.
+      \item<2-> \textbf{End-to-end protection:} 4-bit counter + CRC-8 on every frame; 500\,ms without valid data $\rightarrow$ \SAFE.
+      \item<3-> \textbf{On the wire:} the STM32 as logic analyser (4.25\,MS/s): bit 2.00\,\textmu s, 112--122 bits per frame, bus load \textbf{2.3\,\%}.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Estimating what cannot be measured}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{SOC: extended Kalman filter}
+    \[ x = [\,z,\ v_1,\ v_2,\ b_I,\ k_R\,]^\top \]
+    {\small SOC, two RC voltages, current-sensor offset, resistance scale.}
+    \vspace{0.2cm}
+
+    \uncover<2->{\small
+    \begin{tabular}{@{}lr@{}}\toprule
+    Method & RMSE \\\midrule
+    OCV lookup & 17.0\,\% \\
+    Coulomb counting & 0.86\,\% \\
+    EKF, fixed $R$ & 0.72\,\% \\
+    \textbf{EKF, $R(T)$ + offset} & \textbf{0.28\,\%} \\\bottomrule
+    \end{tabular}}
+    \column{0.47\textwidth}
+    \uncover<3->{\textbf{Core temperature: second Kalman filter}
+    \begin{itemize}\small
+      \item States: core, surface, cooling conductance.
+      \item Only the surface is measured; a failing cooling system shows up as a falling conductance.
+    \end{itemize}}
+    \uncover<4->{\textbf{Thermal anomaly detector}
+    \begin{itemize}\small
+      \item Surface warmer than the known heat could make it \emph{even without cooling} $\Rightarrow$ unknown heat source $\Rightarrow$ \LIMP.
+    \end{itemize}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Learning the health of the pack}
+  \begin{columns}[T]
+    \column{0.56\textwidth}
+    \includegraphics[width=\linewidth]{soh_learning}
+    \column{0.41\textwidth}\small
+    \begin{itemize}
+      \item Capacity from two rest points (OCV) and the charge in between; stored in flash.
+      \item<2-> 100 simulated days, daily restart: within \textbf{1.15\,\%} of the truth.
+      \item<3-> Fed back to the EKF: SOC error of an aged pack \textbf{3.08 $\rightarrow$ 0.89\,\%}.
+      \item<4-> On the board: record survives power cycles and reflashing.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Deciding: four graded states and a stress index}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \begin{tabular}{@{}l>{\small\raggedright\arraybackslash}p{4.3cm}@{}}
+      \NORMAL & datasheet current $\times(1-\Psi_P)$ \\[0.1cm]
+      \DERATE & hot, cooling fault, fast rise, low headroom \\[0.1cm]
+      \LIMP & 25\,\% current: sensor fault, unexplained heat \\[0.1cm]
+      \SAFE & 0\,A, contactor open: core $>$ 60\,°C, voltage, lost data, software fault \\
+    \end{tabular}
+    \column{0.5\textwidth}
+    \uncover<2->{\textbf{Stress index}: six conditions, probabilistic OR
+    \[ \Psi = 1 - \prod_i (1-\Psi_i) \]
+    {\small temperature, rise rate, cooling, ageing rate, health, imbalance.}}
+    \uncover<3->{\begin{itemize}\small
+      \item Only the \textbf{thermal share} $\Psi_P$ cuts the driving power.
+      \item Ageing limits only the \textbf{charge} current (floor 0.3C).
+      \item Health and imbalance are shown, not limited.
+    \end{itemize}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Cloud monitoring and the dashboard}
+  \centering
+  \only<1>{\includegraphics[height=0.66\textheight]{dashboard_overview}\\{\small Overview: what a driver needs.}}
+  \only<2>{\includegraphics[height=0.66\textheight]{dashboard_decisions}\\{\small Technical view: why the BMS limits the current (bench overheating, 55\,s).}}
+  \only<3>{\begin{columns}[c]
+    \column{0.55\textwidth}\includegraphics[width=\linewidth]{link_quality_20261121}
+    \column{0.42\textwidth}\small
+    \begin{itemize}
+      \item Gateway batches 1\,s of telemetry, HTTPS + API key, numbered batches.
+      \item 30\,min: \textbf{18\,046 / 18\,046} rows, median RTT \textbf{102\,ms}.
+      \item Dashboard monitors only; it cannot command the BMS.
+    \end{itemize}
+  \end{columns}}
+\end{frame}
+
+% ================================================================== 3
+\section{Verification}
+
+\begin{frame}{Verification along the V-model}
+  \centering
+  \begin{tikzpicture}[font=\small,
+      lvl/.style={draw=axisc, rounded corners=2pt, align=center, minimum width=3.6cm, minimum height=1.0cm, fill=lightc},
+      flow/.style={-{Stealth[length=2.2mm]}, thick, color=ink2},
+      pair/.style={dashed, color=acc, -{Stealth[length=1.8mm]}},
+      art/.style={font=\scriptsize\itshape, text=acc, align=center}]
+    \node[lvl] (req)  at (0, 0)     {\textbf{Requirements}\\{\footnotesize limits, hazards, timing}};
+    \node[lvl] (arch) at (1, -1.5)  {\textbf{Architecture}\\{\footnotesize layers, CAN interface}};
+    \node[lvl] (mod)  at (2, -3.0)  {\textbf{Model}\\{\footnotesize Python twin, Simulink}};
+    \node[lvl] (code) at (6, -4.4)  {\textbf{C code}\\{\footnotesize \texttt{bms/common}}};
+    \draw[flow] ([xshift=-0.9cm]req.south) -- ([xshift=-0.9cm]req.south |- arch.north);
+    \draw[flow] ([xshift=-0.9cm]arch.south) -- ([xshift=-0.9cm]arch.south |- mod.north);
+    \draw[flow] (mod.south) |- (code.west);
+    \uncover<2->{\node[lvl] (mil) at (10, -3.0) {\textbf{MIL}\\{\footnotesize model vs.\ reference}};
+      \draw[flow] (code.east) -| (mil.south);
+      \draw[pair] (mil.west) -- node[above, art]{twin and state-machine checks} (mod.east);}
+    \uncover<3->{\node[lvl] (sil) at (11, -1.5) {\textbf{SIL / PIL}\\{\footnotesize same C on PC and MCU}};
+      \draw[flow] ([xshift=0.9cm]mil.north) -- ([xshift=0.9cm]mil.north |- sil.south);
+      \draw[pair] (sil.west) -- node[above, art]{decision vectors, coverage, timing} (arch.east);}
+    \uncover<4->{\node[lvl] (hil) at (12, 0) {\textbf{HIL}\\{\footnotesize real ECU, twin over CAN}};
+      \draw[flow] ([xshift=0.9cm]sil.north) -- ([xshift=0.9cm]sil.north |- hil.south);
+      \draw[pair] (hil.west) -- node[above, art]{fault scenarios, on-target Monte Carlo} (req.east);}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Every level matched its reference}
+  \small
+  \begin{tabular}{@{}lll@{}}\toprule
+  Level & Test & Result \\\midrule
+  MIL & Simulink pack vs.\ Python twin, 24\,940 steps & difference $<$ 0.001\,mV \\
+      & Stateflow chart vs.\ Python decisions & 34\,830 vectors, 0 differences \\\pause
+  SIL & C decision function vs.\ Python & 34\,830 vectors identical \\
+      & C vs.\ Python capacity SOH, 100 days & 321\,366 steps, 0 mismatches \\
+      & C CAN encoder vs.\ DBC file & 14\,000 frames identical \\\pause
+  PIL & 3 scenarios on the STM32 & SOC within 0.05 points; step $\le$ 116\,\textmu s \\\pause
+  HIL & on-target Monte Carlo & \textbf{1000 / 1000} pass, board = PC in all runs \\
+      & bench fault buttons & every scenario reached the expected state \\\bottomrule
+  \end{tabular}
+  \vfill
+  \uncover<5->{\begin{block}{}\small Coverage (gcov) of the estimators and decision logic: \textbf{97\,\%} statements, 90\,\% branches. It revealed that \textbf{no test had ever contained an over-voltage}; requirement tests R1--R4 now cover it.\end{block}}
+\end{frame}
+
+\begin{frame}{1000 randomised runs on the microcontroller}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \includegraphics[width=\linewidth]{mc_overview}
+    \column{0.42\textwidth}\small
+    \begin{itemize}
+      \item Twin + BMS compiled together on the STM32, 600\,s per run, random temperature, SOC, drive, spread and one fault.
+      \item ${\approx}600\times$ faster than real time.
+      \item<2-> External heat: detected after \textbf{8.0\,s} (median).
+      \item<2-> Current-sensor offset: \textbf{0.9\,s}; open sensor: same step.
+      \item<3-> No false alarm in 178 fault-free runs.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The bench: each button injects a cause, the BMS finds the state}
+  \centering
+  \only<1>{\includegraphics[height=0.74\textheight]{scenario_modes}}
+  \only<2>{\includegraphics[height=0.68\textheight]{scenario_overheating}\\
+    {\small Overheating: thermal anomaly \LIMP\ after 9\,s, \SAFE\ at 60\,°C.}}
+\end{frame}
+
+\begin{frame}{What the hardware taught}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Found only on the bench}
+    \begin{enumerate}\small
+      \item<1-> A cooling alarm that switched on and off.
+      \item<2-> A false cooling alarm after restarting on a warm pack.
+      \item<3-> A core-temperature estimate that lagged under external heat: safe stop at a true \textbf{66\,°C}, now \textbf{60\,°C}.
+    \end{enumerate}
+    \column{0.47\textwidth}
+    \uncover<4->{\textbf{And on the hardware side}
+    \begin{itemize}\small
+      \item Blocking serial output overflowed the 3-frame CAN buffer $\rightarrow$ interrupt-driven UART.
+      \item Driving LEDs directly from the MCU disturbed CAN $\rightarrow$ ULN2003 driver.
+      \item Pulled CAN cable: \SAFE\ within 1\,s, TEC stuck at 128 (no ACK, no bus-off).
+    \end{itemize}}
+  \end{columns}
+\end{frame}
+
+% ================================================================== 4
+\section{Conclusion}
+
+\begin{frame}{Compared with the base paper}
+  \small
+  \begin{tabular}{@{}lll@{}}\toprule
+   & Nejakar et al.\ (2025) & This work \\\midrule
+  Battery & real 12\,V battery & twin of a 19S12P pack, checked against a real pack \\
+  Controller & ESP32, monitoring & STM32 BMS, monitoring + \textbf{control} \\
+  Link & Wi-Fi to Firebase & CAN to BMS, HTTPS to own server \\
+  SOC & Kalman + RNN, MAE 2.6\,\% & EKF with offset and resistance, RMSE 0.28\,\% \\
+  SOH & -- & learned capacity (1.2\,\%), resistance, in flash \\
+  Alerts & thresholds & 4 graded states, stress index, anomaly detection \\
+  Validation & real use & V-model, 1000 on-target runs, HIL bench \\\bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Limitations}
+  \begin{itemize}
+    \item<1-> All results come from a \textbf{simulated pack}; the analog front end of a real BMS is not tested.
+    \item<2-> The ageing data do not vary the charging rate; the calendar term is taken from the literature.
+    \item<3-> The cooling alarm is not latched: under severe conditions it can switch off and on.
+    \item<4-> MC/DC coverage could not be measured with the available compiler; no full ISO~26262 process.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Three lessons}
+  \begin{enumerate}
+    \item<1-> \textbf{Every test level found something the previous one could not.}\\
+      {\small Coverage found an untested safety function; the bench found three thermal design flaws.}
+    \vspace{0.3cm}
+    \item<2-> \textbf{The interface matters as much as the algorithm.}\\
+      {\small Packing, counter + CRC and safe timeouts make the BMS robust against network faults.}
+    \vspace{0.3cm}
+    \item<3-> \textbf{What the BMS knows and what it should show are different.}\\
+      {\small The aggregate stress index decides; the driver sees wear rate and heat cut.}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Future work}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item A measurement node on the real pack sending the same CAN frames; the BMS stays unchanged.
+      \item A thermal rig with a real heat source and fan.
+      \item Calendar and charge-rate ageing data for the M50T.
+      \item UDS diagnostics, SecOC, MC/DC with a qualified tool chain.
+    \end{itemize}
+    \column{0.4\textwidth}
+    \vspace{0.6cm}
+    \centering
+    {\Huge Thank you}\\[0.3cm]
+    {\large\color{ink2}Questions?}
+  \end{columns}
+\end{frame}
+
+% ================================================================== yedekler
+\appendix
+\section*{Backup}
+
+\begin{frame}{Backup: hazards and measured reactions}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lll@{}}\toprule
+  Hazard & Detection & Reaction (measured) \\\midrule
+  external heat & thermal anomaly & \LIMP\ 8\,s, \SAFE\ 60\,°C \\
+  temperature sensor open & plausibility ($-40$\,°C) & \LIMP\ same step \\
+  current-sensor offset & start-up zero-current check & detected in 0.9\,s \\
+  cooling failure & estimated cooling conductance & \DERATE\ 105\,s (bench) \\
+  measurement link lost & 500\,ms timeout, counter, CRC & \SAFE\ within 1\,s \\
+  software hang & watchdog ${\approx}$100\,ms & reset, latched \SAFE \\
+  corrupted firmware & CRC at start-up & \SAFE \\
+  cell over-voltage & 10 samples above limit & \SAFE, latched (R1--R4) \\\bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Backup: stress index conditions}
+  \small
+  \begin{tabular}{@{}lllr@{}}\toprule
+   & Condition & Range $0\rightarrow1$ & Limits \\\midrule
+  $\Psi_T$ & core temperature (estimated) & 45 $\rightarrow$ 55\,°C & discharge, charge \\
+  $\Psi_{\dot T}$ & temperature rise rate & 3 $\rightarrow$ 10\,°C/min & discharge, charge \\
+  $\Psi_C$ & cooling degraded & alarm, capped at 0.3 & discharge, charge \\
+  $\Psi_A$ & ageing rate & 1$\times$ $\rightarrow$ 8$\times$ reference & charge (floor 0.3C) \\
+  $\Psi_H$ & capacity SOH or $k_R$ & 90 $\rightarrow$ 70\,\%; 1.2 $\rightarrow$ 1.3 & display only \\
+  $\Psi_B$ & imbalance at rest & 50 $\rightarrow$ 150\,mV & display only \\\bottomrule
+  \end{tabular}
+  \vspace{0.3cm}
+
+  $\Psi_P = \mathrm{OR}(\Psi_T, \Psi_{\dot T}, \Psi_C)$, \quad $I_\mathrm{dis} = I_\mathrm{datasheet}\,(1-\Psi_P)$, then SOP and state limits.
+\end{frame}
+
+\begin{frame}{Backup: stress index in closed loop}
+  \centering
+  \includegraphics[height=0.62\textheight]{stress_index_drive}\\
+  {\small (a) aged pack, hot day, cooling fault: $\Psi$ up to 0.97 but $\Psi_P \le 0.60$. (b) external heat: \SAFE\ after 61.7\,s.}
+\end{frame}
+
+\begin{frame}{Backup: ageing model}
+  \begin{columns}[T]
+    \column{0.5\textwidth}\small
+    \[ \text{fade} = \text{calendar} + a\,\Big(\textstyle\sum S(T,m,d)\,\Delta\mathrm{EFC}\Big)^{z},\quad z = 0.50 \]
+    $S = S_\mathrm{phys}\cdot\exp(r(T))$, fitted to 40 M50T cells, 12 conditions.
+    \vspace{0.3cm}
+
+    \begin{tabular}{@{}lrr@{}}\toprule
+    Model for $S$ & Mean & Worst \\\midrule
+    Physics only & 3.78\,\% & 6.32\,\% \\
+    Regression tree & 5.23\,\% & 12.92\,\% \\
+    Gradient boosting & 5.64\,\% & 12.30\,\% \\
+    \textbf{Hybrid} & \textbf{3.52\,\%} & 6.68\,\% \\\bottomrule
+    \end{tabular}\\
+    \src{Leave-one-condition-out RMSE of capacity fade.}
+    \column{0.47\textwidth}
+    \includegraphics[width=\linewidth]{aging_validation}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: resistance-based health on the bench}
+  \begin{columns}[c]
+    \column{0.55\textwidth}\includegraphics[width=\linewidth]{soh_bench}
+    \column{0.42\textwidth}\small
+    Twin aged to SOH 100/90/80/70\,\%: $k_R$ within +0.5 to +5.3\,\% after two minutes. Conservative bias: the twin ages all three resistances, the EKF scales only $R_0$.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: bus load}
+  \begin{columns}[c]
+    \column{0.55\textwidth}\includegraphics[width=\linewidth]{can_bus_load}
+    \column{0.42\textwidth}\small
+    Classic frame: ${\approx}47$ bits overhead. 8 data bytes per frame instead of 2 $\Rightarrow$ 60\,\% less bus time. Measured: twin 8.07\,kbit/s, total ${\approx}2.3\,\%$ of 500\,kbit/s; mean 6.4 stuff bits per frame.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: Simulink model}
+  \centering
+  \includegraphics[height=0.82\textheight]{simulink_v2_top_level}
+\end{frame}
+
+\begin{frame}{Backup: real pack and its expected age}
+  \begin{columns}[T]
+    \column{0.48\textwidth}\includegraphics[width=\linewidth]{real_pack_cell_voltages}
+    \column{0.5\textwidth}\includegraphics[width=\linewidth]{real_pack_age_estimate}
+  \end{columns}
+  \small Rest 71.9\,V, SOC 55--57\,\%, spread 20\,mV. Expected SOH after four years: 85--91\,\% depending on use; calendar ageing dominates.
+\end{frame}
+
+\begin{frame}{Backup: technical view, battery tab}
+  \centering
+  \includegraphics[height=0.82\textheight]{dashboard_battery}
+\end{frame}
+
+\end{document}
