@@ -1,0 +1,82 @@
+% Ekler (Türkçe okuma kopyası): chapters/07_appendix.tex ile aynı içerik
+\appendix
+
+\chapter{Güvenlik analizi}\label{app:safety}
+
+\Cref{tab:fmea}, bir hata türü ve etkileri analizi (FMEA) biçiminde yazılmıştır. Her tehlike için BMS'in onu nasıl fark ettiğini, nasıl tepki verdiğini ve ölçülen tespit ya da tepki süresini listeler. Değerler \cref{ch:results}'teki testlerden gelir. Bu tam bir ISO 26262 süreci \emph{değildir} \citep{iso26262}. Tehlike analizi ve risk değerlendirmesi, ASIL ataması ve gereksinim izlenebilirliği yoktur. Durumlar NORMAL, DERATE, LIMP-HOME (\%25 akım) ve SAFE-STOP'tur (sıfır akım, açık kontaktör, yeniden başlatmaya kadar kalır).
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.035\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\caption{Tehlikeler, tespit mekanizmaları ve ölçülen tepkiler.}\label{tab:fmea}\\
+\toprule
+ID & Tehlike ve neden & Tespit ve eşik & Tepki & Ölçülen & Sınırlama \\\midrule
+\endfirsthead
+\toprule
+ID & Tehlike ve neden & Tespit ve eşik & Tepki & Ölçülen & Sınırlama \\\midrule
+\endhead
+\bottomrule
+\endfoot
+H1 & Hücre aşırı sıcaklığı (yüksek yük, sıcak ortam) & Çekirdek sıcaklığı gözlemcisi ve ölçüme dayalı bir sınır; 45\,°C azaltma, 55\,°C LIMP, 60\,°C SAFE & Kademeli akım azaltma, sonra kontaktör açılır & Gerçek çekirdek 58.0--59.2\,°C'de SAFE (Monte Carlo), tezgâhta 60\,°C & Toplu iki düğümlü model; 19 grup için tek sıcaklık sensörü \\
+H2 & Açıklanamayan ısınma (dış ısı, iç kısa devre başlangıcı) & Isıl anomali dedektörü: yüzey, soğutmasız zarfın 1\,s boyunca 1.5\,°C üstünde & Kilitli LIMP-HOME & Ortanca 8.0\,s, en fazla 11.7\,s (Monte Carlo); tezgâhta 8--9\,s & Yavaş iç ısı yalnız bilinen ısı payının üstünde görülür \\
+H3 & Kapatmadan sonra ısıl olay & SAFE'te, $|I| < 2$\,A, yüzey ortamın üstünde ve 1\,s boyunca $>$ 1\,°C/dk artıyor & Kilitli ``aracı terk edin'' uyarısı & Tezgâhta SAFE'ten 1.0\,s sonra; anomalisiz 90.8\,s (simülasyon) & Hücre başına 1\,W fark edilmez; uyarı yalnız telemetride, CAN neden baytında değil \\
+H4 & Soğutma kaybı (soğutma direnci $\times$4) & Çevrimiçi soğutma direnci kestirimi; 18\,K/W üstünde alarm, 15\,K/W altında kapanır & DERATE & Tezgâhta 105\,s; Monte Carlo koşularının \%48'inde fark edildi (ortanca 138\,s) & Gözlenebilmesi için ısı akışı gerekir; fark edilmeyen koşular güvenli kaldı \\
+H5 & Yanlış sıcaklık okuması (kopuk, kısa devre, donmuş, gürültü) & Aralık, donmuş değer ve hız kontrolleri & Kilitli LIMP-HOME & Aynı adım (Monte Carlo); tezgâhta 1\,s & 3\,°C'lik bir sıçrama yakalanmaz (gürültü dengesi) \\
+H6 & Akım sensörü ofsetinden yanlış SOC & Açılışta sıfır akım kontrolü (kontaktör 1\,s açık) ve EKF ofset durumu; $|b| > 3$\,A & LIMP-HOME; ofset telafi edilir & $|b| \ge 4$\,A için 0.9\,s & Sürüş sırasındaki kaymayı yalnız yavaş EKF durumu görür \\
+H7 & Hücre aşırı deşarjı (düşük SOC'de yüksek yük, zayıf grup) & En düşük grup gerilimine SOP sınırı; 1\,s boyunca $V_\mathrm{min} < 2.50$\,V & Akım sınırlanır; son katman SAFE & 25 duyarlılık durumunun hepsinde $V_\mathrm{min} \ge 2.8$\,V & Anlık SOP, tahmin ufku yok \\
+H8 & Hücre aşırı şarjı (doluya yakın şarj, rejenerasyon) & En yüksek grup gerilimine SOP sınırı; 1\,s boyunca $V_\mathrm{max} > 4.25$\,V & Şarj akımı sınırlanır (DERATE); SAFE & Bütün duyarlılık durumlarında $V_\mathrm{max} \le 4.20$\,V; tezgâhta 1\,s'de DERATE & H7 gibi \\
+H9 & Eski veriyle karar (hat kopuk, gönderici sessiz) & Ölçüm çerçevelerinde CAN zaman aşımı; 250\,ms arıza, 500\,ms SAFE & Kilitli SAFE-STOP & Tezgâhta 1\,s & Tek kalan düğüm error-passive kalır, bus-off olmaz \\
+H10 & Bozuk ya da tekrarlanan veri (bit hataları, donmuş gönderici) & ID dahil CRC-8 SAE J1850, 4 bitlik sayaç & Çerçeve reddedilir; arka arkaya 4 kayıp $\rightarrow$ SAFE & Donmuş sayaç: son geçerli çerçeveden 507\,ms sonra SAFE & Yalnız bütünlük, kimlik doğrulama yok (SecOC yok) \\
+H11 & BMS'in durması (yazılım kilitlenmesi) & Bağımsız watchdog ($\approx$100\,ms), açılışta sıfırlama nedeni okunur & Sıfırlama, kilitli SAFE-STOP & Tezgâhta 2\,s & Harici pencereli watchdog yok \\
+H12 & Bozuk yazılım & Açılışta flash CRC'si saklanan referansla kontrol edilir & Açılışta SAFE-STOP & Referansı olmayan her görüntü SAFE'te kaldı & Yalnız bütünlük, güvenli önyükleme yok \\
+H13 & İzin verilen sınırın üstünde akım (inverter uymuyor) & H1, H7, H8'in sert sınırları & Kontaktör açılır & -- & Ölçülen ile izin verilen akımın tutarlılık kontrolü yok; kontaktör yapışması ya da ön şarj denetimi yok \\
+\end{longtable}
+}
+
+H1, H2, H4, H7 ve H8 için BMS önce akımı sınırlar, paketi ancak daha sonra ayırır. Sürüş sırasında kontaktörü açmak nedenin kendisinden daha tehlikeli olabilir \citep{lelie2018}. Tehlikeler BMS testinin arıza sınıflarını kapsar \citep{barreras2016}: işlevsel sınırlar (H1, H4, H7, H8), sensör arızaları (H5, H6), arayüz arızaları (H9, H10) ve sistem arızaları (H11, H12). Yalıtım izleme, ikinci bir hücre gerilimi ölçümü, ön şarj, kontaktör yapışması tespiti ve siber güvenlik kapsanmamıştır.
+
+\chapter{Model parametreleri}\label{app:params}
+
+\Cref{tab:params,tab:ageparams} ikizin ve BMS modelinin parametrelerini ve kaynaklarını listeler. Kaynaklar şunlardır: \emph{veri sayfası} \citep{lgm50t}; \emph{ölçülmüş veri}, bu çalışmada yayımlanmış M50T ölçümlerine uydurulmuştur \citep{kirkaldy2024,kirkaldy2024data}; \emph{literatür}, başka bir çalışmadan alınmıştır; ve \emph{varsayım}, tasarımda seçilmiş ve \cref{ch:results}'teki duyarlılık çalışmasında kontrol edilmiştir. İkiz ve BMS, BMS'in çalışma sırasında kestirdiği değerler ($k_R$, kapasite, soğutma direnci) dışında aynı değerleri kullanır.
+
+\begin{table}[htbp]\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Hücre, ısıl ve paket parametreleri (LG INR21700 M50T, 25\,°C).}\label{tab:params}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Parametre & Sembol & Değer & Tür & Türetme \\\midrule
+Kapasite & $Q$ & 4.85\,Ah & veri sayfası & en düşük değer; \citep{kirkaldy2024}'te C/10 ortalaması 4.857\,Ah \\
+Şarj sonu / tasarım sonu gerilimi & -- & 4.20 / 2.80\,V & veri sayfası & kesme 2.5\,V; 2.8\,V bir paket tasarım sınırıdır \\
+En büyük deşarj / şarj akımı & -- & 1.5C / 0.7C & veri sayfası & 25--55\,°C için sürekli değerler; 10\,°C altında 0.5C deşarj, 10--25\,°C'de 3C (kullanılmadı), 25\,°C altında 0.3C şarj \\
+Açık devre gerilimi & $U_\mathrm{OCV}$ & 23 noktalı tablo & ölçülmüş veri & GITT testleri; uydurmada kullanılmayan hücrelerde 17.0\,mV hata \\
+Omik direnç & $R_0$ & 26.4\,m$\Omega$ & ölçülmüş veri & \%52 SOC'de 0.1\,s direnci, yeni hücreler \\
+RC kolu 1 & $R_1$, $\tau_1$ & 9.3\,m$\Omega$, 10\,s & ölçülmüş veri & 10\,s eksi 0.1\,s direnci \\
+RC kolu 2 & $R_2$, $\tau_2$ & 12\,m$\Omega$, 180\,s & varsayım & yavaş difüzyon kolu; RC seçimi RMSE'yi $<$ 2\,mV değiştirir \\
+Aktivasyon enerjileri & $E_{a,R_0}$, $E_{a,R_1}$, $E_{a,R_2}$ & 6.2, 17.5, 14.3\,kJ/mol & ölçülmüş veri & 8 hücre, 15--40\,°C, 5\,A basamaklar \\
+Yaşlanmayla direnç artışı & $\beta$ & 1.31 & ölçülmüş veri & $R/R_\mathrm{new} = 1 + \beta(1-\mathrm{SOH})$, 40 hücre, 224 test \\
+Çekirdek / yüzey ısı kapasitesi & $C_c$, $C_s$ & 64 / 5\,J/K & literatür & $c_p \approx 1000$\,J/(kg\,K) ile $m c_p$ \citep{lin2014} \\
+Çekirdek--yüzey direnci & $R_c$ & 1.8\,K/W & literatür & \citep{lin2014}'ten ölçeklendi \\
+Yüzey--ortam direnci & $R_u$ & 9\,K/W & varsayım & pakette doğal taşınım; soğutma arızası için $\times$4 \\
+Paket & -- & 19S12P & tanım & 58.2\,Ah, $\approx$\,4\,kWh, 87.3\,A / 40.7\,A \\
+Grup farkı (ikiz) & -- & $\pm$\%1.2 SOC, zayıf grup & varsayım & zayıf grup $-$\%5 kapasite, $+$\%15 direnç; gerçek paket farkı 20\,mV \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Yaşlanma ve BMS tasarım parametreleri.}\label{tab:ageparams}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Parametre & Değer & Tür & Anlam \\\midrule
+Çevrim kaybı yasası $a$, $z$ & $5.25\cdot10^{-3}$, 0.503 & ölçülmüş veri & referansta $S = 1$ ile kayıp $= a(\sum S\,\Delta\mathrm{EFC})^z$, hibrit model, 12 koşul \\
+Stres katsayısı $S(T, m, d)$ & fizik $\times \exp(r(T))$ & ölçülmüş veri & LOCO RMSE ortalama \%3.52, en kötü \%6.68 \\
+Takvim kaybı & $\alpha(V, T)\,t^{0.75}$ & literatür & \citep{schmalstieg2014}, NMC; M50T için kalibre edilmedi \\
+$\Psi_A$ aralığı & 1$\times$ $\rightarrow$ 8$\times$, taban 0.3C & varsayım & referans hız 0.5C, 25\,°C, ortalama SOC 0.5, tam derinlik \\
+$\Psi_T$, $\Psi_{\dot T}$ aralıkları & 45 $\rightarrow$ 55\,°C, 3 $\rightarrow$ 10\,°C/dk & varsayım & 60\,°C sert sınırın altında \\
+$\Psi_H$, $\Psi_B$ aralıkları & SOH 90 $\rightarrow$ \%70, 50 $\rightarrow$ 150\,mV & varsayım & yalnız gösterim; ömür sonu \%80 SOH \\
+Soğutma alarmı & 18 / 15\,K/W & varsayım & nominal $R_u$'nun iki katı, histerezisli \\
+Kapasite öğrenmesi & dinlenme 20\,dk, $|\Delta\mathrm{SOC}| \ge 0.3$ & varsayım & 20\,dk sonra gevşeme $<$ 0.3\,mV; ağırlık $w/(n+w)$, $n \le 5$ \\
+Sert sınırlar & 4.25 / 2.50\,V, 60\,°C, 500\,ms & veri sayfası, tasarım & 1\,s sonra SAFE-STOP (gerilim, sıcaklık) ya da zaman aşımı \\\bottomrule
+\end{tabularx}
+\end{table}
+
+Uydurulan parametreleri kontrol etmek için üç veri sayfası değeri kullanılır \citep{lgm50t}. Birincisi, deşarj sınırı 10--25\,°C için olan 3C değerini değil, 25--55\,°C değerini (1.5C) kullanır. Paket çoğunlukla 25\,°C'nin üstünde çalışır ve tek bir güvenli sınır, 25\,°C'de izin verilen akımda bir sıçramayı önler. İkincisi, veri sayfası 1\,kHz'de en fazla 25\,m$\Omega$ AC empedans verir. Uydurulan $R_0 = 26.4$\,m$\Omega$ bir 0.1\,s darbe direncidir ve yük aktarım tepkisinin küçük bir kısmını içerir, bu yüzden biraz daha yüksek olması beklenir. Üçüncüsü, veri sayfası 0.33C ve 25\,°C'de 300 çevrimden sonra başlangıç enerjisinin en az \%80'ini garanti eder. \Cref{tab:ageparams}'teki çevrim kaybı yasası, 25\,°C'de 300 tam çevrim için (ortalama SOC 0.5, $S = 1$) yaklaşık \%9 kapasite kaybı öngörür; bu, garantinin içindedir.

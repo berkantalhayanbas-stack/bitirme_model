@@ -1,0 +1,75 @@
+% Tezin Türkçe okuma kopyası (kullanıcı takip etsin diye). Asıl tez main.tex (İngilizce).
+% chapters_tr/ altındaki metinler chapters/ ile aynı içerikte olmalı; İngilizce değişince bunu da güncelle.
+% Şekiller İngilizce kalır (aynı dosyalar). Sayılarda ondalık nokta korunur (İngilizce sürümle karşılaştırma kolay olsun).
+% Derleme: latexmk -pdf main_tr.tex
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[shorthands=off,turkish]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{detect-all, per-mode=symbol}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../results/}}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{caption}\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\usepackage{rotating}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\crefname{figure}{Şekil}{Şekil}\Crefname{figure}{Şekil}{Şekil}
+\crefname{table}{Tablo}{Tablo}\Crefname{table}{Tablo}{Tablo}
+\crefname{chapter}{Bölüm}{Bölüm}\Crefname{chapter}{Bölüm}{Bölüm}
+\crefname{section}{Kısım}{Kısım}\Crefname{section}{Kısım}{Kısım}
+\crefname{equation}{Denklem}{Denklem}\Crefname{equation}{Denklem}{Denklem}
+\crefname{appendix}{Ek}{Ek}\Crefname{appendix}{Ek}{Ek}
+\usepackage{enumitem}\setlist{noitemsep,topsep=3pt}
+
+\newcommand{\todo}[1]{\textcolor{orange}{[TODO: #1]}}
+\newcommand{\fig}[4]{\begin{figure}[htbp]\centering\includegraphics[width=#2\linewidth]{#1}\caption{#3}\label{#4}\end{figure}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\large İzmir Yüksek Teknoloji Enstitüsü\\ Elektrik-Elektronik Mühendisliği Bölümü\par}
+  \vspace{3cm}
+  {\LARGE\bfseries Elektrikli Araçlar için\\ Dijital İkiz Tabanlı Batarya Yönetimi\par}
+  \vspace{0.6cm}
+  {\Large EKF ile Durum Kestirimi, CAN Tabanlı Donanım-Döngüde\\ Doğrulama ve Bulut İzleme\par}
+  \vspace{2cm}
+  {\large Berkan Talha Yanbaş\par}
+  \vspace{1cm}
+  {\large Lisans Tezi (Türkçe okuma kopyası)\par}
+  \vfill
+  {\large Danışman: Dr.\ Öğr.\ Üyesi M.\ Zübeyir Ünlü\par}
+  \vspace{1cm}
+  {\large İzmir, \todo{ay yıl}\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{chapters_tr/00_ozet}
+\tableofcontents
+\listoffigures
+\cleardoublepage
+\pagenumbering{arabic}
+
+\input{chapters_tr/01_giris}
+\input{chapters_tr/02_arkaplan}
+\input{chapters_tr/03_yontem}
+\input{chapters_tr/04_donanim}
+\input{chapters_tr/05_sonuclar}
+\input{chapters_tr/06_sonuc}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\input{chapters_tr/07_ek}
+
+\end{document}

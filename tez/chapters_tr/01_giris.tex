@@ -1,0 +1,28 @@
+\chapter{Giriş}\label{ch:intro}
+
+Elektrikli araçlar lityum-iyon batarya paketleri kullanır. Bir lityum-iyon hücre, gerilim, akım ve sıcaklık bakımından güvenli sınırlar içinde kalmalıdır \citep{feng2018}. Bu sınırların dışına çıkarsa hızla yaşlanır ya da en kötü durumda alev alır. Batarya yönetim sistemi (BMS) hücreleri bu sınırlar içinde tutar. Hücre gerilimlerini, akımı ve sıcaklıkları ölçer. Şarj durumu (SOC) ve çekirdek sıcaklığı gibi doğrudan ölçülemeyen değerleri kestirir. Ardından aracın ne kadar akım kullanabileceğine karar verir \citep{ananthraj2021}.
+
+Araçta BMS bir elektronik kontrol ünitesidir (ECU). Diğer ECU'lar gibi sensörleri okur, karar verir ve eyleyicileri sürer. Ana eyleyicisi, paketi araca bağlayan kontaktördür. Akım sınırlarını CAN hattı üzerinden inverter ve şarj cihazına gönderir. Bu yüzden iyi bir kestirim algoritması yeterli değildir. Mesajlar zamanında ulaşmalı ve ulaşmadığında BMS güvenli şekilde tepki vermelidir. Bu nedenle BMS haberleşmesiyle birlikte test edilmelidir.
+
+Otomotiv yazılımı genellikle V-modeliyle geliştirilir \citep{iso26262}. Tasarım, gereksinimlerden modellere ve koda doğru adım adım ayrıntılandırılır. Sonra her adım test edilir: önce simülasyonda model (MIL), sonra PC'de kod (SIL) ve mikrodenetleyicide kod (PIL), en son da simüle edilmiş bir sisteme bağlı gerçek kontrolcü (HIL). BMS için son adım zordur. Aşırı ısınma, bozulmuş bir soğutma sistemi ya da kopuk bir sensör gibi arızaları gerçek hücrelerde oluşturmak tehlikelidir. Test tezgâhındaki simüle bir batarya paketi bu sorunu çözer.
+
+Bir bataryanın böyle simüle edilmiş kopyasına \emph{dijital ikiz} denir. Son çalışmalar BMS işlevlerini dijital ikizler ve bulut izlemeyle birleştirmektedir \citep{li2020,nejakar2025}. Nejakar ve arkadaşları bir ESP32, düşük maliyetli sensörler, bir Firebase veritabanı ve bir web paneliyle bir sistem kurmuştur \citep{nejakar2025}. SOC'yi bir sinir ağıyla birleştirilmiş Kalman filtresiyle kestirmişlerdir. Sistemleri bataryayı izler ve uyarı verir, ama onu kontrol etmez. Ayrıca yalnız tek bir 12\,V bataryada test edilmiştir.
+
+\section*{Amaç ve kapsam}
+Bu tezin amacı, bir elektrikli araç batarya paketini yalnız izleyen değil, aynı zamanda kontrol eden bir BMS kurmaktır. BMS paketin durumunu kestirmeli, akımı kademeli sınırlamalı, arızalara güvenli tepki vermeli ve kararlarını uzaktaki bir panelde göstermelidir. Ayrıca bir araç ECU'sunun test edildiği şekilde test edilmelidir.
+
+Dijital ikiz iki amaçla kullanılır. Birincisi, BMS kodunu kontrol etmek için referanstır. İkincisi, test tezgâhında gerçek paketin yerini alır. Ayrı bir mikrodenetleyicide çalışır ve BMS ile yalnız CAN üzerinden haberleşir. Bu düzende BMS yazılımı, CAN ağı, kontaktör ve bulut bağlantısı gerçektir. Hücreler, sensörleri ve araç simüle edilir. İkiz, paketteki hücrenin ölçülmüş verilerini kullanır ve aynı tasarımdaki gerçek bir paketle karşılaştırılmıştır.
+
+\section*{Katkılar}
+\begin{enumerate}
+  \item STM32 mikrodenetleyici üzerinde 19S12P bir paket için BMS. SOC'yi genişletilmiş Kalman filtresiyle (EKF) kestirir, çekirdek sıcaklığını kestirir, açıklanamayan ısınmayı fark eder ve akımı dört durumda sınırlar (NORMAL, DERATE, LIMP-HOME, SAFE-STOP). Son durumda bir kontaktör paketi ayırır.
+  \item Bataryanın altı koşulunu birleştiren bir stres endeksi. Sürüş gücünü yalnız ısıl koşullar azaltır. Yüksek yaşlanma hızı yalnız şarj akımını azaltır. Yaşlanma hızı, ölçülmüş M50T yaşlanma verilerine uydurulmuş bir modelden gelir.
+  \item Kullanım sırasında kalan kapasitenin öğrenilmesi. Değer flash bellekte saklanır ve SOC kestiricisi tarafından kullanılır.
+  \item Ayrı bir mikrodenetleyicide çalışan, ölçülmüş M50T verilerine dayanan \citep{kirkaldy2024} ve gerçek bir paketle karşılaştırılan paket dijital ikizi.
+  \item Araçtaki gibi tasarlanmış bir CAN ağı: paketlenmiş sinyaller, her mesajda sayaç ve CRC, zaman aşımları ve hat üzerinde ölçümler.
+  \item Simülasyondan donanıma kadar test, mikrodenetleyicide 1000 rastgele test dahil.
+  \item Bir ağ geçidi ve web paneliyle bulut izleme. Bütün güvenlik kararları BMS'te kalır.
+\end{enumerate}
+
+\section*{Tezin yapısı}
+\Cref{ch:background} arka planı verir. \Cref{ch:method} yöntemleri açıklar. \Cref{ch:hardware} test tezgâhını anlatır. \Cref{ch:results} sonuçları ve sınırlamaları sunar. \Cref{ch:conclusion} sonucu ve gelecek çalışmaları verir.

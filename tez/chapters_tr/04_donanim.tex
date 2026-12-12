@@ -1,0 +1,76 @@
+\chapter{Donanım düzeni}\label{ch:hardware}
+
+\section{Tezgâha genel bakış}
+\Cref{tab:hw} test tezgâhının parçalarını listeler. BMS ve ikiz ayrı kartlarda çalışır ve yalnız CAN hattıyla bağlıdır. Donanım-döngüde testin ana fikri budur: BMS modelin içini göremez. Gerçek bir paketin ölçüm elektroniğinden alacağı türden CAN çerçeveleri alır.
+
+\begin{table}[htbp]\centering\small
+\caption{Test tezgâhının donanımı.}\label{tab:hw}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Bileşen & Görev \\\midrule
+STM32 NUCLEO-G431RB (Cortex-M4F, 170\,MHz) & BMS kontrolcüsü; kayan nokta birimi, CAN denetleyicisi, watchdog \citep{rm0440} \\
+Arduino Uno + MCP2515 & Paketin dijital ikizi; SPI üzerinden CAN denetleyicisi \\
+2 $\times$ TJA1050 & CAN alıcı-vericileri, 500\,kbit/s \citep{tja1050} \\
+LM35 & İkiz için ortam sıcaklığı \\
+Butonlar, potansiyometre & Arıza senaryoları ve şiddetleri \\
+I$^2$C LCD & Durum, SOC ve izin verilen akımın yerel gösterimi \\
+ULN2003 üzerinden LED'ler, röle & İzin verilen akımı gösteren ``farlar''; ana kontaktör olarak röle \\
+PC & Bulut sunucusuna ağ geçidi \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{fig:bench} tezgâhı gösterir. STM32 kartı sol üstte, MCP2515 CAN modülüyle Arduino Uno sağ üsttedir. CAN alıcı-vericileri ortadaki breadboard üzerindedir. Sarı LED çubuğu izin verilen akımı gösterir. LCD ikizin çekirdek, yüzey ve ortam sıcaklıklarını gösterir. Sağdaki butonlar ve potansiyometre arıza enjekte eder.
+
+\fig{bench_photo}{0.85}{Test tezgâhı.}{fig:bench}
+
+\section{Elektronik kontrol ünitesi}
+BMS, bir Cortex-M4F mikrodenetleyici olan STM32G431 üzerinde çalışır. Dört özelliği için seçilmiştir \citep{rm0440}:
+\begin{itemize}
+  \item tek hassasiyetli kayan nokta birimi; böylece Kalman filtreleri sabit nokta ölçekleme olmadan float32 ile çalışır,
+  \item yonga üzerinde CAN denetleyicisi,
+  \item hücre modelinin üstel ve logaritma fonksiyonlarını donanımda hesaplayan bir CORDIC birimi ve
+  \item güvenlik işlevleri için bağımsız bir watchdog ve donanım CRC birimi.
+\end{itemize}
+Yazılım, üretici kütüphanesi olmadan doğrudan register'lar üzerinde C ile yazılmıştır. İki katmanı vardır (\cref{sec:mbd}): saat, CAN denetleyicisi, UART, çıkışlar, watchdog ve flash için bir donanım katmanı ve donanımdan bağımsız uygulama. Stres endeksi ve SOH öğrenmesi dahil bir kontrol adımı en fazla 116\,µs sürer. Bu, 100\,ms periyodun yaklaşık \%0.1'idir.
+
+Üç işlev kontrolcünün kendi arızalarına karşı korur. Birincisi, ana döngü yaklaşık 100\,ms durursa bir watchdog kontrolcüyü sıfırlar. Böyle bir sıfırlamadan sonra BMS sıfırlama nedenini okur ve yalnız servis yeniden başlatmasının kaldırabileceği SAFE-STOP'ta başlar. İkincisi, her açılışta yazılımın CRC'si saklanan bir değerle karşılaştırılır, böylece bozuk bir yazılım da SAFE-STOP'a götürür. Üçüncüsü, sağlık kaydı kontrol edilen alanın dışındaki iki flash sayfasında saklanır, böylece yazılım güncellemelerinden sonra korunur.
+
+\section{Sensörler ve eyleyiciler}
+Araçta BMS paketi bir analog ön uçla ölçer: hücre gerilimleri, bir akım sensörü ve hücreler üzerinde sıcaklık sensörleri. Tezgâhta bu ölçümler ikizden gelir. İkiz gerçek bir ön uç gibi gürültü ve ofset ekler, böylece kestiriciler ve sensör kontrolleri gerçekçi verilerle çalışır. Tezgâhta bir sensör gerçektir: bir LM35 ortam sıcaklığını ölçer ve ikiz paketini bu sıcaklıkta başlatır. LM35'in bir bacağı çekilirse bu gerçek bir kopuk sensör arızasıdır. İkiz bu durumda kopuk bir NTC sensörü gibi $-40$\,°C bildirir ve BMS LIMP-HOME'a geçer.
+
+BMS iki eyleyici sürer. Röle, paketin son koruması olan ana kontaktörü temsil eder. Akım sınırları ancak inverter onlara uyarsa işe yarar, ama SAFE-STOP paketi fiziksel olarak ayırmalıdır. Mikrodenetleyici pini yük akımını değil, yalnız röle modülünün girişini sürer. Röle yalnız BMS onu aktif olarak tuttuğu sürece kapalıdır, böylece bir çökme, sıfırlama ya da güç kaybı onu açar. Transistör anahtar yerine röle kullanılmasının nedeni, bir araç kontaktörünün yüksek gerilimli DA devresini galvanik olarak ayırması gerekmesidir; bunu elektromekanik kontaktörler yapar.
+
+``Farlar'' izin verilen akımı gösterir. Parlaklıkları, izin verilen deşarj akımının nominal deşarj akımına oranıdır. 1\,kHz darbe genişlik modülasyonuyla, en az \%25 doluluk oranıyla sürülürler; böylece limp-home'daki bir aracın da ışığı olur. Uzun far yalnız \%70'in üstünde yanar. LED'leri alt taraftan bir ULN2003 sürücü anahtarlar. LED'ler doğrudan mikrodenetleyici pinlerinden sürüldüğünde CAN alımı bozulmuştu.
+
+\section{CAN ağı}
+\paragraph{Fiziksel katman.} İki düğüm de TJA1050 alıcı-verici kullanır. Bunlar mantık sinyallerini, araçtaki gürültüye dayanıklı diferansiyel CANH/CANL sinyaline çevirir. Hat 500\,kbit/s'de çalışır ve her iki ucunda \SI{120}{\ohm} direnç vardır; bu yüzden CANH ile CANL arasındaki direnç yaklaşık \SI{60}{\ohm}'dur.
+
+\paragraph{Mesajlar.} \Cref{tab:canmsg} mesajları listeler. Kimlikler önceliğe göre seçilmiştir, çünkü küçük kimlik tahkimi kazanır. Ölçümler en küçük kimliklere sahiptir, BMS çıkışları onları izler ve PC komutları en büyük kimliğe sahiptir.
+
+\begin{table}[htbp]\centering\small
+\caption{CAN mesajları. Bütün periyodik mesajlar her 100\,ms'de gönderilir; her mesaj 4 bitlik bir sayaç ve bir CRC-8 taşır.}\label{tab:canmsg}
+\begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}X@{}}\toprule
+ID & Gönderen & Alan & İçerik \\\midrule
+0x101 & ikiz & BMS & paket gerilimi, akım, yüzey sıcaklığı \\
+0x102 & ikiz & BMS & en düşük ve en yüksek grup gerilimi, ortam sıcaklığı \\
+0x110--0x114 & ikiz & BMS & 19 grup gerilimi (çerçeve başına 4), dengeleme geri bildirimi \\
+0x201 & BMS & ikiz & izin verilen deşarj ve şarj akımı, durum, neden \\
+0x202 & BMS & hepsi & SOC, çekirdek sıcaklığı, SOH, stres endeksi \\
+0x210 & BMS & ikiz & dengeleme maskesi \\
+0x301 & PC & hepsi & komutlar (olay mesajı): servis yeniden başlatma, yeni paket, arıza enjeksiyonu \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Sinyal paketleme.} Sinyaller 8 baytlık çerçevelere sıkı şekilde paketlenmiştir (\cref{fig:canlayout}). Bunun üç nedeni vardır. Birincisi, klasik bir CAN çerçevesinin yaklaşık 47 bitlik sabit ek yükü vardır, bu yüzden 8 veri baytlı bir çerçeve, 2 baytlık bir çerçeveden hat süresi başına çok daha fazla veri taşır. 19 grup gerilimi 1\,mV çözünürlüklü 12 bitlik değerler olarak kodlanır ve on dokuz yerine beş çerçeveye sığar. İkincisi, aynı çerçevedeki gerilim, akım ve sıcaklık aynı anda örneklenir; EKF buna ihtiyaç duyar. Ayrı çerçevelerde gönderilseler, kayıp ya da geciken bir çerçeve farklı anlardan değerleri karıştırırdı ve filtre bunu bir direnç değişimi olarak görürdü. Üçüncüsü, 4 bitlik sayaç ve CRC-8 ile koruma 1.5 bayt tutar ve sinyal başına değil çerçeve başına bir kez gerekir. Bu paketlemeyle ölçümler, çerçeve başına tek sinyale göre \%60 daha az hat süresi kullanır (\cref{fig:canload}).
+
+\fig{can_frame_layout}{0.95}{Paket ölçüm çerçevesi 0x101'in ve ilk grup gerilimi çerçevesi 0x110'un düzeni.}{fig:canlayout}
+
+\paragraph{Uçtan uca koruma ve zaman aşımları.} Alıcı bir çerçeveyi yalnız CRC'si doğruysa ve sayacı artmışsa kabul eder. Tekrarlanan, donmuş ya da bozuk bir çerçeve reddedilir. 500\,ms boyunca geçerli ölçüm gelmezse BMS SAFE-STOP'a geçer. Tezgâhta CAN kablosu çekildiğinde BMS bir saniye içinde durdu. Gönderme hata sayacı 128'de (error passive) durdu ve bus-off'a ulaşmadı. Bu beklenen bir durumdur: CAN standardına göre onay almayan bir düğüm bus-off'a geçmez. İkiz aynı arızaları komutla da oluşturabilir (bozuk CRC, donmuş sayaç, sessizlik), böylece bu durumlar kablolara dokunmadan test edilebilir.
+
+\paragraph{Hat üzerinde ölçüm.} Ticari bir CAN analizörü yoktu, bu yüzden STM32'nin kendisi lojik analizör olarak kullanıldı. Bir zamanlayıcı, CAN alma pinini 4.25\,MS/s'de örnekleyen DMA aktarımlarını başlatır. Bir Python programı çerçeveleri, doldurma bitleri ve CRC-15 dahil çözer (\cref{fig:canla}). Ölçülen bit süresi, 500\,kbit/s için beklendiği gibi 2.00\,µs'dir. Yakalanan 246 çerçevede doldurma bitleri dahil uzunluk 112 ile 122 bit arasındaydı, ortalama 6.4 doldurma biti vardı. İkizin ölçüm çerçeveleri 8.07\,kbit/s kullanır. Üç BMS mesajıyla birlikte hat yükü yaklaşık \%2.3'tür; bu, araç hatları için olağan sınırların çok altındadır.
+
+\fig{can_la_frame_0x110}{0.95}{STM32'nin kendisi tarafından CAN alma pininde yakalanan bir 0x110 çerçevesi, çözülmüş alanlar ve doldurma bitleriyle.}{fig:canla}
+
+\fig{can_bus_load}{0.8}{Ölçümlerin çerçeve başına tek sinyalle ve bu çalışmanın paketlenmiş çerçeveleriyle hat yükü; işaret hatta ölçülen değerdir.}{fig:canload}
+
+\section{Tezgâhta bulunan sorunlar}
+Bazı sorunlar yalnız donanımda ortaya çıktı. Bloklayan seri çıkış ana döngüyü geciktirdi ve üç çerçevelik CAN alma tamponu taştı. Telemetri artık kesmeli bir halka tampon üzerinden gönderiliyor. Gevşek bir 5\,V kablosu LCD'yi ve LM35'i birlikte kapattı. Ortaya çıkan I$^2$C zaman aşımları ikizin 100\,ms döngüsünü bozdu. Daha sonra Arduino'nun SPI veri hattı bozuldu. İkizin CAN denetleyicisi başka bir pindeki yazılımsal SPI'a taşındı. BMS etkilenmedi, çünkü yalnız CAN hattını görür.

@@ -1,0 +1,208 @@
+\chapter{Sonuçlar ve tartışma}\label{ch:results}
+
+\section{Model doğruluğu}\label{sec:modelacc}
+İkiz ancak hücre modeli doğruysa işe yarar. OCV eğrisi M50T veri setinin GITT testlerinden yeniden oluşturuldu. Sonra onu oluşturmakta kullanılmayan hücrelerde test edildi. Gerilim hatası, benzer bir hücrenin literatür eğrisiyle \citep{chen2020} 64.7\,mV, yeni eğriyle 17.0\,mV oldu (\cref{fig:ocv}). Dirençlerin sıcaklığa bağlılığı ve yaşlanmayla direnç artışı da ölçümlere uyduruldu. 40 hücreye uydurulan \cref{eq:agedR}, \%80'lik ömür sonu SOH'sinde $R/R_\mathrm{new} = 1.26$ verir.
+
+\fig{ocv_dogrulama}{0.85}{Uydurmada kullanılmayan hücrelerde OCV doğrulaması.}{fig:ocv}
+
+\section{Gerçek paket ile ikizin karşılaştırılması}\label{sec:realpack}
+İkizin gerçekçi bir paketi tanımladığını kontrol etmek için gerçek bir 19S12P araç paketi (72\,V, 3\,kW, LG M50 ailesi hücreler) dinlenme halinde bir multimetreyle ölçüldü. Yapısı, kapasitesi ve akım sınırları ikizdekiyle aynıdır (\cref{tab:realpack}). Paket gerilimi 71.9\,V idi. On yedi grup 3.77\,V, bir grup 3.76\,V ve bir grup 3.78\,V okudu. Bu, M50T OCV eğrisinde \%55--57 SOC ve 20\,mV fark demektir (\cref{fig:realpack}). İkiz 24\,mV farkla başlar, yani gerçek paket ikiz kadar dengelidir.
+
+\begin{table}[htbp]\centering\small
+\caption{Gerçek paket ve ikiz.}\label{tab:realpack}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & İkiz & Gerçek paket \\\midrule
+Yapı & 19S12P, M50T & 19S12P, M50 ailesi \\
+Grup kapasitesi & 58.2\,Ah & en az 58.2\,Ah \\
+Deşarj / şarj sınırı & 87.3\,A / 40.7\,A (veri sayfası) & aynı hücreler, aynı sınırlar; motor 3\,kW $\approx$ 42\,A \\
+Dinlenme gerilimi & -- & 71.9\,V (SOC \%55--57) \\
+Grup gerilimi farkı & 24\,mV (başlangıç) & 20\,mV (3.76--3.78\,V) \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\fig{real_pack_cell_voltages}{0.9}{Gerçek paketin ölçülen grup gerilimleri.}{fig:realpack}
+
+Ölçüm elle kontrolün sınırını da gösteriyor. Multimetrenin çözünürlüğü 10\,mV'tur; bu, BMS'in dengeleme eşiğiyle aynıdır. Yuvarlamanın bir Monte Carlo simülasyonu, gerçek gerilimler $\pm$5\,mV içindeyse yaklaşık on grubun eşiğin üstünde görüneceğini gösteriyor. Bu yüzden bir multimetre paketin dengelemeye ihtiyacı olup olmadığına karar veremez. Bunun için milivolt doğruluklu bir hücre izleme yongası gerekir.
+
+Paketin yaşı ve kilometresi bilinmiyor. Bu yüzden sağlığı, BMS'in yaşlanma modeliyle (\cref{sec:stress}) tipik kullanım için kestirildi (\cref{fig:realage}). Dört yıl sonra beklenen SOH, paket her gece şarj edilirse \%85--87, ölçülen \%56 SOC'de saklanırsa \%89--91'dir. Yıllık kilometre bunu yalnız yaklaşık 1.5 puan değiştirir, çünkü ana etki takvim yaşlanmasıdır. Yaklaşık \%88'lik orta değer (direnç katsayısı 1.16) tezgâh testlerinde ikiz için kullanıldı. Takvim terimi literatürden alınmıştır ve M50T için kalibre edilmemiştir, bu yüzden bu kestirimin en büyük belirsizliğidir. Paket bağlansaydı BMS'in kapasite öğrenmesi gerçek değeri ölçerdi.
+
+\fig{real_pack_age_estimate}{0.95}{Gerçek paketin farklı kullanımlar için beklenen SOH'si: (a) yaşa göre, (b) çevrim ve takvim katkıları.}{fig:realage}
+
+\section{SOC kestirim doğruluğu}
+\Cref{tab:soc} SOC kestiricilerini aynı referans sürüşte karşılaştırır. Sıcaklığa bağlı dirençli ve ofset durumlu EKF en düşük hatayı verir.
+
+\begin{table}[htbp]\centering\small
+\caption{Referans sürüşte SOC kestirim hatası (60\,s'den sonra).}\label{tab:soc}
+\begin{tabular}{@{}lrr@{}}\toprule
+Yöntem & RMSE (\%) & En büyük hata (\%) \\\midrule
+OCV tablosu & 17.0 & 36.2 \\
+Coulomb sayımı & 0.86 & 1.14 \\
+EKF, sabit direnç & 0.72 & 1.09 \\
+\textbf{EKF, $R(T)$ + ofset (bu çalışma)} & \textbf{0.28} & \textbf{0.52} \\\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{estimator_comparison_normal}{0.85}{Kestiricilerin SOC hatası.}{fig:soc}
+
+Açılış kontrolü 4\,A ve üzeri bir akım sensörü ofsetini 0.9\,s içinde bulur. Bu kontrol olmadan filtre 1000\,s'den fazla sürdü ya da ofseti hiç bulamadı. Bir duyarlılık çalışmasında ikizin her model parametresi değiştirildi, BMS ise nominal değerlerini korudu. 25 durumun hepsi kabul sınırları içinde kaldı.
+
+\section{Sağlık durumu öğrenmesi}
+Kapasite yaşlanması yıllar sürer, bu yüzden öğrenme 100 günlük bir yazılım-döngüde simülasyonuyla test edildi. İkizin gerçek SOH'si \%100'den \%80'e düşer. Her gün bir sürüş, bir dinlenme ve bir şarj vardır ve BMS her gün kayıtlı verisinden yeniden başlatılır (\cref{fig:sohlearn}). Bu testteki yaşlanma gerçek bir araçtakinden yaklaşık 20 kat hızlıdır, bu yüzden öğrenmenin gecikmesi olduğundan büyük görünür.
+
+\fig{soh_learning}{0.9}{Günlük yeniden başlatmayla 100 simüle günde kapasite SOH öğrenmesi.}{fig:sohlearn}
+
+\begin{table}[htbp]\centering\small
+\caption{Kapasite SOH öğrenmesi, 100 gün, gerçek SOH 100 $\rightarrow$ \%80.}\label{tab:soh}
+\begin{tabular}{@{}lr@{}}\toprule
+Ölçüt & Değer \\\midrule
+Tek kapasite ölçümü $-$ gerçek & sapma $-0.11$\,\%, s.s.\ 0.68\,\% (198 kabul) \\
+Öğrenilen SOH $-$ gerçek (3.\ günden itibaren) & ortalama $+0.73$\,\%, en fazla 1.15\,\% \\
+Son öğrenilen / gerçek SOH & 80.8\,\% / 80.0\,\% \\
+SOH \%80'de en büyük SOC hatası, öğrenilen kapasite & 0.89\,\% \\
+SOH \%80'de en büyük SOC hatası, nominal kapasite & 3.08\,\% \\\bottomrule
+\end{tabular}
+\end{table}
+
+Tek ölçümlerde neredeyse hiç sapma yoktur ve öğrenilen değer gerçek değerin 1.15 puan yakınında kalır (\cref{tab:soh}). Öğrenilen kapasite EKF'ye verildiğinde yaşlanmış paketteki SOC hatası \%3.08'den \%0.89'a düşer. C kodu ve ayrı bir Python sürümü 321\,366 adımın hepsinde aynı sonucu verdi. Kartta kayıt kapatıp açmalardan ve yeni yazılımdan sonra korundu, yeni paket komutu da onu sildi.
+
+Dirence dayalı sağlık, tezgâhta ikiz SOH \%100, 90, 80 ve 70'e yaşlandırılarak ölçüldü. Açılıştan yaklaşık iki dakika sonra EKF $k_R$'yi gerçek değerin +\%0.5 ile +\%5.3 yakınında kestirdi. Bu, 0.4 ile 5.6 puan düşük SOH değerleri verir (\cref{fig:sohbench}). Hata güvenli taraftadır ve nedeni açıktır. İkiz üç direncin hepsini yaşlandırır, ama EKF yalnız seri direnci ölçekler, bu yüzden RC dirençlerinin artışı ona eklenir.
+
+\fig{soh_bench}{0.85}{Dört ikiz yaşı için tezgâhta kestirilen direnç katsayısı $k_R$.}{fig:sohbench}
+
+\section{Kapalı çevrimde stres endeksi}
+\Cref{fig:stress} stres endeksini iki kapalı çevrim koşusunda gösterir. Birinci koşuda (a), yaşlanmış bir paket sıcak bir günde bozulmuş soğutma sistemiyle sürülüyor. Sağlık terimi zamanın \%92'sinde en büyük terimdir ve toplam stres 0.97'ye ulaşır. Güç kısmı $\Psi_P$ ise 0.60'ın altında kalır. Sürücü açıkça zorlanan bir batarya görür, ama akım yalnız ısıl kısım tarafından azaltılır. Sağlık da gücü azaltsaydı araç neredeyse dururdu. İkinci koşuda (b), dış bir ısı kaynağı paketi ısıtıyor. Önce artış hızı terimi, ısınma başladıktan 6.9\,s sonra tepki verir. Anomali dedektörü 10.4\,s sonra LIMP-HOME'u etkinleştirir, sıcaklık terimi 30\,s sonra tepki verir ve 61.7\,s sonra SAFE-STOP gelir.
+
+\fig{stress_index_drive}{0.95}{Kapalı çevrimde stres endeksi: (a) yaşlanmış paket, sıcak gün, soğutma arızası; (b) dış ısı kaynağı.}{fig:stress}
+
+Yaşlanma verileri beklenmedik bir sonuç verdi. Soğukta şarj genellikle lityum kaplaması nedeniyle sınırlanır, bu yüzden en yüksek yaşlanma hızının soğukta olması bekleniyordu. Kirkaldy verilerinde ise 10\,°C'deki sığ çevrimler hücreyi çevrim başına 25\,°C'deki tam çevrimlerden \emph{daha az} yaşlandırıyor (stres katsayısı 0.94--2.7'ye karşı 2.76). Yalnız soğuktaki tam derinlikli çevrimler daha kötü (7.2). 15\,°C'de tam bir 0.3C şarj, referansın 0.48'i kadar yaşlanma hızı verir; 26\,°C'de bu 0.39'dur. Bu yüzden $\Psi_A$, soğuk şarjı zaten 0.3C ile sınırlayan veri sayfasına az şey ekler. Veriler farklı şarj hızlarını içermiyor, bu yüzden hızlı şarjdaki kaplama kapsanmıyor.
+
+Önceki bir sürüm koşulları ``en büyük artı kalanların bir payı'' olarak birleştiriyordu. Olasılıksal VEYA'ya geçmek hiçbir kapalı çevrim senaryosunda durumları değiştirmedi. Sıcak gün senaryosunun en yüksek çekirdek sıcaklığı 48.3'ten 47.3\,°C'ye düştü, çünkü birkaç küçük koşul artık toplanıyor.
+
+\section{Doğrulama sonuçları}\label{sec:verif}
+\Cref{tab:verif}, \cref{sec:mbd}'deki her doğrulama seviyesinin sonucunu listeler. Her seviyede test edilen sürüm referansıyla örtüştü: Simulink modeli Python ikiziyle, C kodu Python karar mantığıyla ve mikrodenetleyicideki yazılım PC'deki aynı C koduyla. Bir BMS adımı STM32G431'de en fazla 116\,µs sürer; bu, 100\,ms periyodun yaklaşık \%0.1'idir, yani zamanlama gereksinimi geniş bir payla karşılanır.
+
+\begin{table}[htbp]\centering\small
+\caption{Seviyelere göre doğrulama sonuçları.}\label{tab:verif}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Seviye & Test & Sonuç \\\midrule
+MIL & bloklarla kurulan paket ve Python ikizi, 24\,940 adım & paket gerilimi aynı (fark $<$ 0.001\,mV) \\
+MIL & Stateflow karar diyagramı ve Python karar vektörleri & 34\,830 vektör, fark yok \\
+MIL & yeni ve eski Simulink modeli, 7 senaryo & karşılaştırılan 12 sinyalin hepsi aynı \\
+SIL & C karar fonksiyonu ve Python karar vektörleri & 34\,830 vektör: durum, neden ve baskın koşul aynı; akım 0.0004\,A içinde (tek ve çift hassasiyet) \\
+SIL & hücre aşırı gerilimi gereksinim testleri & 4'te 4 geçti (10.\ örnekte tetiklenir, kilitlenir, kesintiyle sıfırlanır, sınırda tetiklenmez) \\
+SIL & C ve Python kapasite-SOH modülü, 100 simüle gün & uyuşmazlık yok \\
+SIL & C CAN kodlayıcısı ve DBC dosyası, 14\,000 rastgele çerçeve & aynı \\
+PIL & STM32'de üç referans senaryo & SOC 0.05 puan içinde, durumlar aynı; adım süresi $\le$ 116\,µs \\
+HIL & kartta Monte Carlo, 1000 koşu & 1000 geçti; kart ve PC her koşuda hüküm, arıza ve durumda aynı (\cref{tab:mc}) \\
+HIL & tezgâh arıza butonları & her senaryo beklenen duruma ulaştı (\cref{tab:bench}) \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:cov}, donanımdan bağımsız C kodunun bütün SIL testleri birlikte ölçülen kod kapsamını gösterir. \texttt{bms\_algo.c}'deki kestiriciler ve karar mantığı neredeyse tamamen kapsanıyor. Kalan dallar nadir koruma yollarıdır, örneğin EKF'nin imkânsız bir gerilim değerini reddetmesi ya da donmuş bir sensör değeri. CAN modülünün kapsamı daha düşüktür, çünkü SIL testleri yalnız BMS'in aldığı mesajları çözer. BMS'in gönderdiği mesajların çözücülerini ikiz ve PC araçları kullanır, CAN çerçeve izleyicisi ise MATLAB modelinde test edilir.
+
+\begin{table}[htbp]\centering\small
+\caption{Donanımdan bağımsız C kodunun SIL kod kapsamı (gcov).}\label{tab:cov}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Dosya & Satır & Dal & Fonksiyon \\\midrule
+\texttt{bms\_algo.c} (kestiriciler, karar) & 97.1\,\% & 90.0\,\% & 33 / 34 \\
+\texttt{bms\_bal.c} (dengeleme) & 90.0\,\% & 90.0\,\% & 2 / 2 \\
+\texttt{stress\_model.c} (yaşlanma stresi) & 100\,\% & 100\,\% & 2 / 2 \\
+\texttt{bms\_can.c} (CAN kodlama) & 69.9\,\% & 46.1\,\% & 21 / 28 \\\bottomrule
+\end{tabular}
+\end{table}
+
+Kapsam ölçümü testlerde bir boşluk da buldu. 34\,830 karar vektörünün hiçbirinde 3.75\,V'un üstünde bir hücre gerilimi yoktu, bu yüzden aşırı gerilim durdurması Python'da, MATLAB'da ya da C'de hiç test edilmemişti. Artık \cref{tab:verif}'teki gereksinim testleriyle kapsanıyor. ISO~26262'nin en yüksek güvenlik seviyeleri için önerdiği değiştirilmiş koşul/karar kapsamı (MC/DC), mevcut derleyiciyle ölçülemedi.
+
+\section{Arıza tespiti ve güvenlik}
+İkiz ve BMS birlikte derlenip STM32'de her biri 600\,s süren 1000 rastgele koşuda çalıştırıldı. Her koşuda rastgele bir sıcaklık, SOC, sürüş, hücre farkı ve bir arıza vardı. Her koşu geçti ve aynı kodun PC sürümü 1000 koşunun hepsinde aynı hükmü, arızayı ve durumu verdi (\cref{tab:mc}). Koşular gerçek zamandan yaklaşık 600 kat hızlıdır.
+
+\begin{table}[htbp]\centering\small
+\caption{Kartta Monte Carlo testi, 1000 koşu.}\label{tab:mc}
+\begin{tabular}{@{}lrl@{}}\toprule
+Arıza & Koşu & Tepki \\\midrule
+Yok & 178 & yanlış alarm yok \\
+Dış ısı & 151 & 8.0\,s sonra fark edildi (ortanca); gerçek çekirdek 58--59\,°C'de SAFE \\
+Sıcaklık sensörü kopuk & 151 & aynı adımda fark edildi \\
+Akım sensörü ofseti & 202 & 0.9\,s sonra fark edildi \\
+Soğutma arızası & 199 & \%48'inde fark edildi (ortanca 138\,s), hep güvenli \\
+Yaşlanmış paket (SOH \%70--84) & 119 & direnç artışı tanındı, sağlık terimi yükseldi \\\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{mc_overview}{0.9}{Arıza türüne göre Monte Carlo sonuçları.}{fig:mc}
+
+Aynı arızalar daha sonra tezgâhta ikizin butonlarıyla enjekte edildi (\cref{tab:bench}, \cref{fig:scenmodes,fig:scenheat}). BMS normal yazılımını çalıştırdı ve yalnız CAN çerçevelerini gördü. Her buton bir durum değil bir neden enjekte eder, yani BMS durumu kendisi bulmalıdır.
+
+\begin{table}[htbp]\centering\small
+\caption{Donanım ikiziyle tezgâh senaryoları.}\label{tab:bench}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Senaryo & Enjekte edilen neden & BMS tepkisi \\\midrule
+Dolu paketin hızlı şarjı & SOC \%88, şarj & 1\,s sonra DERATE (şarj gerilimi payı) \\
+Sensör arızası & sıcaklık sensörü kopuk & 1\,s sonra LIMP-HOME \\
+Ölçüm hattı kaybı & CAN ölçüm çerçeveleri durur & 1\,s sonra SAFE-STOP \\
+Yazılım arızası & BMS sonsuz döngüye girer & watchdog sıfırlaması, 2\,s sonra SAFE-STOP \\
+Soğutma arızası & soğutma direnci $\times$4 & 105\,s sonra DERATE (kestirici buldu) \\
+Aşırı ısınma & paket 0.5\,°C/s ısıtılır & 9\,s sonra LIMP-HOME (anomali), 60\,°C'de SAFE-STOP \\
+Servis & arızalar kaldırıldı, paket ön ısıtıldı & BMS yeniden başlatıldı, NORMAL \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\fig{scenario_modes}{0.95}{Kademeli durumların tezgâh testi: her buton bir neden enjekte eder ve BMS durumu seçer.}{fig:scenmodes}
+\fig{scenario_overheating}{0.95}{Tezgâhta aşırı ısınma senaryosu: anomali nedeniyle LIMP-HOME, sonra 60\,°C'de SAFE-STOP.}{fig:scenheat}
+
+Donanım testleri simülasyonların kaçırdığı üç tasarım hatası buldu:
+\begin{itemize}
+  \item sürekli açılıp kapanan bir soğutma alarmı,
+  \item sıcak bir pakette BMS yeniden başlatıldıktan sonra yanlış bir soğutma alarmı ve
+  \item dış ısı altında gerçek değerden çok düşük kalan bir çekirdek sıcaklığı kestirimi.
+\end{itemize}
+Üçü de düzeltildi. Soğutma alarmının ağır koşullarda kalan bir durumu \cref{sec:limits}'te listelenmiştir. Düzeltmeden sonra güvenli duruş 66\,°C yerine 60\,°C gerçek çekirdek sıcaklığında gelir. Soğuk bir oda da elektrikli araçların bataryalarını sürüşten önce neden ısıttığını gösterdi. 16\,°C'de paket soğuk başladı ve BMS, servis modu onu ısıtana kadar doğru şekilde DERATE'te kaldı. \Cref{app:safety} bütün tehlikeleri, tespitlerini ve ölçülen tepkileri tek bir tabloda listeler.
+
+\section{Bulut bağlantısı}
+30 dakikalık bir testte ağ geçidi 18\,046 telemetri satırının tamamını kayıpsız sunucuya iletti. Bir yüklemenin ortanca gidiş-dönüş süresi 102\,ms, 95.\ yüzdeliği 134\,ms idi. Yaklaşık 1\,s'lik toplam gecikme çoğunlukla verilerin gönderilmeden önce 1\,s toplanmasından gelir (\cref{fig:link}).
+
+\fig{link_quality_20261121}{0.85}{30 dakika boyunca bulut bağlantısı.}{fig:link}
+
+\section{Panel}
+Bu kısımdaki şekiller, gerçek BMS ve ikiz CAN ile bağlıyken tezgâhta kaydedilen verileri oynatan paneli gösterir. Genel görünüm (\cref{fig:dash}) bir elektrikli aracın gösterge paneline benzer ve yalnız sürücünün ihtiyaç duyduklarını gösterir. Ortada hız ve yoldaki araç vardır. İki yan çubuk gücü gösterir: sağdaki sürüş, soldaki rejeneratif frenleme içindir. BMS'in izin verdiği akımın üstündeki dilimler kullanılamaz olarak gösterilir. Altta SOC, tahmini menzil, batarya sıcaklığı ve kontaktör ile farlar için göstergeler vardır. Gösterilen anda araç otoyolda 73\,km/h hızla NORMAL'de gidiyor ve tam güç kullanılabilir.
+
+\fig{dashboard_overview}{0.95}{Tezgâhta bir otoyol sürüşü sırasında panelin genel görünümü.}{fig:dash}
+
+Teknik görünüm servis ve geliştirme içindir. Aracın 3B modeliyle başlar (\cref{fig:dashtech}). BMS'in çalıştığı parçalar araçtaki yerlerine yerleştirilmiştir: 19 seri gruplu paket, akım ve sıcaklık sensörleri, CAN bağlantısı, kontrolcü, motor sürücü ve kontaktör. Bir parça seçmek ayrıntılarını açar ve beş sekme bunları gruplar (özet, batarya, kararlar, ağ ve testler).
+
+\fig{dashboard_technical}{0.8}{Teknik görünüm: BMS parçalarıyla aracın 3B modeli.}{fig:dashtech}
+
+Batarya sekmesi (\cref{fig:dashbat}) aynı sürüşte paketin durumunu gösterir. SOC'yi, paket gerilimini ve akımını, grup gerilimlerinin aralığını, akım sınırını, sınırlarıyla birlikte sıcaklığı, öğrenilen kapasiteyi, yıpranma hızını, ısı nedeniyle güç azaltmasını ($\Psi_P$), hücre dengesini ve son bir dakikada ölçülen akımın izin verilen akımlarla karşılaştırmasını içerir. Kararlar sekmesi (\cref{fig:dashdec}), \cref{tab:bench}'deki aşırı ısınma senaryosunun başlamasından 55\,s sonra gösterilmiştir. BMS LIMP-HOME'dadır ve etkin nedenleri listeler: ısıl azaltma, veri sayfası sıcaklık sınırı, ısıl anomali ve sıcaklık artış hızı. Stres endeksi 0.83'tür ve çekirdek sıcaklığından (0.66) ve artış hızından (0.50) oluşur. Henüz değerlendirilemeyen koşullar, örneğin yeniden başlatmadan sonraki ilk 120\,s'deki soğutma alarmı, sıfır yerine taralı gösterilir. Böylece ekran, bir şeyin kontrol edilmeden güvenli olduğunu ima etmez.
+
+\fig{dashboard_battery}{0.95}{Otoyol sürüşü sırasında teknik görünümün batarya sekmesi.}{fig:dashbat}
+\fig{dashboard_decisions}{0.95}{Tezgâhta aşırı ısınma senaryosunun başlamasından 55\,s sonra kararlar sekmesi: nedenleriyle LIMP-HOME ve stres endeksi.}{fig:dashdec}
+
+\section{Temel makaleyle karşılaştırma}
+\Cref{tab:cmp} bu çalışmayı \citet{nejakar2025} ile karşılaştırır. İki SOC hatası doğrudan karşılaştırılamaz. Onlarınki gerçek bir 12\,V bataryada ortalama mutlak hata, bizimki ise ikizin gerçek SOC'sine karşı karekök ortalama kare hatadır.
+
+\begin{table}[htbp]\centering\small
+\caption{Temel makaleyle karşılaştırma.}\label{tab:cmp}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & \citet{nejakar2025} & Bu çalışma \\\midrule
+Batarya & gerçek 12\,V batarya & 19S12P paketin dijital ikizi (M50T verisi), gerçek paketle karşılaştırıldı \\
+Kontrolcü & ESP32 (izleme) & STM32 BMS (izleme + kontrol) \\
+Bağlantı & Wi-Fi ile Firebase & BMS'e CAN, kendi sunucuya HTTPS \\
+SOC yöntemi & Kalman + RNN, MAE \%2.6 & ofset ve direnç durumlu EKF, RMSE \%0.28 \\
+SOH & -- & öğrenilen kapasite (\%1.2 içinde) ve direnç, flash'ta saklanır \\
+Uyarılar & eşikler (SOC $<$ \%20, T $>$ 50\,°C) & dört kademeli durum, altı koşullu stres endeksi, anomali tespiti \\
+Bulut testi & 48\,saat, kayıp yok, gecikme $<$ 1\,s & 30\,dk, kayıp yok, RTT 102\,ms \\
+Doğrulama & gerçek kullanım & kartta 1000 koşu + HIL tezgâhı \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Sınırlamalar}\label{sec:limits}
+\begin{itemize}
+  \item İkiz ölçümlerini CAN üzerinden gönderir, bu yüzden gerçek bir BMS'in analog ölçüm donanımı test edilmemiştir. Gerçek paket yalnız bir multimetreyle ölçülmüştür.
+  \item Kapasite yalnız uzun dinlenmeler arasında öğrenilir. 600\,s'lik Monte Carlo koşularında uzun dinlenme yoktur, bu yüzden yaşlanmış koşular hâlâ \%4.9'a kadar SOC hatası gösterir.
+  \item İkiz ve BMS aynı RC parametrelerini kullanır, bu yüzden dinlenmeden sonraki gerilim gevşemesi idealdir. 3\,mV'luk bir OCV model hatası öğrenilen kapasiteyi yaklaşık \%2 değiştirirdi.
+  \item Yaşlanma verileri farklı şarj hızlarını içermiyor. Takvim yaşlanma terimi literatürden alınmıştır ve M50T için kalibre edilmemiştir. $\Psi_A$'nın eşikleri ve 0.3C tabanı varsayımdır. Takvim terimi çevrim stresi uydurulmadan önce çıkarılır, bu yüzden yalnız çevrim verileri kaybın ikisi arasında nasıl bölündüğünü gösteremez. 30\,°C'nin üstünde uydurulan çevrim stresi düşer, literatür ise çevrim yaşlanmasının sıcaklıkla arttığını bildiriyor \citep{xu2018,kiefer2026}. Toplam kayıp iyi uyuyor (\cref{tab:loco}), ama bölünme literatürden alınan takvim terimine bağlıdır.
+  \item Dış ısı altında SAFE-STOP'tan sonraki çekirdek sıcaklığı kestirimi gerçek değerden yüksektir.
+  \item Soğutma alarmı sürüşün geri kalanında açık tutulmuyor. Ağır koşullarda (otoyol sürüşü, sekiz kat soğutma direnci, 35\,°C ortam) kestirilen soğutma direnci eşiğini birkaç kez geçebilir, bu yüzden alarm açılıp kapanır. Bu, düzeltmeden sonraki tezgâh testlerinde görülmedi. Alarmı, araç teşhis sistemlerinin yaptığı gibi sürüş sonuna kadar açık tutmak gelecek çalışmaya bırakılmıştır.
+  \item Toplam stres endeksi $\Psi$, BMS'in iç değişkenidir. Bu yüzden genel görünüm sürücüye yalnız yıpranma hızını ve ısı nedeniyle güç azaltmasını ($\Psi_P$) gösterir. Toplam endeks yalnız teknik görünümde gösterilir. Sürücülerin bu göstergeleri doğru anlayıp anlamadığı kullanıcılarla test edilmedi.
+  \item Bütün sonuçlar simüle bir paketten geliyor. Gerçek hücrelerle test gelecek çalışmadır.
+\end{itemize}

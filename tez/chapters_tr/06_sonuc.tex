@@ -1,0 +1,17 @@
+\chapter{Sonuç}\label{ch:conclusion}
+
+Bu tezin amacı, bir batarya paketini yalnız izleyen değil, aynı zamanda kontrol eden bir BMS kurmak ve onu bir araç ECU'sunun test edildiği şekilde test etmekti. 19S12P bir paketin dijital ikizi ölçülmüş M50T verilerinden kuruldu ve aynı tasarımdaki gerçek bir paketle karşılaştırıldı. İkiz ölçümlerini gerçek bir CAN hattı üzerinden STM32'deki BMS'e gönderir ve bir ağ geçidi verileri web paneline iletir. BMS SOC'yi \%0.28 RMSE ile kestirir ve kalan kapasiteyi \%1.2 içinde öğrenir. Bu değeri yeniden başlatmalardan sonra korur, açıklanamayan ısınmayı saniyeler içinde fark eder ve akımı dört durumda sınırlar. Son durumda bir kontaktör paketi ayırır. Bir stres endeksi ısıl, yaşlanma, sağlık ve dengesizlik koşullarını birleştirir. Sürüş gücünü yalnız ısıl kısım sınırlar, yaşlanma ise yalnız şarj akımını sınırlar. MIL'den HIL'e her test seviyesi referansıyla örtüştü. BMS mikrodenetleyicide 1000 rastgele testi ve tezgâhtaki bütün arıza senaryolarını geçti, bulut bağlantısı da bütün verileri kayıpsız iletti.
+
+\citet{nejakar2025} gibi bulut izleme sistemleriyle karşılaştırıldığında ana fark kontroldür. BMS yalnız bir sorunu bildirmez. Bataryayı korur ve nedenini gösterir; dijital ikiz de bunu güvenle test etmeyi mümkün kılar.
+
+\paragraph{Dersler.} Proje üç ders verdi. Birincisi, her test seviyesi bir öncekinin bulamadığı sorunları buldu. Kapsam ölçümü, bütün eşdeğerlik testleri geçtiği halde aşırı gerilim durdurmasının hiç test edilmediğini gösterdi. Tezgâh, ısıl mantıkta simülasyonların kaçırdığı üç hata buldu. İkincisi, haberleşme algoritma kadar önemlidir. Paketlenmiş sinyaller, her çerçevede sayaç ve CRC ve zaman aşımında güvenli duruş BMS'i ağ arızalarına karşı dayanıklı yaptı. Üçüncüsü, BMS'in kararları için kullandığı değer her zaman göstermek için en iyi değer değildir. Toplam stres endeksi BMS'in içinde faydalı ama ekranda kafa karıştırıcıdır, bu yüzden sürücü yalnız yıpranma hızını ve ısı nedeniyle güç azaltmasını görür.
+
+\paragraph{Gelecek çalışmalar.}
+\begin{itemize}
+  \item Gerçek paket üzerinde hücre izleme yongaları, bir akım sensörü ve sıcaklık sensörleri olan, ikizle aynı CAN çerçevelerini gönderen bir ölçüm kartı. BMS'in değişmesi gerekmezdi. Mevcut paket BMS'inin kaydı, kestiricileri gerçek hücrelerde test etmek için kullanılabilir.
+  \item Anomali tespitini ve soğutma teşhisini gerçek ısıyla test etmek için gerçek bir ısı kaynağı, sıcaklık sensörleri ve bir fan içeren ısıl bir test düzeneği.
+  \item Yaşlanma modelini ve stres endeksi eşiklerini kalibre etmek için M50T'nin takvim yaşlanma verileri ve farklı şarj hızlarında yaşlanma testleri.
+  \item Soğutma alarmını sürüş sonuna kadar açık tutmak ve direnç ölçeğini hücre modelinin bütün kollarına uygulamak.
+  \item Nitelikli bir araçla MC/DC kapsamı, otomotiv teşhisi (UDS), güvenli CAN haberleşmesi (SecOC) ve panelin bir kullanıcı çalışması.
+  \item Temel makaledeki gibi EKF ile birleştirilmiş öğrenen bir SOC bileşeni.
+\end{itemize}

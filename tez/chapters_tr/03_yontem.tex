@@ -1,0 +1,149 @@
+\chapter{Yöntem}\label{ch:method}
+
+Sistemin dört katmanı vardır (\cref{fig:arch}). \emph{Fiziksel katman} paketin dijital ikizidir. \emph{Uç katman} BMS'tir. \emph{Bulut katmanı} ağ geçidi ve sunucudur. \emph{Kullanıcı arayüzü} web panelidir. Bu yapı \citet{nejakar2025}'i izler. Bir araç BMS'inin izlemenin yanında ihtiyaç duyduğu iki parça eklenmiştir: batarya sağlığının kestirimi ve paketi koruyan bir akım sınırı.
+
+\fig{system_block_diagram}{0.95}{Sistem mimarisi.}{fig:arch}
+
+\section{Paketin dijital ikizi}
+İkiz, 58.2\,Ah ve yaklaşık 4\,kWh'lik 19S12P bir paketi simüle eder. 19 seri grubun her birinin kendi SOC'si ve iki RC'li bir elektrik modeli vardır. İkizde ayrıca iki düğümlü bir ısıl model ve bir sürüş çevrimini akım talebine çeviren basit bir araç modeli bulunur. Parametreler 40 LG M50T hücresinin yayımlanmış ölçümlerinden gelir \citep{kirkaldy2024}: OCV eğrisi, dirençler ve sıcaklığa bağlılıkları. Gruplar birbirinden biraz farklıdır. Bir zayıf grup içeren sabit bir saçılma tablosu ve $\pm$1.2\,\% başlangıç SOC farkı vardır. Böylece BMS gerçekçi bir hücre dengesizliği görür.
+
+İkiz yaşlanmış bir paketi de simüle edebilir. Belirli bir sağlık durumu için kapasite SOH ile, bütün dirençler de
+\begin{equation}
+  R/R_\mathrm{new} = 1 + 1.31\,(1-\mathrm{SOH})
+  \label{eq:agedR}
+\end{equation}
+ile çarpılır. Bu bağıntı 40 Kirkaldy hücresine uydurulmuştur (\cref{sec:modelacc}). İkiz ölçümlerine sensör gürültüsü ekler. Ayrıca akımını BMS'in gönderdiği değerle sınırlar, böylece döngü kapanır. Arduino Uno üzerinde 10\,Hz'de çalışır. \Cref{app:params} bütün parametreleri ve kaynaklarını listeler.
+
+\section{Gerçek zamanlı veri toplama}
+İkiz her 100\,ms'de paket akımını, paket gerilimini, yüzey ve ortam sıcaklıklarını ve 19 grup gerilimini 500\,kbit/s CAN üzerinden gönderir. Her çerçevede bir sayaç ve SAE J1850 polinomlu bir CRC-8 sağlama toplamı vardır \citep{sae_j1850}. Bunlarla kayıp, tekrarlanan ya da bozuk çerçeveler fark edilir. 500\,ms boyunca geçerli ölçüm gelmezse BMS ölçüm hattını kopmuş sayar. On bir mesajın hepsi bir CAN veritabanı (DBC) dosyasında tanımlıdır, böylece CAN analizörleri ve Wireshark gibi standart araçlar hattı çözebilir. Bir test, yazılımın koduyla 14\,000 rastgele çerçeve kodlar ve DBC dosyasının onları aynı şekilde çözdüğünü kontrol eder.
+
+\section{SOC kestirimi}
+SOC bir EKF ile kestirilir. Durum vektörü
+\begin{equation}
+  x = [\,z,\ v_1,\ v_2,\ b_I,\ k_R\,]^\top
+\end{equation}
+olup $z$ SOC, $v_1$ ve $v_2$ iki RC gerilimi, $b_I$ akım sensörü ofseti ve $k_R$ bir direnç ölçeğidir. Ofset durumu Coulomb sayımının kaymasını giderir. Direnç durumu hücre yaşlandığında filtreyi doğru tutar. Açılışta kontaktör bir saniye açık kalır. Bu sürede ölçülen akım yalnız ofsettir. Filtre bu değerden başlar ve 3\,A'in üstündeki bir ofset sensör arızası olarak bildirilir. Her güncellemeden sonra SOC $[0, 1]$ aralığına sınırlanır.
+
+\section{Sağlık durumu}\label{sec:soh}
+Batarya sağlığı, telefonlardaki ve dizüstü bilgisayarlardaki gibi, nominal 58.2\,Ah'nin yüzdesi olarak kalan \emph{maksimum kapasite} şeklinde gösterilir. Direnç artışı ve eşdeğer tam çevrim sayısı da gösterilir. Kapasite ve direnç ayrı ayrı kestirilir.
+
+\paragraph{Kapasite.} Uzun bir dinlenmeden sonra hücre gerilimi OCV'ye eşittir ve OCV, kapasiteyi bilmeden SOC'yi verir. Böyle iki dinlenme noktası A ve B arasında BMS akımın integralini alır. Kapasite şöyle bulunur:
+\begin{equation}
+  Q_\mathrm{meas} = \frac{\left|\int_A^B (I - b_0)\,\mathrm{d}t\right|}{\left|\mathrm{SOC}_\mathrm{ocv}(B) - \mathrm{SOC}_\mathrm{ocv}(A)\right|}.
+\end{equation}
+Bu hesap, kendisi de kapasiteye bağlı olan EKF SOC'sini kullanmaz. Dinlenme noktası, $|I| < 0.5$\,A olan 20 dakikadır. OCV son 10\,s'deki ortalama grup gerilimidir ve SOC ölçülmüş M50T OCV tablosundan okunur. Ofset $b_0$ açılışta ve her dinlenmede ölçülür, çünkü EKF ofseti sürüş sırasında kayar. Bir ölçüm yalnız şu koşullarda kabul edilir:
+\begin{itemize}
+  \item SOC en az 30\,\% değişmişse,
+  \item iki uç da 10 ile 40\,°C arasında ve OCV eğrisinin düz kısmının dışındaysa ($\ge$ \%SOC başına 4\,mV),
+  \item sensör arızası olmamışsa ve
+  \item sonuç nominal kapasitenin 0.5 ile 1.1 katı arasındaysa.
+\end{itemize}
+
+Kabul edilen her ölçüm kapasite SOH'sini günceller:
+\begin{equation}
+  \mathrm{SOH}_C \leftarrow \mathrm{SOH}_C + \frac{w}{n+w}\left(\frac{Q_\mathrm{meas}}{Q_\mathrm{nom}} - \mathrm{SOH}_C\right),
+  \qquad w = \min\!\left(1, \frac{|\Delta\mathrm{SOC}|}{0.8}\right),
+\end{equation}
+burada $n$ kabul edilen ölçüm sayısıdır. $n$ 5 ile sınırlıdır, böylece kestirim yavaş yaşlanmayı izlemeye devam edebilir. Öğrenilen kapasite EKF'ye verilir. Bu olmadan EKF nominal kapasiteyi kullanır ve yaşlanmış pakette kayar. Gösterilen değer hemen düşebilir, ama güncelleme başına en fazla 1\,\% yükselir.
+
+\paragraph{Direnç.} EKF durumu $k_R$, mevcut direncin nominal dirence oranıdır. \Cref{eq:agedR} ile ikinci bir sağlık değeri verir. Bu değer dakikalar içinde tepki verir; kapasite ise bir dinlenme, bir sürüş ve bir dinlenme daha gerektirir.
+
+\paragraph{Saklama.} Sağlık bilgisi kapatıp açmadan ve yazılım güncellemelerinden sonra korunmalıdır. BMS, ayrılmış iki flash sayfasında 48 baytlık bir kayıt saklar. Kayıtta kapasite SOH'si, gösterilen SOH, $k_R$, geçen yük miktarı, ölçüm sayısı, açık dinlenme noktası ve bir CRC-32 bulunur. Yeni kayıtlar her zaman eskilerin arkasına eklenir. Açılışta en yüksek sıra numaralı geçerli kayıt kullanılır, böylece yarıda kalan bir yazma önceki kaydı geçerli bırakır. Kayıtlar yalnız araç dururken yazılır. Yeni paket için bir CAN komutu kaydı sıfırlar.
+
+SOH'yi kullanımdan ve dirençten kestiren bir karar ağacı da denendi. Bu ağaç, keskin akım basamaklarından gelen bir direnç değerine ihtiyaç duyuyordu ve bunlar yumuşak sürüşte nadirdir. Tezgâhta çıktısı \%100 civarında kaldı, bu yüzden yerini kapasite ölçümü aldı.
+
+\section{Batarya stres endeksi}\label{sec:stress}
+Stres endeksi $\Psi \in [0, 1]$, mevcut koşulların bataryayı ne kadar zorladığını gösterir. Her koşul $i$ bir alt endeks $\Psi_i \in [0, 1]$ verir. Alt endeksler olasılıksal VEYA ile birleştirilir:
+\begin{equation}
+  \Psi = 1 - \prod_i \left(1 - \Psi_i\right).
+  \label{eq:psi}
+\end{equation}
+Küçük değerlerde $\Psi$ alt endekslerin toplamına yakındır, böylece birkaç küçük sorun toplanır. 1'deki tek bir koşul $\Psi = 1$ verir. $\Psi$ hiçbir zaman 1'i aşmaz ve ayar sabiti gerekmez. En büyük alt endeks ana neden olarak bildirilir, böylece panel bataryanın \emph{neden} zorlandığını gösterebilir. \Cref{tab:psi} altı koşulu listeler.
+
+\begin{table}[htbp]\centering\small
+\caption{Stres endeksinin koşulları. ``Sınırlar'' sütunu koşulun hangi akım sınırını azalttığını gösterir.}\label{tab:psi}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\linewidth}l@{}}\toprule
+ & Koşul & Aralık $0 \rightarrow 1$ & Sınırlar \\\midrule
+$\Psi_T$ & çekirdek sıcaklığı (kestirilen) & 45 $\rightarrow$ 55\,°C & deşarj, şarj \\
+$\Psi_{\dot T}$ & sıcaklık artış hızı & 3 $\rightarrow$ 10\,°C/dk & deşarj, şarj \\
+$\Psi_C$ & soğutma bozulması (kestirilen soğutma direnci) & alarm, en fazla 0.3 & deşarj, şarj \\
+$\Psi_A$ & yaşlanma hızı (aşağıdaki model) & 1$\times$ $\rightarrow$ 8$\times$ referans hız & şarj (taban 0.3C) \\
+$\Psi_H$ & sağlık: kapasite SOH'si ya da $k_R$ & 90 $\rightarrow$ 70\,\%; 1.2 $\rightarrow$ 1.3 & yalnız gösterim \\
+$\Psi_B$ & dinlenmede hücre dengesizliği $V_\mathrm{max}-V_\mathrm{min}$ & 50 $\rightarrow$ 150\,mV & yalnız gösterim \\\bottomrule
+\end{tabularx}
+\end{table}
+
+Üç ısıl koşul güç endeksini oluşturur: $\Psi_P = \mathrm{VEYA}(\Psi_T, \Psi_{\dot T}, \Psi_C)$. İzin verilen deşarj akımı $I_\mathrm{ds}(1-\Psi_P)$'dir. Bu akım ayrıca güç durumu (SOP) gerilim paylarıyla sınırlanır \citep{plett2004pow}. Yaşlanma yalnız şarj akımını azaltır, sürüş gücünü asla. Elektrikli araçlar da soğukta ya da dolu bataryaya yakın yavaş şarj ederken aynı fikri kullanır. Şarj akımı bu yüzden $\mathrm{VEYA}(\Psi_P, \Psi_A)$ ile sınırlanır; yaşlanma kısmı için en az 0.3C bırakılır, böylece araç her zaman şarj edilebilir. Sağlık ve dengesizlik düşük akımla iyileşmez, bu yüzden gösterilir ama akımı sınırlamaz. Dengesizliği dengeleme giderir. Sert sınırlar (LIMP-HOME, SAFE-STOP, veri sayfası sınırları) $\Psi$'den bağımsız çalışır.
+
+\paragraph{Yaşlanma hızı modeli.} $\Psi_A$ mevcut yaşlanma hızını bir referans hızla karşılaştırır. Kapasite kaybı şöyle modellenir:
+\begin{equation}
+  \text{kayıp} = a\left(\textstyle\sum S(T, m, d)\,\Delta\mathrm{EFC}\right)^{z} + \text{takvim}(V, T, t),
+\end{equation}
+burada EFC eşdeğer tam çevrim sayısıdır. $S$ çevrim başına bir stres katsayısıdır. Sıcaklık $T$, ortalama SOC $m$ ve deşarj derinliği $d$'ye bağlıdır; 25\,°C, $m = 0.5$ ve $d = 1$'de $S=1$'dir. $S$, 12 koşulu kapsayan \citet{kirkaldy2024} verisine uydurulmuştur (10/25/40\,°C, ortalama SOC 0.15--0.925, derinlik 0.15--1). Fizik tabanlı bir formül \citep{millner2010} genel eğilimleri verir ve veriye dayalı bir düzeltme $r(T)$ onu iyileştirir: $S = S_\mathrm{phys}\exp(r(T))$. \Cref{tab:loco} modelleri karşılaştırır. Her model bir koşul dışarıda bırakılarak uyduruldu ve sonra o koşulda test edildi. Saf makine öğrenmesi modelleri kalan on bir koşula aşırı uyum sağlıyor. Hibrit model fiziksel eğilimleri koruyor ve en düşük hatayı veriyor. Takvim terimi literatürden alınmıştır \citep{schmalstieg2014}. Uydurulan üs $z = 0.50$, \citet{schmalstieg2014}'ün bulduğu karekök büyümesiyle uyumludur. C-oranı, \citet{xu2018} ve \citet{kiefer2026}'daki gibi dahil edilmemiştir. Üs toplamın dışında olduğu için, koşullar değiştiğinde kayıp o ana kadar ulaşılan hasardan devam eder \citep{pelletier2017}.
+
+\begin{table}[htbp]\centering\small
+\caption{Tahmin edilen kapasite kaybının bir-koşul-dışarıda RMSE'si.}\label{tab:loco}
+\begin{tabular}{@{}lrr@{}}\toprule
+$S$ için model & Ortalama (\%) & En kötü (\%) \\\midrule
+Yalnız fizik & 3.78 & 6.32 \\
+Regresyon ağacı (derinlik 3) & 5.23 & 12.92 \\
+Gradyan artırma & 5.64 & 12.30 \\
+\textbf{Hibrit: fizik $\times\,\exp(r(T))$ (kullanılan)} & \textbf{3.52} & 6.68 \\\bottomrule
+\end{tabular}
+\end{table}
+
+BMS'te çevrim yaşlanma hızı her 0.1\,s'de $R_\mathrm{cyc} = S(T, m, d)/S_\mathrm{ref}\cdot|I|/(0.5C)$ olarak hesaplanır ve 60\,s zaman sabitiyle filtrelenir. Burada $m$ ve $d$ mevcut yarım çevrime, yani şarj ile deşarj arasındaki son geçişten beri olan SOC değişimine aittir \citep{kiefer2026}. $\Psi_A$'nın çevrim kısmı $\log_2(R_\mathrm{cyc})/3$'tür ve $[0, 1]$ ile sınırlıdır. Referans hız 0, sekiz kat hızlı bir hız 1 verir. Takvim hızı yalnız gösterilir. Akımı sınırlamaz, çünkü düşük akım takvim yaşlanmasını yavaşlatmaz. $\sum S\,\Delta\mathrm{EFC}$ toplamı modelin öngördüğü kaybı verir; bu, ölçülen kapasite SOH'siyle karşılaştırılabilir.
+
+Tek bir eğitim betiği, yaşlanma modelini BMS için C kodu, simülasyon için Python kodu ve Simulink için MATLAB kodu olarak üretir. Üç sürüm birbiriyle karşılaştırılarak kontrol edilir.
+
+\section{Karar ve uyarı mekanizması}
+BMS sabit alarm eşikleri kullanmaz. Akımı dört durumda sınırlar:
+\begin{description}
+  \item[NORMAL] veri sayfası akımı, yalnız stres endeksi ve SOP paylarıyla azaltılır;
+  \item[DERATE] yüksek sıcaklık, soğutma sorunu, hızlı sıcaklık artışı ya da düşük gerilim payı nedeniyle azaltılmış akım;
+  \item[LIMP-HOME] bir sensör bozulduğu ya da açıklanamayan ısınma fark edildiği için \%25 akım;
+  \item[SAFE-STOP] çekirdek 60\,°C'nin üstünde, bir gerilim sınır dışında, ölçümler kayıp ya da yazılım arızalı olduğu için sıfır akım ve açık kontaktör.
+\end{description}
+
+Bu kararları iki kestirici destekler. İkinci bir Kalman filtresi çekirdek sıcaklığını ve soğutma direncini kestirir. Artan bir soğutma direnci, bozulan bir soğutma sistemini gösterir. Bir ısıl anomali dedektörü, yüzey sıcaklığının bilinen ısının hiç soğutma olmasa bile açıklayabileceğinden hızlı yükselip yükselmediğini kontrol eder (``adyabatik zarf''). Yükseliyorsa bilinmeyen bir ısı kaynağı vardır ve BMS LIMP-HOME'a geçer. SAFE-STOP'tan sonra akım akmadığı halde yüzey ısınmaya devam ederse BMS bir \emph{ısıl olay} bildirir. Panel bu durumda yolculara aracı terk etmelerini söyler; bu, UN GTR No.\,20'deki ısıl yayılma uyarısına benzer.
+
+\section{Bulut entegrasyonu ve panel}
+BMS her adımda seri portuna SOC, SOH, sıcaklıklar, izin verilen akım, durum ve stres alt endekslerini içeren bir telemetri satırı yazar. Durumu değiştiğinde ayrıca bir olay satırı yazar. Bir PC'deki Python ağ geçidi satırları 1\,s boyunca toplar ve HTTPS üzerinden MySQL veritabanlı bir PHP sunucusuna gönderir. Ağ geçidi bir API anahtarı kullanır ve her paketi numaralandırır, böylece sunucu tekrarlanan paketleri reddeder \citep{naseri2023}. Panel yalnız izler. Bütün güvenlik kararları BMS'te kalır.
+
+Panel, PC ya da tablet için bir web sayfasıdır ve iki görünümü vardır. \emph{Genel görünüm} bir elektrikli aracın gösterge paneline benzer. Hızı, yoldaki aracı, BMS sınırlarıyla birlikte sürüş ve rejeneratif gücü, SOC'yi, tahmini menzili ve batarya sıcaklığını gösterir. \emph{Teknik görünüm} aracın 3B modelini gösterir. Bir parça seçmek (paket, sensörler, CAN bağlantısı, kontrolcü, motor sürücü, kontaktör) ayrıntılarını açar. Beş sekme ayrıntıları gruplar: özet, batarya, kararlar, ağ ve tezgâh testleri. Sayfa kaydedilmiş tezgâh verilerini yeniden oynatabilir de. \Cref{ch:results}'teki panel şekilleri bu şekilde hazırlanmıştır.
+
+\section{Model tabanlı geliştirme ve doğrulama}\label{sec:mbd}
+BMS, otomotiv yazılımında kullanılan model tabanlı süreçle geliştirilmiştir. Her tasarım seviyesinin onu kontrol eden bir test seviyesi vardır (\cref{fig:vmodel}); bu, ISO~26262'nin V-modelindeki gibidir \citep{iso26262}. Algoritmaların üç sürümü vardır: referans simülasyonlar için Python, model için MATLAB/Simulink ve mikrodenetleyici için C. C kodu, AUTOSAR katmanlı mimarisine benzer şekilde iki katmana ayrılmıştır \citep{autosar_lsa}. Uygulama katmanı kestiricileri, karar mantığını ve CAN kodlamasını içerir ve donanıma bağlı değildir. Donanım katmanı saat, CAN denetleyicisi, UART, watchdog ve flash sürücülerini içerir. PC ile mikrodenetleyici arasında yalnız donanım katmanı farklıdır, böylece aynı uygulama kodu ikisinde de test edilebilir. Otomatik kod üretici yoktu, bu yüzden C kodu elle yazıldı. Aşağıdaki testler onun modelle aynı davrandığını gösterir.
+
+\begin{figure}[htbp]\centering
+  \resizebox{0.95\linewidth}{!}{\input{figures/vmodel}}
+  \caption{Projenin geliştirme ve doğrulama seviyeleri. Kesikli oklar hangi test seviyesinin hangi tasarım seviyesini kontrol ettiğini gösterir.}\label{fig:vmodel}
+\end{figure}
+
+\paragraph{Gereksinimler ve mimari.} Gereksinimler üç kaynaktan gelir: gerilim, akım ve sıcaklık sınırlarıyla hücre veri sayfası \citep{lgm50t}, 13 tehlikeli \cref{app:safety}'teki tehlike analizi ve zamanlama. Bir BMS adımı her 100\,ms'de çalışır ve 1\,ms'den çok daha kısa sürede bitmelidir. Mimari, \cref{fig:arch}'deki dört katmanı ve batarya tarafı ile BMS arasındaki, DBC dosyasında tanımlı CAN arayüzünü belirler.
+
+\paragraph{Modelde döngü (MIL).} Simulink modelinin (\cref{fig:simtop}) dört alt sistemi vardır: sürücü ve senaryo, batarya paketi, sensörler ve CAN hattı, ve BMS. Senaryo akım talebini, ortam sıcaklığını ve enjekte edilen soğutma arızalarını belirler. Sensör alt sistemi gürültü, ofset, CAN ölçeklemesi, kayıp çerçeveler ve sensör arızaları ekler. Batarya paketi temel bloklardan kurulmuştur (\cref{fig:simpack}). İki RC'li hücre modeli iki kez kullanılır: ortalama hücre ve bir zayıf grup için. İki düğümlü ısıl model sıcaklığı dirençlere geri verir. BMS alt sistemi Python referansıyla aynı kestirici fonksiyonlarını kullanır ve karar mantığı bir Stateflow diyagramıdır. Üç kontrol modeli referansla karşılaştırır. Blok modelin paket gerilimi 24\,940 adımda Python ikiziyle 0.001\,mV içinde örtüşür. Stateflow diyagramı Python'da üretilen 34\,830 karar test vektörü için aynı sonucu verir. Yedi kapalı çevrim senaryosu, bu tezdeki simülasyon sonuçlarında kullanılan eski betik tabanlı modelle aynı çıktıları verir.
+
+\begin{sidewaysfigure}\centering
+  \includegraphics[width=\linewidth]{simulink_v2_top_level}
+  \caption{Simulink modelinin üst seviyesi: sürücü ve senaryo, batarya paketi, sensörler ve CAN, ve BMS. İzin verilen akım sürücüye, CAN üzerinde olduğu gibi, bir adım sonra ulaşır.}\label{fig:simtop}
+\end{sidewaysfigure}
+
+\begin{sidewaysfigure}\centering
+  \includegraphics[width=0.92\linewidth]{simulink_v2_battery_pack}
+  \caption{Batarya paketi alt sistemi: ortalama hücre ve zayıf grup (iki RC'li model), iki düğümlü ısıl model ve paket gerilimini, en düşük ve en yüksek grup gerilimini veren seri dizi.}\label{fig:simpack}
+\end{sidewaysfigure}
+
+\paragraph{Yazılımda döngü (SIL).} C uygulama kodu PC'de gcc ile derlenir ve birkaç test programında çalıştırılır:
+\begin{itemize}
+  \item çıktıları işlemci testinin beklenen değerleri olan üç referans senaryo,
+  \item 1000 rastgele kapalı çevrim Monte Carlo koşusu,
+  \item CAN kayıt senaryoları,
+  \item 100 günlük bir yaşlanma simülasyonu ve
+  \item 34\,830 Python karar vektörünü C karar fonksiyonuna veren bir karar testi.
+\end{itemize}
+Gereksinim testleri vektörlerde olmayan durumları kontrol eder. Örneğin 4.25\,V'un üstündeki bir hücre, dokuzuncu değil arka arkaya onuncu örnekte SAFE-STOP'a yol açmalıdır. Bu testlerin kod kapsamı gcov ile satır, dal ve fonksiyon kapsamı olarak ölçülür. ISO~26262 bu ölçütleri yazılım birimi seviyesinde ister \citep{iso26262}.
+
+\paragraph{İşlemcide döngü (PIL).} Yazılım STM32G431'de çalışır ve PC seri bağlantı üzerinden kaydedilmiş ölçümleri gönderir. Kart her örnek için bir BMS adımı çalıştırır ve sonucu ile çalışma süresini geri gönderir. Süre işlemcinin çevrim sayacıyla ölçülür. SOC, SIL sonucundan 0.05 yüzde puandan az farklıysa, durumlar aynıysa ve her adım 1\,ms içinde bitiyorsa test geçer.
+
+\paragraph{Donanımda döngü (HIL).} Tezgâhta (\cref{ch:hardware}) ECU son yazılımını çalıştırır ve ölçümleri Arduino ikizinden gerçek bir CAN hattı üzerinden alır. CAN denetleyicisi, alıcı-vericiler, mesaj kodlaması, sayaçlar ve sağlama toplamları bu yüzden testin parçasıdır. Arızalar butonlarla enjekte edilir. ECU'nun tepkisi CAN mesajlarından ve çıkışlarından (kontaktör ve farlar) okunur. İstatistiksel bir test için ikiz ve BMS mikrodenetleyicide birlikte, gerçek zamandan hızlı da çalışır. Bu 1000 rastgele koşunun sonuçları PC'deki aynı koşularla karşılaştırılır.
