@@ -47,9 +47,9 @@
 \contentsline {section}{\numberline {5.7}Fault detection and safety}{24}{section.5.7}%
 \contentsline {section}{\numberline {5.8}Cloud synchronisation}{28}{section.5.8}%
 \contentsline {section}{\numberline {5.9}Dashboard}{28}{section.5.9}%
-\contentsline {section}{\numberline {5.10}Comparison with the base paper}{28}{section.5.10}%
-\contentsline {section}{\numberline {5.11}Limitations}{28}{section.5.11}%
-\contentsline {chapter}{\numberline {6}Conclusion}{31}{chapter.6}%
-\contentsline {paragraph}{Future work.}{31}{section*.58}%
-\contentsline {chapter}{\numberline {A}Safety analysis}{35}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Model parameters}{37}{appendix.B}%
+\contentsline {section}{\numberline {5.10}Comparison with the base paper}{30}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Limitations}{31}{section.5.11}%
+\contentsline {chapter}{\numberline {6}Conclusion}{33}{chapter.6}%
+\contentsline {paragraph}{Future work.}{33}{section*.60}%
+\contentsline {chapter}{\numberline {A}Safety analysis}{37}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Model parameters}{39}{appendix.B}%

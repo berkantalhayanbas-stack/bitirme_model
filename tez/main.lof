@@ -23,8 +23,10 @@
 \contentsline {figure}{\numberline {5.9}{\ignorespaces Bench test of the graded states: each button injects a cause and the BMS chooses the state.}}{27}{figure.caption.52}%
 \contentsline {figure}{\numberline {5.10}{\ignorespaces Bench overheating scenario: anomaly LIMP-HOME, then SAFE-STOP at 60\,°C.}}{27}{figure.caption.53}%
 \contentsline {figure}{\numberline {5.11}{\ignorespaces Cloud link over 30 minutes.}}{28}{figure.caption.54}%
-\contentsline {figure}{\numberline {5.12}{\ignorespaces Dashboard overview during a bench drive.}}{29}{figure.caption.55}%
-\contentsline {figure}{\numberline {5.13}{\ignorespaces Technical details view of the dashboard during the same drive.}}{29}{figure.caption.56}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Dashboard overview during a motorway drive on the bench.}}{29}{figure.caption.55}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Technical view: three-dimensional model of the vehicle with the components of the BMS.}}{29}{figure.caption.56}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces Battery tab of the technical view during the motorway drive.}}{30}{figure.caption.57}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces Decisions tab 55\,s into the bench overheating scenario: LIMP-HOME with its causes and the stress index.}}{31}{figure.caption.58}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
