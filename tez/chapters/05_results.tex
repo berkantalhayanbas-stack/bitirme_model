@@ -78,6 +78,41 @@ The ageing data gave one unexpected result. Cold charging is usually limited bec
 
 Changing the aggregation from the earlier ``maximum plus a share of the rest'' to the probabilistic OR left every closed-loop scenario in the same states; the peak core temperature of the hot-day scenario fell from 48.3 to 47.3\,°C because several mild conditions now add up.
 
+\section{Verification results}\label{sec:verif}
+\Cref{tab:verif} lists the result of every verification level of \cref{sec:mbd}. At each level the implementation under test matched its reference: the Simulink model the Python twin, the C code the Python decision logic, and the firmware on the microcontroller the same C code on the PC. The BMS step takes at most 116\,µs on the STM32G431, about 0.1\,\% of the 100\,ms period, so the timing requirement is met with a wide margin.
+
+\begin{table}[htbp]\centering\small
+\caption{Verification results by level.}\label{tab:verif}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Level & Test & Result \\\midrule
+MIL & block-built pack vs.\ Python twin, 24\,940 steps & pack voltage identical (difference $<$ 0.001\,mV) \\
+MIL & Stateflow decision chart vs.\ Python decision vectors & 34\,830 vectors, no difference \\
+MIL & new vs.\ earlier Simulink model, 7 scenarios & all 12 compared signals identical \\
+SIL & C decision function vs.\ Python decision vectors & 34\,830 vectors: state, cause and dominant condition identical; current within 0.0004\,A (single vs.\ double precision) \\
+SIL & cell over-voltage requirement tests & 4 of 4 pass (trip on the 10th sample, latched, reset by an interruption, no trip at the limit) \\
+SIL & C vs.\ Python capacity-SOH module, 100 simulated days & no mismatch \\
+SIL & C CAN encoder vs.\ DBC file, 14\,000 random frames & identical \\
+PIL & three reference scenarios on the STM32 & SOC within 0.05 points, identical states; step time $\le$ 116\,µs \\
+HIL & on-target Monte Carlo, 1000 runs & 1000 pass; board and PC agree on verdict, fault and state in all runs (\cref{tab:mc}) \\
+HIL & bench fault buttons & every scenario reached the expected state (\cref{tab:bench}) \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:cov} shows the code coverage of the platform-independent C code reached by all SIL harnesses together. The estimators and the decision logic in \texttt{bms\_algo.c} are covered almost completely; the remaining branches are rare protection paths, such as the rejection of an implausible voltage measurement by the EKF or a frozen sensor value. The CAN module is covered less because the SIL harnesses decode only the messages the BMS receives; the decoders of the messages the BMS sends are used by the twin and the PC tools, and the CAN-frame monitor is tested in the MATLAB model instead.
+
+\begin{table}[htbp]\centering\small
+\caption{SIL code coverage of the platform-independent C code (gcov).}\label{tab:cov}
+\begin{tabular}{@{}lrrr@{}}\toprule
+File & Statements & Branches & Functions \\\midrule
+\texttt{bms\_algo.c} (estimators, decision) & 97.1\,\% & 90.0\,\% & 33 / 34 \\
+\texttt{bms\_bal.c} (balancing) & 90.0\,\% & 90.0\,\% & 2 / 2 \\
+\texttt{stress\_model.c} (ageing stress) & 100\,\% & 100\,\% & 2 / 2 \\
+\texttt{bms\_can.c} (CAN encoding) & 69.9\,\% & 46.1\,\% & 21 / 28 \\\bottomrule
+\end{tabular}
+\end{table}
+
+Measuring the coverage also found a gap in the tests themselves: none of the 34\,830 decision vectors contained a cell voltage above 3.75\,V, so the over-voltage safe stop had never been exercised in Python, MATLAB or C. It is now covered by the requirement tests of \cref{tab:verif}. Modified condition/decision coverage (MC/DC), which ISO~26262 recommends for the highest integrity levels, could not be measured with the available compiler.
+
 \section{Fault detection and safety}
 The twin and the BMS were compiled together and run on the STM32 in 1000 randomised runs of 600\,s each, with random temperature, SOC, driving, cell spread and one fault per run. Every run passed its verdict, and a PC build of the same code gave the same verdict, fault and state in all 1000 runs (\cref{tab:mc}). The runs execute about 600 times faster than real time.
 

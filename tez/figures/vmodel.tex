@@ -1,0 +1,29 @@
+% V-model of the project: each design level on the left is verified by the test level on the right.
+\begin{tikzpicture}[
+    font=\small,
+    lvl/.style={draw, rounded corners=2pt, align=center, minimum width=3.9cm, minimum height=1.05cm, fill=black!4},
+    art/.style={font=\scriptsize\itshape, text=black!60, align=center},
+    flow/.style={-{Stealth[length=2.2mm]}, thick},
+    pair/.style={dashed, black!45, -{Stealth[length=1.8mm]}}
+  ]
+  % sol kol: tasarım
+  \node[lvl] (req)  at (0,    0)    {\textbf{Requirements}\\limits, hazards, timing};
+  \node[lvl] (arch) at (1.0, -1.6)  {\textbf{Architecture}\\layers, CAN interface};
+  \node[lvl] (mod)  at (2.0, -3.2)  {\textbf{Model design}\\Python twin, Simulink};
+  \node[lvl] (code) at (6.0, -4.8)  {\textbf{Implementation}\\C code (\texttt{bms/common})};
+  % sağ kol: doğrulama
+  \node[lvl] (mil)  at (10.0, -3.2) {\textbf{MIL}\\model vs.\ reference};
+  \node[lvl] (sil)  at (11.0, -1.6) {\textbf{SIL / PIL}\\same C code, PC and MCU};
+  \node[lvl] (hil)  at (12.0,  0)   {\textbf{HIL}\\real ECU, twin over CAN};
+  % akış
+  \draw[flow] ([xshift=-0.9cm]req.south) -- ([xshift=-0.9cm]req.south |- arch.north);
+  \draw[flow] ([xshift=-0.9cm]arch.south) -- ([xshift=-0.9cm]arch.south |- mod.north);
+  \draw[flow] (mod.south) |- (code.west);
+  \draw[flow] (code.east) -| (mil.south);
+  \draw[flow] ([xshift=0.9cm]mil.north) -- ([xshift=0.9cm]mil.north |- sil.south);
+  \draw[flow] ([xshift=0.9cm]sil.north) -- ([xshift=0.9cm]sil.north |- hil.south);
+  % doğrulama eşleri
+  \draw[pair] (hil.west) -- node[above, art] {fault scenarios, on-target Monte Carlo} (req.east);
+  \draw[pair] (sil.west) -- node[above, art] {decision vectors, coverage, timing} (arch.east);
+  \draw[pair] (mil.west) -- node[above, art] {twin and state-machine checks} (mod.east);
+\end{tikzpicture}
