@@ -8,45 +8,45 @@ Database file #1: references.bib
 Warning--empty year in sae_j1850
 Warning--empty year in rm0440
 Warning--empty year in tja1050
-You've used 25 entries,
+You've used 32 entries,
             2481 wiz_defined-function locations,
-            713 strings with 9830 characters,
-and the built_in function-call counts, 10060 in all, are:
-= -- 827
-> -- 576
-< -- 9
-+ -- 226
-- -- 174
-* -- 845
-:= -- 1625
-add.period$ -- 91
-call.type$ -- 25
-change.case$ -- 46
-chr.to.int$ -- 23
-cite$ -- 28
-duplicate$ -- 479
-empty$ -- 891
-format.name$ -- 196
-if$ -- 2107
+            756 strings with 11373 characters,
+and the built_in function-call counts, 13074 in all, are:
+= -- 1088
+> -- 739
+< -- 13
++ -- 288
+- -- 222
+* -- 1096
+:= -- 2106
+add.period$ -- 118
+call.type$ -- 32
+change.case$ -- 60
+chr.to.int$ -- 30
+cite$ -- 35
+duplicate$ -- 615
+empty$ -- 1159
+format.name$ -- 255
+if$ -- 2745
 int.to.chr$ -- 3
-int.to.str$ -- 26
-missing$ -- 20
-newline$ -- 149
-num.names$ -- 66
-pop$ -- 207
+int.to.str$ -- 33
+missing$ -- 26
+newline$ -- 190
+num.names$ -- 87
+pop$ -- 260
 preamble$ -- 1
-purify$ -- 25
+purify$ -- 32
 quote$ -- 0
-skip$ -- 269
+skip$ -- 351
 stack$ -- 0
-substring$ -- 433
-swap$ -- 79
-text.length$ -- 3
+substring$ -- 599
+swap$ -- 99
+text.length$ -- 4
 text.prefix$ -- 3
 top$ -- 0
-type$ -- 172
+type$ -- 221
 warning$ -- 3
-while$ -- 78
+while$ -- 104
 width$ -- 0
-write$ -- 355
+write$ -- 457
 (There were 3 warnings)

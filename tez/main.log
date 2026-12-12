@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  29 NOV 2026 16:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 11:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -417,7 +417,330 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex
+\pgfutil@everybye=\toks29
+\pgfutil@tempdima=\dimen261
+\pgfutil@tempdimb=\dimen262
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def
+\pgfutil@abb=\box70
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
+))
+Package: pgf 2026-08-01 v3.1.12 (3.1.12)
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+\pgfkeys@pathtoks=\toks30
+\pgfkeys@temptoks=\toks31
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks32
+))
+\pgf@x=\dimen263
+\pgf@y=\dimen264
+\pgf@xa=\dimen265
+\pgf@ya=\dimen266
+\pgf@xb=\dimen267
+\pgf@yb=\dimen268
+\pgf@xc=\dimen269
+\pgf@yc=\dimen270
+\pgf@xd=\dimen271
+\pgf@yd=\dimen272
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count331
+\c@pgf@countb=\count332
+\c@pgf@countc=\count333
+\c@pgf@countd=\count334
+\t@pgf@toka=\toks33
+\t@pgf@tokb=\toks34
+\t@pgf@tokc=\toks35
+\pgf@sys@id@count=\count335
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg
+File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+File: pgfsys-pdftex.def 2026-08-01 v3.1.12 (3.1.12)
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
+)))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfsyssoftpath@smallbuffer@items=\count336
+\pgfsyssoftpath@bigbuffer@items=\count337
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen273
+\pgfmath@count=\count338
+\pgfmath@box=\box71
+\pgfmath@toks=\toks36
+\pgfmath@stack@operand=\toks37
+\pgfmath@stack@operation=\toks38
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count339
+))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@picminx=\dimen274
+\pgf@picmaxx=\dimen275
+\pgf@picminy=\dimen276
+\pgf@picmaxy=\dimen277
+\pgf@pathminx=\dimen278
+\pgf@pathmaxx=\dimen279
+\pgf@pathminy=\dimen280
+\pgf@pathmaxy=\dimen281
+\pgf@xx=\dimen282
+\pgf@xy=\dimen283
+\pgf@yx=\dimen284
+\pgf@yy=\dimen285
+\pgf@zx=\dimen286
+\pgf@zy=\dimen287
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@path@lastx=\dimen288
+\pgf@path@lasty=\dimen289
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@shorten@end@additional=\dimen290
+\pgf@shorten@start@additional=\dimen291
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfpic=\box72
+\pgf@hbox=\box73
+\pgf@layerbox@main=\box74
+\pgf@picture@serial@count=\count340
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgflinewidth=\dimen292
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@pt@x=\dimen293
+\pgf@pt@y=\dimen294
+\pgf@pt@temp=\dimen295
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowsep=\dimen296
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@max=\dimen297
+\pgf@sys@shading@range@num=\count341
+\pgf@shadingcount=\count342
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfexternal@startupbox=\box75
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodeparttextbox=\box76
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
+\pgf@nodesepstart=\dimen298
+\pgf@nodesepend=\dimen299
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
+))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex
+Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
+\pgffor@iter=\dimen300
+\pgffor@skip=\dimen301
+\pgffor@stack=\toks39
+\pgffor@toks=\toks40
+))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+Package: tikz 2026-08-01 v3.1.12 (3.1.12)
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@plot@mark@count=\count343
+\pgfplotmarksize=\dimen302
+)
+\tikz@lastx=\dimen303
+\tikz@lasty=\dimen304
+\tikz@lastxsaved=\dimen305
+\tikz@lastysaved=\dimen306
+\tikz@lastmovetox=\dimen307
+\tikz@lastmovetoy=\dimen308
+\tikzleveldistance=\dimen309
+\tikzsiblingdistance=\dimen310
+\tikz@figbox=\box77
+\tikz@figbox@bg=\box78
+\tikz@tempbox=\box79
+\tikz@tempbox@bg=\box80
+\tikztreelevel=\count344
+\tikznumberofchildren=\count345
+\tikznumberofcurrentchild=\count346
+\tikz@fig@count=\count347
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfmatrixcurrentrow=\count348
+\pgfmatrixcurrentcolumn=\count349
+\pgf@matrix@numberofcolumns=\count350
+)
+\tikz@expandcount=\count351
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowinset=\dimen311
+\pgfarrowlength=\dimen312
+\pgfarrowwidth=\dimen313
+\pgfarrowlinewidth=\dimen314
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/graphics\rotating.sty
+Package: rotating 2026-05-17 v2.16e rotated objects in LaTeX
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2026-06-01 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\c@r@tfl@t=\count352
+\rotFPtop=\skip62
+\rotFPbot=\skip63
+\rot@float@box=\box81
+\rot@mess@toks=\toks41
+)
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2026-11-03 v7.01t Hypertext links for LaTeX
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
@@ -445,16 +768,16 @@ Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
 ))
-\c@section@level=\count331
+\c@section@level=\count353
 )
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
 ty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen261
-\Hy@linkcounter=\count332
-\Hy@pagecounter=\count333
+\@linkdim=\dimen315
+\Hy@linkcounter=\count354
+\Hy@pagecounter=\count355
  (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2026-11-03 v7.01t Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -462,7 +785,7 @@ Now handling font encoding PD1 ...
 ) (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count334
+\Hy@SavedSpaceFactor=\count356
  (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2026-11-03 v7.01t Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
@@ -475,14 +798,14 @@ Package hyperref Info: Plain pages OFF on input line 4214.
 Package hyperref Info: Backreferencing OFF on input line 4219.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4466.
-\c@Hy@tempcnt=\count335
+\c@Hy@tempcnt=\count357
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4805.
-\XeTeXLinkMargin=\dimen262
+\XeTeXLinkMargin=\dimen316
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -492,9 +815,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count336
-\Field@Width=\dimen263
-\Fld@charsize=\dimen264
+\Fld@menulength=\count358
+\Field@Width=\dimen317
+\Fld@charsize=\dimen318
 Package hyperref Info: Hyper figures OFF on input line 6091.
 Package hyperref Info: Link nesting OFF on input line 6096.
 Package hyperref Info: Hyper index ON on input line 6099.
@@ -502,16 +825,16 @@ Package hyperref Info: backreferencing OFF on input line 6106.
 Package hyperref Info: Link coloring OFF on input line 6111.
 Package hyperref Info: Link coloring with OCG OFF on input line 6116.
 Package hyperref Info: PDF/A mode OFF on input line 6121.
-\Hy@abspage=\count337
-\c@Item=\count338
-\c@Hfootnote=\count339
+\Hy@abspage=\count359
+\c@Item=\count360
+\c@Hfootnote=\count361
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2026-11-03 v7.01t Hyperref driver for pdfTeX
-\Fld@listcount=\count340
-\c@bookmark@seq@number=\count341
+\Fld@listcount=\count362
+\c@bookmark@seq@number=\count363
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
 echeck.sty
@@ -524,7 +847,7 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
-\Hy@SectionHShift=\skip62
+\Hy@SectionHShift=\skip64
 )
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/cleveref\cleveref.sty
 Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
@@ -545,14 +868,14 @@ LaTeX Info: Redefining \labelcpageref on input line 2370.
 ==> First Aid for cleveref.sty applied!
 ) (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
-\labelindent=\skip63
-\enit@outerparindent=\dimen265
-\enit@toks=\toks29
-\enit@inbox=\box70
-\enit@count@id=\count342
-\enitdp@description=\count343
+\labelindent=\skip65
+\enit@outerparindent=\dimen319
+\enit@toks=\toks42
+\enit@inbox=\box82
+\enit@count@id=\count364
+\enitdp@description=\count365
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 34
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 36
 .
  (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -560,28 +883,28 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-pdft
 ex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count344
+\l__color_backend_stack_int=\count366
 ) (C:/bitirme/tez/main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -624,22 +947,22 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 34.
+or `english'. on input line 36.
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count345
-\scratchdimen=\dimen266
-\scratchbox=\box71
-\nofMPsegments=\count346
-\nofMParguments=\count347
-\everyMPshowfont=\toks30
-\MPscratchCnt=\count348
-\MPscratchDim=\dimen267
-\MPnumerator=\count349
-\makeMPintoPDFobject=\count350
-\everyMPtoPDFconversion=\toks31
+\scratchcounter=\count367
+\scratchdimen=\dimen320
+\scratchbox=\box83
+\nofMPsegments=\count368
+\nofMParguments=\count369
+\everyMPshowfont=\toks43
+\MPscratchCnt=\count370
+\MPscratchDim=\dimen321
+\MPnumerator=\count371
+\makeMPintoPDFobject=\count372
+\everyMPtoPDFconversion=\toks44
 )
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
 ase.sty
@@ -653,11 +976,12 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
+Package caption Info: rotating package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 34.
+Package hyperref Info: Link coloring OFF on input line 36.
  (C:/bitirme/tez/main.out) (C:/bitirme/tez/main.out)
-\@outlinefile=\write3
-\openout3 = `main.out'.
+\@outlinefile=\write4
+\openout4 = `main.out'.
 
 Package babel Info: Main language set to 'english'.
  [1
@@ -710,24 +1034,24 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 12.
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-))
-\tf@toc=\write4
-\openout4 = `main.toc'.
-
-
+)
 [3
 
-] (C:/bitirme/tez/main.lof
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
-8.
+])
+\tf@toc=\write5
+\openout5 = `main.toc'.
+
+ [4] (C:/bitirme/tez/main.lof
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 2
+4.
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ))
-\tf@lof=\write5
-\openout5 = `main.lof'.
+\tf@lof=\write6
+\openout6 = `main.lof'.
 
- [4
+ [5
 
 {C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}
 {C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
@@ -747,154 +1071,196 @@ Chapter 2.
 ) (C:/bitirme/tez/chapters/03_methodology.tex [3
 
 {C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/
-Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
+Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] [4
+]
 Chapter 3.
-<../results/system_block_diagram.pdf, id=273, 1008.88919pt x 661.99323pt>
+<../results/system_block_diagram.pdf, id=351, 1008.88919pt x 661.99323pt>
 File: ../results/system_block_diagram.pdf Graphic file (type pdf)
 <use ../results/system_block_diagram.pdf>
 Package pdftex.def Info: ../results/system_block_diagram.pdf  used on input lin
 e 5.
 (pdftex.def)             Requested size: 432.48051pt x 283.77274pt.
-[4
+[5
 
- <../results/system_block_diagram.pdf>] [5] [6{C:/Users/berka/AppData/Local/Pro
-grams/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [7])
-(C:/bitirme/tez/chapters/04_hardware.tex [8]
+ <../results/system_block_diagram.pdf>] [6] [7{C:/Users/berka/AppData/Local/Pro
+grams/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [8] [9]
+(C:/bitirme/tez/figures/vmodel.tex
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
+3.
+
+(C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)) [10]
+<../results/simulink_v2_top_level.pdf, id=626, 962.63638pt x 522.03032pt>
+File: ../results/simulink_v2_top_level.pdf Graphic file (type pdf)
+<use ../results/simulink_v2_top_level.pdf>
+Package pdftex.def Info: ../results/simulink_v2_top_level.pdf  used on input li
+ne 122.
+(pdftex.def)             Requested size: 702.78308pt x 381.11082pt.
+<../results/simulink_v2_battery_pack.pdf, id=627, 814.96468pt x 580.08719pt>
+File: ../results/simulink_v2_battery_pack.pdf Graphic file (type pdf)
+<use ../results/simulink_v2_battery_pack.pdf>
+Package pdftex.def Info: ../results/simulink_v2_battery_pack.pdf  used on input
+ line 127.
+(pdftex.def)             Requested size: 646.55914pt x 460.22887pt.
+)
+(C:/bitirme/tez/chapters/04_hardware.tex [11] [12 <../results/simulink_v2_top_l
+evel.pdf>] [13 <../results/simulink_v2_battery_pack.pdf>]
 Chapter 4.
-<../results/bench_photo.jpg, id=532, 2320.67pt x 1742.51pt>
+<../results/bench_photo.jpg, id=802, 2320.67pt x 1742.51pt>
 File: ../results/bench_photo.jpg Graphic file (type jpg)
 <use ../results/bench_photo.jpg>
-Package pdftex.def Info: ../results/bench_photo.jpg  used on input line 22.
+Package pdftex.def Info: ../results/bench_photo.jpg  used on input line 23.
 (pdftex.def)             Requested size: 386.96027pt x 290.53284pt.
-) (C:/bitirme/tez/chapters/05_results.tex [9
+[14
 
-] [10 <../results/bench_photo.jpg>]
+] [15 <../results/bench_photo.jpg>]
+<../results/can_frame_layout.png, id=819, 738.96075pt x 353.4003pt>
+File: ../results/can_frame_layout.png Graphic file (type png)
+<use ../results/can_frame_layout.png>
+Package pdftex.def Info: ../results/can_frame_layout.png  used on input line 56
+.
+(pdftex.def)             Requested size: 432.48051pt x 206.83269pt.
+ [16]
+<../results/can_la_frame_0x110.png, id=831, 736.4313pt x 291.60945pt>
+File: ../results/can_la_frame_0x110.png Graphic file (type png)
+<use ../results/can_la_frame_0x110.png>
+Package pdftex.def Info: ../results/can_la_frame_0x110.png  used on input line 
+62.
+(pdftex.def)             Requested size: 432.48051pt x 171.25604pt.
+<../results/can_bus_load.png, id=832, 563.706pt x 281.853pt>
+File: ../results/can_bus_load.png Graphic file (type png)
+<use ../results/can_bus_load.png>
+Package pdftex.def Info: ../results/can_bus_load.png  used on input line 64.
+(pdftex.def)             Requested size: 364.19667pt x 182.10129pt.
+)
+(C:/bitirme/tez/chapters/05_results.tex [17 <../results/can_frame_layout.png> <
+../results/can_la_frame_0x110.png>] [18 <../results/can_bus_load.png>]
 Chapter 5.
-<../results/ocv_dogrulama.png, id=547, 716.58484pt x 464.7517pt>
+<../results/ocv_dogrulama.png, id=848, 717.69669pt x 464.7517pt>
 File: ../results/ocv_dogrulama.png Graphic file (type png)
 <use ../results/ocv_dogrulama.png>
 Package pdftex.def Info: ../results/ocv_dogrulama.png  used on input line 6.
-(pdftex.def)             Requested size: 386.96027pt x 250.96925pt.
-[11
+(pdftex.def)             Requested size: 386.96027pt x 250.57922pt.
+[19
 
  <../results/ocv_dogrulama.png>]
-<../results/real_pack_cell_voltages.pdf, id=558, 512.96205pt x 209.94485pt>
+<../results/real_pack_cell_voltages.pdf, id=859, 515.36479pt x 211.84145pt>
 File: ../results/real_pack_cell_voltages.pdf Graphic file (type pdf)
 <use ../results/real_pack_cell_voltages.pdf>
 Package pdftex.def Info: ../results/real_pack_cell_voltages.pdf  used on input 
 line 23.
-(pdftex.def)             Requested size: 409.71692pt x 167.69342pt.
-<../results/real_pack_age_estimate.pdf, id=561, 686.5876pt x 254.02956pt>
+(pdftex.def)             Requested size: 409.71692pt x 168.4196pt.
+<../results/real_pack_age_estimate.pdf, id=862, 688.61263pt x 255.20343pt>
 File: ../results/real_pack_age_estimate.pdf Graphic file (type pdf)
 <use ../results/real_pack_age_estimate.pdf>
 Package pdftex.def Info: ../results/real_pack_age_estimate.pdf  used on input l
 ine 29.
-(pdftex.def)             Requested size: 432.48051pt x 160.01619pt.
-<../results/estimator_comparison_normal.png, id=563, 716.9184pt x 535.88205pt>
+(pdftex.def)             Requested size: 432.48051pt x 160.28056pt.
+<../results/estimator_comparison_normal.png, id=864, 717.6411pt x 536.9661pt>
 File: ../results/estimator_comparison_normal.png Graphic file (type png)
 <use ../results/estimator_comparison_normal.png>
 Package pdftex.def Info: ../results/estimator_comparison_normal.png  used on in
 put line 45.
-(pdftex.def)             Requested size: 386.96027pt x 289.24117pt.
- [12 <../results/real_pack_cell_voltages.pdf>] [13 <../results/real_pack_age_es
+(pdftex.def)             Requested size: 386.96027pt x 289.5395pt.
+ [20 <../results/real_pack_cell_voltages.pdf>] [21 <../results/real_pack_age_es
 timate.pdf> <../results/estimator_comparison_normal.png>]
-<../results/soh_learning.pdf, id=700, 409.27364pt x 321.30626pt>
+<../results/soh_learning.pdf, id=1001, 406.29189pt x 321.80627pt>
 File: ../results/soh_learning.pdf Graphic file (type pdf)
 <use ../results/soh_learning.pdf>
 Package pdftex.def Info: ../results/soh_learning.pdf  used on input line 52.
-(pdftex.def)             Requested size: 409.71692pt x 321.66826pt.
- [14 <../results/soh_learning.pdf>]
-<../results/soh_bench.pdf, id=773, 513.46548pt x 209.94485pt>
+(pdftex.def)             Requested size: 409.71692pt x 324.52582pt.
+ [22 <../results/soh_learning.pdf>]
+<../results/soh_bench.pdf, id=1073, 514.96553pt x 211.84145pt>
 File: ../results/soh_bench.pdf Graphic file (type pdf)
 <use ../results/soh_bench.pdf>
 Package pdftex.def Info: ../results/soh_bench.pdf  used on input line 70.
-(pdftex.def)             Requested size: 386.96027pt x 158.22708pt.
-<../results/stress_index_drive.png, id=775, 846.64305pt x 520.70535pt>
+(pdftex.def)             Requested size: 386.96027pt x 159.191pt.
+<../results/stress_index_drive.png, id=1075, 821.34856pt x 521.0667pt>
 File: ../results/stress_index_drive.png Graphic file (type png)
 <use ../results/stress_index_drive.png>
 Package pdftex.def Info: ../results/stress_index_drive.png  used on input line 
 75.
-(pdftex.def)             Requested size: 432.48051pt x 265.98526pt.
- [15 <../results/soh_bench.pdf>]
-<../results/mc_overview.png, id=837, 896.148pt x 279.6849pt>
+(pdftex.def)             Requested size: 432.48051pt x 274.36714pt.
+ [23 <../results/soh_bench.pdf>] [24 <../results/stress_index_drive.png>] [25]
+<../results/mc_overview.png, id=1161, 892.17316pt x 280.76895pt>
 File: ../results/mc_overview.png Graphic file (type png)
 <use ../results/mc_overview.png>
-Package pdftex.def Info: ../results/mc_overview.png  used on input line 97.
-(pdftex.def)             Requested size: 409.71692pt x 127.87137pt.
-<../results/scenario_modes.pdf, id=841, 519.8381pt x 380.25339pt>
+Package pdftex.def Info: ../results/mc_overview.png  used on input line 132.
+(pdftex.def)             Requested size: 409.71692pt x 128.93678pt.
+<../results/scenario_modes.pdf, id=1165, 519.8381pt x 379.77936pt>
 File: ../results/scenario_modes.pdf Graphic file (type pdf)
 <use ../results/scenario_modes.pdf>
-Package pdftex.def Info: ../results/scenario_modes.pdf  used on input line 115.
+Package pdftex.def Info: ../results/scenario_modes.pdf  used on input line 150.
 
-(pdftex.def)             Requested size: 432.48051pt x 316.3645pt.
-<../results/scenario_overheating.pdf, id=842, 519.8381pt x 380.25339pt>
+(pdftex.def)             Requested size: 432.48051pt x 315.97012pt.
+<../results/scenario_overheating.pdf, id=1166, 519.8381pt x 380.09303pt>
 File: ../results/scenario_overheating.pdf Graphic file (type pdf)
 <use ../results/scenario_overheating.pdf>
 Package pdftex.def Info: ../results/scenario_overheating.pdf  used on input lin
-e 116.
-(pdftex.def)             Requested size: 432.48051pt x 316.3645pt.
- [16 <../results/stress_index_drive.png>] [17 <../results/mc_overview.png> <../
-results/scenario_modes.pdf>]
-<../results/link_quality_20261121.pdf, id=919, 668.38147pt x 213.1688pt>
+e 151.
+(pdftex.def)             Requested size: 432.48051pt x 316.2311pt.
+ [26 <../results/mc_overview.png>] [27 <../results/scenario_modes.pdf> <../resu
+lts/scenario_overheating.pdf>]
+<../results/link_quality_20261121.pdf, id=1302, 599.10703pt x 213.62761pt>
 File: ../results/link_quality_20261121.pdf Graphic file (type pdf)
 <use ../results/link_quality_20261121.pdf>
 Package pdftex.def Info: ../results/link_quality_20261121.pdf  used on input li
-ne 123.
-(pdftex.def)             Requested size: 386.96027pt x 123.41354pt.
- [18 <../results/scenario_overheating.pdf> <../results/link_quality_20261121.pd
-f>]
-<../results/dashboard_overview.png, id=1048, 1405.25pt x 787.94376pt>
+ne 158.
+(pdftex.def)             Requested size: 386.96027pt x 137.9827pt.
+<../results/dashboard_overview.png, id=1305, 2810.5pt x 1298.8525pt>
 File: ../results/dashboard_overview.png Graphic file (type png)
 <use ../results/dashboard_overview.png>
 Package pdftex.def Info: ../results/dashboard_overview.png  used on input line 
-128.
-(pdftex.def)             Requested size: 432.48051pt x 242.49265pt.
-<../results/dashboard_technical.png, id=1049, 1405.25pt x 1415.2875pt>
+163.
+(pdftex.def)             Requested size: 432.48051pt x 199.85345pt.
+<../results/dashboard_technical.png, id=1306, 2810.5pt x 2830.575pt>
 File: ../results/dashboard_technical.png Graphic file (type png)
 <use ../results/dashboard_technical.png>
 Package pdftex.def Info: ../results/dashboard_technical.png  used on input line
- 129.
-(pdftex.def)             Requested size: 432.48051pt x 435.56006pt.
- [19 <../results/dashboard_overview.png (PNG copy)>] [20 <../results/dashboard_
-technical.png (PNG copy)>])
-(C:/bitirme/tez/chapters/06_conclusion.tex [21]
+ 164.
+(pdftex.def)             Requested size: 432.48051pt x 435.53847pt.
+
+[28 <../results/link_quality_20261121.pdf>] [29 <../results/dashboard_overview.
+png (PNG copy)> <../results/dashboard_technical.png (PNG copy)>])
+(C:/bitirme/tez/chapters/06_conclusion.tex [30]
 Chapter 6.
-) (C:/bitirme/tez/main.bbl [22
+) (C:/bitirme/tez/main.bbl [31
 
-] [23
+] [32
 
-] [24])
-(C:/bitirme/tez/chapters/07_appendix.tex [25]
+] [33])
+(C:/bitirme/tez/chapters/07_appendix.tex [34]
 Appendix A.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 24.
-[26
+[35
 
-] [27]
+] [36]
 Appendix B.
 
 Overfull \hbox (4.11789pt too wide) in paragraph at lines 63--63
 []|\T1/lmr/m/n/9 specification|  
  []
 
-) [28
+) [37
 
-] [29] (C:/bitirme/tez/main.aux)
+] [38] (C:/bitirme/tez/main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 0448AD947B512A1D76228374D34B393B;3988.
+(rerunfilecheck)             Checksum: 7C12E2497A143E08A8384CA53FDF9E46;5168.
  ) 
 Here is how much of TeX's memory you used:
- 21008 strings out of 467310
- 418561 string characters out of 5402813
- 836104 words of memory out of 5000000
- 50029 multiletter control sequences out of 15000+600000
- 711204 words of font info for 98 fonts, out of 8000000 for 9000
+ 31935 strings out of 467310
+ 662454 string characters out of 5402813
+ 1036485 words of memory out of 5000000
+ 60691 multiletter control sequences out of 15000+600000
+ 716106 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,13n,80p,1048b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,13n,94p,1451b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
 b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
 b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pf
@@ -911,13 +1277,15 @@ s/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/
 berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/be
 rka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/berk
 a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/berk
-a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/berk
-a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/berka
-/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/berka/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb>
-Output written on C:/bitirme\tez\main.pdf (34 pages, 3299620 bytes).
+a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/berka
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/berka
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/berka/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/berka/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/berka/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on C:/bitirme\tez\main.pdf (44 pages, 4272572 bytes).
 PDF statistics:
- 1273 PDF objects out of 1440 (max. 8388607)
- 139 named destinations out of 1000 (max. 500000)
- 292 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1610 PDF objects out of 1728 (max. 8388607)
+ 182 named destinations out of 1000 (max. 500000)
+ 385 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,4 +1,4 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{32}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -12,6 +12,13 @@ Xuning Feng, Minggao Ouyang, Xiang Liu, Languang Lu, Yong Xia, and Xiangming
   vehicles: A review}.
 \newblock \emph{Energy Storage Materials}, 10:\penalty0 246--267, 2018.
 \newblock \doi{10.1016/j.ensm.2017.05.013}.
+
+\bibitem[Ananthraj and Ghosh(2021)]{ananthraj2021}
+C.~R. Ananthraj and Arnab Ghosh.
+\newblock {Battery Management System in Electric Vehicle}.
+\newblock In \emph{2021 4th Biennial International Conference on Nascent
+  Technologies in Engineering (ICNTE)}, pages 1--6, 2021.
+\newblock \doi{10.1109/ICNTE51185.2021.9487762}.
 
 \bibitem[Li et~al.(2020)Li, Rentemeister, Badeda, Jöst, Schulte, and
   Sauer]{li2020}
@@ -84,6 +91,48 @@ Alan Millner.
   Efficient and Reliable Electricity Supply}, pages 349--356, 2010.
 \newblock \doi{10.1109/citres.2010.5619782}.
 
+\bibitem[Xu et~al.(2018)Xu, Oudalov, Ulbig, Andersson, and Kirschen]{xu2018}
+Bolun Xu, Alexandre Oudalov, Andreas Ulbig, G{\"o}ran Andersson, and Daniel~S.
+  Kirschen.
+\newblock {Modeling of Lithium-Ion Battery Degradation for Cell Life
+  Assessment}.
+\newblock \emph{IEEE Transactions on Smart Grid}, 9\penalty0 (2):\penalty0
+  1131--1140, 2018.
+\newblock \doi{10.1109/TSG.2016.2578950}.
+
+\bibitem[Kiefer et~al.(2026)Kiefer, Bruch-Rosar, Henning, and
+  Graczyk-Zajac]{kiefer2026}
+Samira Kiefer, Maximilian Bruch-Rosar, Hans-Martin Henning, and Magdalena
+  Graczyk-Zajac.
+\newblock {Quantifying battery stress factors: An intuitive generic model for
+  calendar and cycle aging simulation using time series analysis}.
+\newblock \emph{Journal of Power Sources}, 663:\penalty0 238815, 2026.
+\newblock \doi{10.1016/j.jpowsour.2025.238815}.
+
+\bibitem[Pelletier et~al.(2017)Pelletier, Jabali, Laporte, and
+  Veneroni]{pelletier2017}
+Samuel Pelletier, Ola Jabali, Gilbert Laporte, and Marco Veneroni.
+\newblock {Battery degradation and behaviour for electric vehicles: Review and
+  numerical analyses of several models}.
+\newblock \emph{Transportation Research Part B: Methodological}, 103:\penalty0
+  158--187, 2017.
+\newblock \doi{10.1016/j.trb.2017.01.020}.
+
+\bibitem[Das and Kumar(2023)]{das2023}
+Kaushik Das and Roushan Kumar.
+\newblock {Electric vehicle battery capacity degradation and health estimation
+  using machine-learning techniques: a review}.
+\newblock \emph{Clean Energy}, 7\penalty0 (6):\penalty0 1268--1281, 2023.
+\newblock \doi{10.1093/ce/zkad054}.
+
+\bibitem[Xiong et~al.(2019)Xiong, Zhang, Wang, He, Peng, and Pecht]{xiong2019}
+Rui Xiong, Yongzhi Zhang, Ju~Wang, Hongwen He, Simin Peng, and Michael Pecht.
+\newblock {Lithium-Ion Battery Health Prognosis Based on a Real Battery
+  Management System Used in Electric Vehicles}.
+\newblock \emph{IEEE Transactions on Vehicular Technology}, 68\penalty0
+  (5):\penalty0 4110--4121, 2019.
+\newblock \doi{10.1109/TVT.2018.2864688}.
+
 \bibitem[Bernardi et~al.(1985)Bernardi, Pawlikowski, and Newman]{bernardi1985}
 D.~Bernardi, E.~Pawlikowski, and J.~Newman.
 \newblock {A General Energy Balance for Battery Systems}.
@@ -147,6 +196,21 @@ G.L. Plett.
   (5):\penalty0 1586--1593, 2004{\natexlab{b}}.
 \newblock \doi{10.1109/tvt.2004.832408}.
 
+\bibitem[{International Organization for Standardization}(2018)]{iso26262}
+{International Organization for Standardization}.
+\newblock {ISO 26262:2018 Road vehicles -- Functional safety}, 2018.
+
+\bibitem[{AUTOSAR}(2022)]{autosar_lsa}
+{AUTOSAR}.
+\newblock {Layered Software Architecture}.
+\newblock AUTOSAR Classic Platform, Release R22-11, 2022.
+
+\bibitem[LG (2018)]{lgm50t}
+\emph{{Product Specification: Rechargeable Lithium Ion Battery, Model INR21700
+  M50T}}.
+\newblock LG Chem, 2018.
+\newblock Rev. 0, 16 July 2018.
+
 \bibitem[STM()]{rm0440}
 \emph{{RM0440 Reference Manual: STM32G4 Series Advanced Arm-based 32-bit
   MCUs}}.
@@ -167,10 +231,6 @@ Chang-Hui Chen, Ferran Brosa~Planella, Kieran O’Regan, Dominika Gastol,
   (8):\penalty0 080534, 2020.
 \newblock \doi{10.1149/1945-7111/ab9050}.
 
-\bibitem[{International Organization for Standardization}(2018)]{iso26262}
-{International Organization for Standardization}.
-\newblock {ISO 26262:2018 Road vehicles -- Functional safety}, 2018.
-
 \bibitem[Lelie et~al.(2018)Lelie, Braun, Knips, Nordmann, Ringbeck, Zappen, and
   Sauer]{lelie2018}
 Markus Lelie, Thomas Braun, Marcus Knips, Hannes Nordmann, Florian Ringbeck,
@@ -178,12 +238,6 @@ Markus Lelie, Thomas Braun, Marcus Knips, Hannes Nordmann, Florian Ringbeck,
 \newblock {Battery Management System Hardware Concepts: An Overview}.
 \newblock \emph{Applied Sciences}, 8\penalty0 (4):\penalty0 534, 2018.
 \newblock \doi{10.3390/app8040534}.
-
-\bibitem[LG (2018)]{lgm50t}
-\emph{{Product Specification: Rechargeable Lithium Ion Battery, Model INR21700
-  M50T}}.
-\newblock LG Chem, 2018.
-\newblock Rev. 0, 16 July 2018.
 
 \bibitem[Kirkaldy et~al.(2024{\natexlab{b}})Kirkaldy, Samieian, Offer,
   Marinescu, and Patel]{kirkaldy2024data}
