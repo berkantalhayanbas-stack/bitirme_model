@@ -25,7 +25,7 @@
 \setbeamercolor{footline}{fg=muted}
 \setbeamercolor{block title}{fg=ink,bg=lightc}
 \setbeamercolor{block body}{fg=ink,bg=lightc}
-\setbeamerfont{frametitle}{size=\Large}
+\setbeamerfont{frametitle}{size=\large}
 \setbeamerfont{footline}{size=\scriptsize}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize items}{\textcolor{acc}{\raisebox{0.15ex}{\scalebox{0.7}{$\blacksquare$}}}}
@@ -50,15 +50,7 @@
 }
 \setbeamersize{text margin left=0.6cm, text margin right=0.6cm}
 
-% bölüm geçiş sayfası
-\AtBeginSection[]{%
-  \begin{frame}[plain,noframenumbering]
-    \vfill
-    {\color{muted}\small Part \thesection\par}\vspace{0.2cm}
-    {\Huge\insertsectionhead\par}\vspace{0.3cm}
-    {\color{acc}\rule{3cm}{1.5pt}}
-    \vfill
-  \end{frame}}
+% bölüm geçiş sayfası yok: bölüm adı yalnız başlığın üstündeki küçük etikette
 
 % yardımcılar
 \newcommand{\st}[2]{\tikz[baseline=(b.base)]\node[fill=#1,text=white,rounded corners=1.5pt,inner sep=2pt,font=\scriptsize\bfseries](b){#2};}
