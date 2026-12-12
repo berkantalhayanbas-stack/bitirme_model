@@ -20,6 +20,10 @@ C.~R. Ananthraj and Arnab Ghosh.
   Technologies in Engineering (ICNTE)}, pages 1--6, 2021.
 \newblock \doi{10.1109/ICNTE51185.2021.9487762}.
 
+\bibitem[{International Organization for Standardization}(2018)]{iso26262}
+{International Organization for Standardization}.
+\newblock {ISO 26262:2018 Road vehicles -- Functional safety}, 2018.
+
 \bibitem[Li et~al.(2020)Li, Rentemeister, Badeda, Jöst, Schulte, and
   Sauer]{li2020}
 Weihan Li, Monika Rentemeister, Julia Badeda, Dominik Jöst, Dominik Schulte,
@@ -157,6 +161,16 @@ Farshid Naseri, Zahra Kazemi, Peter~Gorm Larsen, Mohammad~Mehdi Arefi, and Erik
 \newblock \emph{Batteries}, 9\penalty0 (7):\penalty0 382, 2023.
 \newblock \doi{10.3390/batteries9070382}.
 
+\bibitem[{SAE International}()]{sae_j1850}
+{SAE International}.
+\newblock {SAE J1850: Class B Data Communications Network Interface}.
+\newblock CRC-8 polynomial 0x1D used for the CAN frame checksum.
+
+\bibitem[{AUTOSAR}(2022)]{autosar_lsa}
+{AUTOSAR}.
+\newblock {Layered Software Architecture}.
+\newblock AUTOSAR Classic Platform, Release R22-11, 2022.
+
 \bibitem[Barreras et~al.(2016)Barreras, Fleischer, Christensen, Swierczynski,
   Schaltz, Andreasen, and Sauer]{barreras2016}
 Jorge~Varela Barreras, Christian Fleischer, Andreas~Elkjaer Christensen, Maciej
@@ -183,11 +197,6 @@ Hagen Haupt, Markus Plöger, and Jörg Bracker.
   2013.
 \newblock \doi{10.3182/20130904-4-jp-2042.00042}.
 
-\bibitem[{SAE International}()]{sae_j1850}
-{SAE International}.
-\newblock {SAE J1850: Class B Data Communications Network Interface}.
-\newblock CRC-8 polynomial 0x1D used for the CAN frame checksum.
-
 \bibitem[Plett(2004{\natexlab{b}})]{plett2004pow}
 G.L. Plett.
 \newblock {High-Performance Battery-Pack Power Estimation Using a Dynamic Cell
@@ -195,15 +204,6 @@ G.L. Plett.
 \newblock \emph{IEEE Transactions on Vehicular Technology}, 53\penalty0
   (5):\penalty0 1586--1593, 2004{\natexlab{b}}.
 \newblock \doi{10.1109/tvt.2004.832408}.
-
-\bibitem[{International Organization for Standardization}(2018)]{iso26262}
-{International Organization for Standardization}.
-\newblock {ISO 26262:2018 Road vehicles -- Functional safety}, 2018.
-
-\bibitem[{AUTOSAR}(2022)]{autosar_lsa}
-{AUTOSAR}.
-\newblock {Layered Software Architecture}.
-\newblock AUTOSAR Classic Platform, Release R22-11, 2022.
 
 \bibitem[LG (2018)]{lgm50t}
 \emph{{Product Specification: Rechargeable Lithium Ion Battery, Model INR21700

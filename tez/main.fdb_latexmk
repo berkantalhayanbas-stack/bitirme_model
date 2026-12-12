@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797071565.49346 "main.aux" "main.bbl" "main" 1797072057.2282 0
+["bibtex main"] 1797074432.13725 "main.aux" "main.bbl" "main" 1797074439.81549 0
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/bibtex/bst/natbib/unsrtnat.bst" 1284455456 24550 a41a6405f4de768c43e871d9fbce2bc8 ""
   "C:/bitirme/tez/references.bib" 1797063451.19483 15333 65be9d1cb463466d8a12850c0de3b8d5 ""
-  "main.aux" 1797072055.38625 27930 1edadfc0d96287bed3e722201d4349d8 "pdflatex"
+  "main.aux" 1797074437.91028 28256 9e3907970eaeb7329d8361945e92d802 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797072050.28409 "main.tex" "C:/bitirme/tez/main.pdf" "main" 1797072057.22992 0
+["pdflatex"] 1797074432.72719 "main.tex" "C:/bitirme/tez/main.pdf" "main" 1797074439.81727 0
   "../results/bench_photo.jpg" 1795371435.5123 1289004 b9ee12fe809c085c2084f5255bc4fc39 ""
   "../results/can_bus_load.png" 1797064756.65399 94986 c71abf429af46eb766b5345447aabefd ""
   "../results/can_frame_layout.png" 1797064756.36053 129776 d32ce925339ed1a58869419ace9468c7 ""
@@ -248,22 +248,22 @@
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/tex/latex/translations/translations.sty" 1644048522 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "C:/bitirme/tez/main.aux" 1797072055.38625 27930 1edadfc0d96287bed3e722201d4349d8 "pdflatex"
+  "C:/bitirme/tez/main.aux" 1797074437.91028 28256 9e3907970eaeb7329d8361945e92d802 "pdflatex"
   "chapters/00_abstract.tex" 1795876405.76721 3314 ee1a670f04664af2eeec55d9d5485f6e ""
-  "chapters/01_introduction.tex" 1796744624.60076 2752 64c4c8a76836d2c7d4aec4c8c8f07c30 ""
-  "chapters/02_background.tex" 1796744624.68688 3295 757752b0a54a0c5e579e993cec87425f ""
+  "chapters/01_introduction.tex" 1797074399.37513 6078 a08ededc49f6d8b2eaf25453b58d026f ""
+  "chapters/02_background.tex" 1797074415.51346 5747 0d6f0aea0bd83da0a75869f719c4d81f ""
   "chapters/03_methodology.tex" 1797071545.67591 19843 ba3069bf8839635a7bccbbda8c5f9e54 ""
   "chapters/04_hardware.tex" 1797064402.2444 9367 4c9910144d99a1931418fde6208c0aa7 ""
   "chapters/05_results.tex" 1797072049.22351 21379 b74c2dc551d565dabade9919f4cad374 ""
   "chapters/06_conclusion.tex" 1795876406.11446 1878 51a612469293135ade94fd87eff1dcc7 ""
   "chapters/07_appendix.tex" 1795959443.44437 10673 a5fd1f1f1786b615a83b08a01ee15806 ""
   "figures/vmodel.tex" 1797063608.81431 1827 46ea9fa42f5c3dfa2ae813ab324292cf ""
-  "main.aux" 1797072055.38625 27930 1edadfc0d96287bed3e722201d4349d8 "pdflatex"
-  "main.bbl" 1797071565.82378 11531 15ab245f9177490f60c456b7475319fd "bibtex main"
-  "main.lof" 1797072055.39162 3883 67b0a4885943c96e77e181355a22f22b "pdflatex"
-  "main.out" 1797072055.39162 5168 7c12e2497a143e08a8384ca53fdf9e46 "pdflatex"
+  "main.aux" 1797074437.91028 28256 9e3907970eaeb7329d8361945e92d802 "pdflatex"
+  "main.bbl" 1797074432.57223 11531 7b90d8c0f1798715c86386cca0e04841 "bibtex main"
+  "main.lof" 1797074437.92517 3883 05d410332b16de3975db928cd2c4160f "pdflatex"
+  "main.out" 1797074437.91449 5168 7c12e2497a143e08a8384ca53fdf9e46 "pdflatex"
   "main.tex" 1797063608.6576 2771 3440af03267362b87b2881b9714ab344 ""
-  "main.toc" 1797072055.39162 4000 229a57204c327e804c2017caae7ae485 "pdflatex"
+  "main.toc" 1797074437.92517 4157 91b44028da23e5a7adbccdf8a9f9a6a8 "pdflatex"
   (generated)
   "C:/bitirme/tez/main.aux"
   "C:/bitirme/tez/main.fls"

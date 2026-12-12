@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 13:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 14:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -955,37 +955,37 @@ chapters/00_abstract.tex [1
 
 ] (C:/bitirme/tez/main.toc
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-2.
+4.
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-2.
+4.
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-12.
+14.
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-12.
+14.
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 12.
+(Font)              <10.95> on input line 14.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 12.
+(Font)              <8> on input line 14.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 12.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 12.
+(Font)              <6> on input line 14.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 14.
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 12.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 14.
 
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -1014,198 +1014,198 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.17 \end{enumerate}
-                     [1
+l.13 
+      [1
 
 
-]) (C:/bitirme/tez/chapters/02_background.tex [2]
+]) (C:/bitirme/tez/chapters/02_background.tex [2] [3]
 Chapter 2.
-) (C:/bitirme/tez/chapters/03_methodology.tex [3
+[4
 
 {C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/
-Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] [4
-]
+Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]) (
+C:/bitirme/tez/chapters/03_methodology.tex [5]
 Chapter 3.
-<../results/system_block_diagram.pdf, id=361, 1008.88919pt x 661.99323pt>
+<../results/system_block_diagram.pdf, id=377, 1008.88919pt x 661.99323pt>
 File: ../results/system_block_diagram.pdf Graphic file (type pdf)
 <use ../results/system_block_diagram.pdf>
 Package pdftex.def Info: ../results/system_block_diagram.pdf  used on input lin
 e 5.
 (pdftex.def)             Requested size: 432.48051pt x 283.77274pt.
-[5
+[6
 
- <../results/system_block_diagram.pdf>] [6] [7{C:/Users/berka/AppData/Local/Pro
-grams/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [8] [9] (C:/bitirme/tez/figures
-/vmodel.tex
+ <../results/system_block_diagram.pdf>] [7] [8{C:/Users/berka/AppData/Local/Pro
+grams/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [9] [10] (C:/bitirme/tez/figure
+s/vmodel.tex
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
 3.
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)) [10]
-<../results/simulink_v2_top_level.pdf, id=637, 962.63638pt x 522.03032pt>
+)) [11]
+<../results/simulink_v2_top_level.pdf, id=650, 962.63638pt x 522.03032pt>
 File: ../results/simulink_v2_top_level.pdf Graphic file (type pdf)
 <use ../results/simulink_v2_top_level.pdf>
 Package pdftex.def Info: ../results/simulink_v2_top_level.pdf  used on input li
 ne 122.
 (pdftex.def)             Requested size: 702.78308pt x 381.11082pt.
-<../results/simulink_v2_battery_pack.pdf, id=638, 814.96468pt x 580.08719pt>
+<../results/simulink_v2_battery_pack.pdf, id=651, 814.96468pt x 580.08719pt>
 File: ../results/simulink_v2_battery_pack.pdf Graphic file (type pdf)
 <use ../results/simulink_v2_battery_pack.pdf>
 Package pdftex.def Info: ../results/simulink_v2_battery_pack.pdf  used on input
  line 127.
 (pdftex.def)             Requested size: 646.55914pt x 460.22887pt.
-) (C:/bitirme/tez/chapters/04_hardware.tex [11] [12 <../results/simulink_v2_top
-_level.pdf>] [13 <../results/simulink_v2_battery_pack.pdf>]
+) (C:/bitirme/tez/chapters/04_hardware.tex [12] [13 <../results/simulink_v2_top
+_level.pdf>] [14 <../results/simulink_v2_battery_pack.pdf>]
 Chapter 4.
-<../results/bench_photo.jpg, id=813, 2320.67pt x 1742.51pt>
+<../results/bench_photo.jpg, id=826, 2320.67pt x 1742.51pt>
 File: ../results/bench_photo.jpg Graphic file (type jpg)
 <use ../results/bench_photo.jpg>
 Package pdftex.def Info: ../results/bench_photo.jpg  used on input line 23.
 (pdftex.def)             Requested size: 386.96027pt x 290.53284pt.
-[14
+[15
 
-] [15 <../results/bench_photo.jpg>]
-<../results/can_frame_layout.png, id=830, 738.96075pt x 353.4003pt>
+] [16 <../results/bench_photo.jpg>]
+<../results/can_frame_layout.png, id=843, 738.96075pt x 353.4003pt>
 File: ../results/can_frame_layout.png Graphic file (type png)
 <use ../results/can_frame_layout.png>
 Package pdftex.def Info: ../results/can_frame_layout.png  used on input line 56
 .
 (pdftex.def)             Requested size: 432.48051pt x 206.83269pt.
-[16]
-<../results/can_la_frame_0x110.png, id=842, 736.4313pt x 291.60945pt>
+[17]
+<../results/can_la_frame_0x110.png, id=855, 736.4313pt x 291.60945pt>
 File: ../results/can_la_frame_0x110.png Graphic file (type png)
 <use ../results/can_la_frame_0x110.png>
 Package pdftex.def Info: ../results/can_la_frame_0x110.png  used on input line 
 62.
 (pdftex.def)             Requested size: 432.48051pt x 171.25604pt.
-<../results/can_bus_load.png, id=843, 563.706pt x 281.853pt>
+<../results/can_bus_load.png, id=856, 563.706pt x 281.853pt>
 File: ../results/can_bus_load.png Graphic file (type png)
 <use ../results/can_bus_load.png>
 Package pdftex.def Info: ../results/can_bus_load.png  used on input line 64.
 (pdftex.def)             Requested size: 364.19667pt x 182.10129pt.
-) (C:/bitirme/tez/chapters/05_results.tex [17 <../results/can_frame_layout.png>
- <../results/can_la_frame_0x110.png>] [18 <../results/can_bus_load.png>]
+) (C:/bitirme/tez/chapters/05_results.tex [18 <../results/can_frame_layout.png>
+ <../results/can_la_frame_0x110.png>] [19 <../results/can_bus_load.png>]
 Chapter 5.
-<../results/ocv_dogrulama.png, id=860, 717.69669pt x 464.7517pt>
+<../results/ocv_dogrulama.png, id=873, 717.69669pt x 464.7517pt>
 File: ../results/ocv_dogrulama.png Graphic file (type png)
 <use ../results/ocv_dogrulama.png>
 Package pdftex.def Info: ../results/ocv_dogrulama.png  used on input line 6.
 (pdftex.def)             Requested size: 386.96027pt x 250.57922pt.
-[19
+[20
 
  <../results/ocv_dogrulama.png>]
-<../results/real_pack_cell_voltages.pdf, id=870, 515.36479pt x 211.84145pt>
+<../results/real_pack_cell_voltages.pdf, id=883, 515.36479pt x 211.84145pt>
 File: ../results/real_pack_cell_voltages.pdf Graphic file (type pdf)
 <use ../results/real_pack_cell_voltages.pdf>
 Package pdftex.def Info: ../results/real_pack_cell_voltages.pdf  used on input 
 line 23.
 (pdftex.def)             Requested size: 409.71692pt x 168.4196pt.
-<../results/real_pack_age_estimate.pdf, id=873, 688.61263pt x 255.20343pt>
+<../results/real_pack_age_estimate.pdf, id=886, 688.61263pt x 255.20343pt>
 File: ../results/real_pack_age_estimate.pdf Graphic file (type pdf)
 <use ../results/real_pack_age_estimate.pdf>
 Package pdftex.def Info: ../results/real_pack_age_estimate.pdf  used on input l
 ine 29.
 (pdftex.def)             Requested size: 432.48051pt x 160.28056pt.
-<../results/estimator_comparison_normal.png, id=875, 717.6411pt x 536.9661pt>
+<../results/estimator_comparison_normal.png, id=888, 717.6411pt x 536.9661pt>
 File: ../results/estimator_comparison_normal.png Graphic file (type png)
 <use ../results/estimator_comparison_normal.png>
 Package pdftex.def Info: ../results/estimator_comparison_normal.png  used on in
 put line 45.
 (pdftex.def)             Requested size: 386.96027pt x 289.5395pt.
-[20 <../results/real_pack_cell_voltages.pdf>] [21 <../results/real_pack_age_est
+[21 <../results/real_pack_cell_voltages.pdf>] [22 <../results/real_pack_age_est
 imate.pdf> <../results/estimator_comparison_normal.png>]
-<../results/soh_learning.pdf, id=1012, 406.29189pt x 321.80627pt>
+<../results/soh_learning.pdf, id=1025, 406.29189pt x 321.80627pt>
 File: ../results/soh_learning.pdf Graphic file (type pdf)
 <use ../results/soh_learning.pdf>
 Package pdftex.def Info: ../results/soh_learning.pdf  used on input line 52.
 (pdftex.def)             Requested size: 409.71692pt x 324.52582pt.
-[22 <../results/soh_learning.pdf>]
-<../results/soh_bench.pdf, id=1084, 514.96553pt x 211.84145pt>
+[23 <../results/soh_learning.pdf>]
+<../results/soh_bench.pdf, id=1097, 514.96553pt x 211.84145pt>
 File: ../results/soh_bench.pdf Graphic file (type pdf)
 <use ../results/soh_bench.pdf>
 Package pdftex.def Info: ../results/soh_bench.pdf  used on input line 70.
 (pdftex.def)             Requested size: 386.96027pt x 159.191pt.
-<../results/stress_index_drive.png, id=1086, 821.34856pt x 521.0667pt>
+<../results/stress_index_drive.png, id=1099, 821.34856pt x 521.0667pt>
 File: ../results/stress_index_drive.png Graphic file (type png)
 <use ../results/stress_index_drive.png>
 Package pdftex.def Info: ../results/stress_index_drive.png  used on input line 
 75.
 (pdftex.def)             Requested size: 432.48051pt x 274.36714pt.
-[23 <../results/soh_bench.pdf>] [24 <../results/stress_index_drive.png>] [25]
-<../results/mc_overview.png, id=1172, 892.17316pt x 280.76895pt>
+[24 <../results/soh_bench.pdf>] [25 <../results/stress_index_drive.png>] [26]
+<../results/mc_overview.png, id=1185, 892.17316pt x 280.76895pt>
 File: ../results/mc_overview.png Graphic file (type png)
 <use ../results/mc_overview.png>
 Package pdftex.def Info: ../results/mc_overview.png  used on input line 132.
 (pdftex.def)             Requested size: 409.71692pt x 128.93678pt.
-<../results/scenario_modes.pdf, id=1176, 519.8381pt x 379.77936pt>
+<../results/scenario_modes.pdf, id=1189, 519.8381pt x 379.77936pt>
 File: ../results/scenario_modes.pdf Graphic file (type pdf)
 <use ../results/scenario_modes.pdf>
 Package pdftex.def Info: ../results/scenario_modes.pdf  used on input line 150.
 
 (pdftex.def)             Requested size: 432.48051pt x 315.97012pt.
-<../results/scenario_overheating.pdf, id=1177, 519.8381pt x 380.09303pt>
+<../results/scenario_overheating.pdf, id=1190, 519.8381pt x 380.09303pt>
 File: ../results/scenario_overheating.pdf Graphic file (type pdf)
 <use ../results/scenario_overheating.pdf>
 Package pdftex.def Info: ../results/scenario_overheating.pdf  used on input lin
 e 151.
 (pdftex.def)             Requested size: 432.48051pt x 316.2311pt.
-[26 <../results/mc_overview.png>] [27 <../results/scenario_modes.pdf> <../resul
+[27 <../results/mc_overview.png>] [28 <../results/scenario_modes.pdf> <../resul
 ts/scenario_overheating.pdf>]
-<../results/link_quality_20261121.pdf, id=1314, 599.10703pt x 213.62761pt>
+<../results/link_quality_20261121.pdf, id=1327, 599.10703pt x 213.62761pt>
 File: ../results/link_quality_20261121.pdf Graphic file (type pdf)
 <use ../results/link_quality_20261121.pdf>
 Package pdftex.def Info: ../results/link_quality_20261121.pdf  used on input li
 ne 158.
 (pdftex.def)             Requested size: 386.96027pt x 137.9827pt.
-<../results/dashboard_overview.png, id=1316, 2810.5pt x 1722.435pt>
+<../results/dashboard_overview.png, id=1329, 2810.5pt x 1722.435pt>
 File: ../results/dashboard_overview.png Graphic file (type png)
 <use ../results/dashboard_overview.png>
 Package pdftex.def Info: ../results/dashboard_overview.png  used on input line 
 163.
 (pdftex.def)             Requested size: 432.48051pt x 265.02979pt.
-<../results/dashboard_technical.png, id=1318, 2810.5pt x 1806.75pt>
+<../results/dashboard_technical.png, id=1331, 2810.5pt x 1806.75pt>
 File: ../results/dashboard_technical.png Graphic file (type png)
 <use ../results/dashboard_technical.png>
 Package pdftex.def Info: ../results/dashboard_technical.png  used on input line
  167.
 (pdftex.def)             Requested size: 364.19667pt x 234.11382pt.
-[28 <../results/link_quality_20261121.pdf>] [29 <../results/dashboard_overview.
+[29 <../results/link_quality_20261121.pdf>] [30 <../results/dashboard_overview.
 png (PNG copy)> <../results/dashboard_technical.png (PNG copy)>]
-<../results/dashboard_battery.png, id=1390, 2810.5pt x 1806.75pt>
+<../results/dashboard_battery.png, id=1404, 2810.5pt x 1806.75pt>
 File: ../results/dashboard_battery.png Graphic file (type png)
 <use ../results/dashboard_battery.png>
 Package pdftex.def Info: ../results/dashboard_battery.png  used on input line 1
 71.
 (pdftex.def)             Requested size: 432.48051pt x 278.00327pt.
-<../results/dashboard_decisions.png, id=1391, 2810.5pt x 1806.75pt>
+<../results/dashboard_decisions.png, id=1405, 2810.5pt x 1806.75pt>
 File: ../results/dashboard_decisions.png Graphic file (type png)
 <use ../results/dashboard_decisions.png>
 Package pdftex.def Info: ../results/dashboard_decisions.png  used on input line
  172.
 (pdftex.def)             Requested size: 432.48051pt x 278.00327pt.
-[30 <../results/dashboard_battery.png (PNG copy)>] [31 <../results/dashboard_de
-cisions.png (PNG copy)>]) (C:/bitirme/tez/chapters/06_conclusion.tex [32]
+[31 <../results/dashboard_battery.png (PNG copy)>] [32 <../results/dashboard_de
+cisions.png (PNG copy)>]) (C:/bitirme/tez/chapters/06_conclusion.tex [33]
 Chapter 6.
-) (C:/bitirme/tez/main.bbl [33
+) (C:/bitirme/tez/main.bbl [34
 
-] [34
+] [35
 
-] [35]) (C:/bitirme/tez/chapters/07_appendix.tex [36]
+] [36]) (C:/bitirme/tez/chapters/07_appendix.tex [37]
 Appendix A.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 24.
-[37
+[38
 
-] [38]
+] [39]
 Appendix B.
 
 Overfull \hbox (4.11789pt too wide) in paragraph at lines 63--63
 []|\T1/lmr/m/n/9 specification|  
  []
 
-) [39
+) [40
 
-] [40] (C:/bitirme/tez/main.aux)
+] [41] (C:/bitirme/tez/main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -1214,9 +1214,9 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 7C12E2497A143E08A8384CA53FDF9E46;5168.
  ) 
 Here is how much of TeX's memory you used:
- 31970 strings out of 467310
- 663434 string characters out of 5402813
- 1037485 words of memory out of 5000000
+ 31976 strings out of 467310
+ 663491 string characters out of 5402813
+ 1036485 words of memory out of 5000000
  60721 multiletter control sequences out of 15000+600000
  716106 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1243,9 +1243,9 @@ a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/berka
 AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/berka/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/berka/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on C:/bitirme\tez\main.pdf (47 pages, 11370790 bytes).
+Output written on C:/bitirme\tez\main.pdf (48 pages, 11377739 bytes).
 PDF statistics:
- 1636 PDF objects out of 1728 (max. 8388607)
- 187 named destinations out of 1000 (max. 500000)
+ 1650 PDF objects out of 1728 (max. 8388607)
+ 193 named destinations out of 1000 (max. 500000)
  395 words of extra memory for PDF output out of 10000 (max. 10000000)
 
