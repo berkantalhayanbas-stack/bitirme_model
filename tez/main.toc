@@ -36,21 +36,21 @@
 \contentsline {paragraph}{Physical layer.}{16}{section*.32}%
 \contentsline {paragraph}{Messages.}{16}{section*.33}%
 \contentsline {paragraph}{Signal packing.}{16}{section*.35}%
-\contentsline {paragraph}{End-to-end protection and timeouts.}{16}{section*.37}%
-\contentsline {paragraph}{Measurement on the wire.}{17}{section*.38}%
-\contentsline {section}{\numberline {4.5}Lessons from the bench}{18}{section.4.5}%
+\contentsline {paragraph}{End-to-end protection and timeouts.}{17}{section*.37}%
+\contentsline {paragraph}{Measurement on the bus.}{17}{section*.38}%
+\contentsline {section}{\numberline {4.5}Problems found on the bench}{17}{section.4.5}%
 \contentsline {chapter}{\numberline {5}Results and discussion}{19}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Model accuracy}{19}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Real pack compared with the twin}{19}{section.5.2}%
-\contentsline {section}{\numberline {5.3}SOC estimation accuracy}{20}{section.5.3}%
-\contentsline {section}{\numberline {5.4}State-of-health learning}{22}{section.5.4}%
+\contentsline {section}{\numberline {5.3}SOC estimation accuracy}{21}{section.5.3}%
+\contentsline {section}{\numberline {5.4}State-of-health learning}{21}{section.5.4}%
 \contentsline {section}{\numberline {5.5}Stress index in closed loop}{23}{section.5.5}%
 \contentsline {section}{\numberline {5.6}Verification results}{24}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Fault detection and safety}{24}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Cloud synchronisation}{28}{section.5.8}%
+\contentsline {section}{\numberline {5.7}Fault detection and safety}{26}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Cloud connection}{28}{section.5.8}%
 \contentsline {section}{\numberline {5.9}Dashboard}{28}{section.5.9}%
 \contentsline {section}{\numberline {5.10}Comparison with the base paper}{30}{section.5.10}%
-\contentsline {section}{\numberline {5.11}Limitations}{31}{section.5.11}%
+\contentsline {section}{\numberline {5.11}Limitations}{30}{section.5.11}%
 \contentsline {chapter}{\numberline {6}Conclusion}{33}{chapter.6}%
 \contentsline {paragraph}{Lessons.}{33}{section*.64}%
 \contentsline {paragraph}{Future work.}{33}{section*.65}%

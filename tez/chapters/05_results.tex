@@ -1,12 +1,12 @@
 \chapter{Results and discussion}\label{ch:results}
 
 \section{Model accuracy}\label{sec:modelacc}
-The twin is only as good as its cell model. The OCV curve was rebuilt from the GITT tests of the M50T data set and validated on cells that were not used to build it: the voltage error fell from 64.7\,mV with a literature curve for the sister cell \citep{chen2020} to 17.0\,mV (\cref{fig:ocv}). The temperature dependence of the resistances and the resistance growth with ageing (\cref{eq:agedR}; 40 cells, giving $R/R_\mathrm{new} = 1.26$ at the end-of-life SOH of 80\,\%) were also fitted to the measurements.
+The twin is useful only if its cell model is accurate. The OCV curve was rebuilt from the GITT tests of the M50T data set. It was then tested on cells that were not used to build it. The voltage error was 64.7\,mV with a literature curve of a similar cell \citep{chen2020} and 17.0\,mV with the new curve (\cref{fig:ocv}). The temperature dependence of the resistances and the resistance increase with ageing were also fitted to the measurements. \Cref{eq:agedR}, fitted to 40 cells, gives $R/R_\mathrm{new} = 1.26$ at the end-of-life SOH of 80\,\%.
 
 \fig{ocv_dogrulama}{0.85}{OCV validation on cells not used for fitting.}{fig:ocv}
 
 \section{Real pack compared with the twin}\label{sec:realpack}
-To check that the twin describes a realistic pack, a real 19S12P vehicle pack (72\,V, 3\,kW, LG M50-family cells) was measured at rest with a handheld multimeter. Configuration, capacity and current limits match the twin (\cref{tab:realpack}). The pack rested at 71.9\,V; 17 groups read 3.77\,V, one 3.76\,V and one 3.78\,V, i.e.\ a SOC of 55--57\,\% on the M50T OCV curve and a spread of 20\,mV, against the 24\,mV the twin assumes at start (\cref{fig:realpack}). The real pack is therefore balanced to the same degree as the twin.
+To check that the twin describes a realistic pack, a real 19S12P vehicle pack (72\,V, 3\,kW, LG M50-family cells) was measured at rest with a multimeter. Its configuration, capacity and current limits are the same as in the twin (\cref{tab:realpack}). The pack voltage was 71.9\,V. Seventeen groups read 3.77\,V, one 3.76\,V and one 3.78\,V. This means a SOC of 55--57\,\% on the M50T OCV curve and a spread of 20\,mV (\cref{fig:realpack}). The twin starts with a spread of 24\,mV, so the real pack is balanced about as well as the twin.
 
 \begin{table}[htbp]\centering\small
 \caption{Real pack and twin.}\label{tab:realpack}
@@ -22,14 +22,14 @@ Group voltage spread & 24\,mV (initial) & 20\,mV (3.76--3.78\,V) \\\bottomrule
 
 \fig{real_pack_cell_voltages}{0.9}{Measured group voltages of the real pack.}{fig:realpack}
 
-The measurement also shows the limit of manual checks. The meter resolves 10\,mV, the same as the balancing threshold of the BMS. A Monte Carlo of the rounding shows that if the true voltages lie within $\pm$5\,mV, typically ten groups would appear to exceed the threshold. A multimeter therefore cannot decide whether a pack needs balancing; this is the job of a cell-monitoring chip with millivolt accuracy.
+The measurement also shows the limit of manual checks. The multimeter has a resolution of 10\,mV, which is the same as the balancing threshold of the BMS. A Monte Carlo simulation of the rounding shows that if the true voltages are within $\pm$5\,mV, about ten groups would seem to be above the threshold. A multimeter therefore cannot decide whether a pack needs balancing. This needs a cell-monitoring chip with millivolt accuracy.
 
-The age and mileage of the pack are unknown, so its health was estimated with the BMS ageing model (\cref{sec:stress}) for plausible use (\cref{fig:realage}). After four years the expected SOH is 85--87\,\% if the pack is charged every night and 89--91\,\% if it is stored at the measured 56\,\% SOC; the yearly mileage changes this by only about 1.5 points, because calendar ageing dominates. The central estimate of about 88\,\% (resistance factor 1.16) is used for the twin in the bench demonstrations. The calendar term is taken from the literature and is not calibrated on the M50T, so it is the largest uncertainty of this estimate; the capacity learning of the BMS would measure the true value if the pack were connected.
+The age and mileage of the pack are unknown. Its health was therefore estimated with the ageing model of the BMS (\cref{sec:stress}) for typical use (\cref{fig:realage}). After four years, the expected SOH is 85--87\,\% if the pack is charged every night and 89--91\,\% if it is stored at the measured 56\,\% SOC. The yearly mileage changes this by only about 1.5 points, because calendar ageing is the main effect. The middle value of about 88\,\% (resistance factor 1.16) was used for the twin in the bench tests. The calendar term is taken from the literature and is not calibrated for the M50T, so it is the largest uncertainty of this estimate. If the pack were connected, the capacity learning of the BMS would measure the true value.
 
 \fig{real_pack_age_estimate}{0.95}{Expected SOH of the real pack for different use: (a) over age, (b) cycle and calendar contributions.}{fig:realage}
 
 \section{SOC estimation accuracy}
-\Cref{tab:soc} compares SOC estimators on the same reference drive. The EKF with temperature-dependent resistance and offset state has the lowest error.
+\Cref{tab:soc} compares the SOC estimators on the same reference drive. The EKF with temperature-dependent resistance and an offset state has the lowest error.
 
 \begin{table}[htbp]\centering\small
 \caption{SOC estimation error on the reference drive (after 60\,s).}\label{tab:soc}
@@ -38,16 +38,16 @@ Method & RMSE (\%) & Max.\ error (\%) \\\midrule
 OCV lookup & 17.0 & 36.2 \\
 Coulomb counting & 0.86 & 1.14 \\
 EKF, fixed resistance & 0.72 & 1.09 \\
-\textbf{EKF, $R(T)$ + offset (proposed)} & \textbf{0.28} & \textbf{0.52} \\\bottomrule
+\textbf{EKF, $R(T)$ + offset (this work)} & \textbf{0.28} & \textbf{0.52} \\\bottomrule
 \end{tabular}
 \end{table}
 
 \fig{estimator_comparison_normal}{0.85}{SOC error of the estimators.}{fig:soc}
 
-The start-up offset check detects a current-sensor offset of 4\,A or more within 0.9\,s; without it the filter needed more than 1000\,s or did not detect it at all. In a sensitivity study that changed each model parameter of the twin while the BMS kept its nominal values, all 25 cases met their acceptance limits.
+The start-up check finds a current-sensor offset of 4\,A or more within 0.9\,s. Without it, the filter needed more than 1000\,s or did not find the offset at all. In a sensitivity study, each model parameter of the twin was changed while the BMS kept its nominal values. All 25 cases met their acceptance limits.
 
 \section{State-of-health learning}
-Capacity ageing takes years, so the learning was tested in a 100-day software-in-the-loop run: the true SOH of the twin falls from 100 to 80\,\%, every day consists of a drive, a rest and a charge, and the BMS is restarted every day from its stored record (\cref{fig:sohlearn}). The ageing in this test is about 20 times faster than in a real vehicle, which makes the learning lag look larger than it would be.
+Capacity ageing takes years, so the learning was tested in a 100-day software-in-the-loop simulation. The true SOH of the twin falls from 100 to 80\,\%. Every day has a drive, a rest and a charge, and the BMS is restarted every day from its stored record (\cref{fig:sohlearn}). The ageing in this test is about 20 times faster than in a real vehicle, so the delay of the learning looks larger than it would be.
 
 \fig{soh_learning}{0.9}{Capacity SOH learning over 100 simulated days with a daily restart.}{fig:sohlearn}
 
@@ -63,23 +63,23 @@ Max.\ SOC error at SOH 80\,\%, nominal capacity & 3.08\,\% \\\bottomrule
 \end{tabular}
 \end{table}
 
-Single measurements are almost unbiased, and the learned value stays within 1.15 points of the truth (\cref{tab:soh}). Feeding the learned capacity back to the EKF lowers the SOC error on the aged pack from 3.08 to 0.89\,\%. The C code and an independent Python reference gave identical results in all 321\,366 steps. On the board, the record survived power cycles and reflashing, and a new-pack command cleared it.
+Single measurements have almost no bias, and the learned value stays within 1.15 points of the true value (\cref{tab:soh}). When the learned capacity is given to the EKF, the SOC error on the aged pack falls from 3.08 to 0.89\,\%. The C code and a separate Python version gave the same results in all 321\,366 steps. On the board, the record was kept after power cycles and new firmware, and the new-pack command cleared it.
 
-The resistance-based health was measured on the bench with the twin aged to SOH 100, 90, 80 and 70\,\%. The EKF estimated $k_R$ within +0.5 to +5.3\,\% of the truth about two minutes after start, giving SOH values 0.4 to 5.6 points too low (\cref{fig:sohbench}). The bias is conservative and has a clear cause: the twin ages all three resistances, but the EKF scales only the series resistance and absorbs the growth of the RC branches into it.
+The resistance-based health was measured on the bench with the twin aged to SOH 100, 90, 80 and 70\,\%. About two minutes after start, the EKF estimated $k_R$ within +0.5 to +5.3\,\% of the true value. This gives SOH values that are 0.4 to 5.6 points too low (\cref{fig:sohbench}). The error is on the safe side and has a clear cause. The twin ages all three resistances, but the EKF scales only the series resistance, so the increase of the RC resistances is added to it.
 
 \fig{soh_bench}{0.85}{Resistance factor $k_R$ estimated on the bench for four twin ages.}{fig:sohbench}
 
 \section{Stress index in closed loop}
-\Cref{fig:stress} shows the stress index in two closed-loop runs. In the first (a), an aged pack drives on a hot day with a degraded cooling system. The health term dominates 92\,\% of the time and the total stress reaches 0.97, but the power-limiting part $\Psi_P$ stays below 0.60: the driver sees a clearly stressed battery, while the current is cut only by the thermal share. Without the separation of display and power terms, the poor health alone would have nearly stopped the vehicle. In the second run (b), an external heat source warms the pack. The rise-rate term reacts first (6.9\,s after the start of heating), the temperature term after 30\,s, the anomaly detector sets LIMP-HOME after 10.4\,s and SAFE-STOP follows after 61.7\,s.
+\Cref{fig:stress} shows the stress index in two closed-loop runs. In the first run (a), an aged pack drives on a hot day with a degraded cooling system. The health term is the largest term 92\,\% of the time, and the total stress reaches 0.97. The power part $\Psi_P$, however, stays below 0.60. The driver sees a clearly stressed battery, but the current is reduced only by the thermal part. If health also reduced the power, the vehicle would almost stop. In the second run (b), an external heat source warms the pack. The rise-rate term reacts first, 6.9\,s after the heating starts. The anomaly detector sets LIMP-HOME after 10.4\,s, the temperature term reacts after 30\,s, and SAFE-STOP follows after 61.7\,s.
 
 \fig{stress_index_drive}{0.95}{Stress index in closed loop: (a) aged pack, hot day, cooling fault; (b) external heat source.}{fig:stress}
 
-The ageing data gave one unexpected result. Cold charging is usually limited because of lithium plating, so the model was expected to give the highest ageing rate in the cold. In the Kirkaldy data, however, shallow cycles at 10\,°C age the cell \emph{less} per cycle than full cycles at 25\,°C (stress factor 0.94--2.7 against 2.76); only full-depth cold cycles are worse (7.2). A full 0.3C charge at 15\,°C gives an ageing rate of 0.48 of the reference, against 0.39 at 26\,°C, so $\Psi_A$ adds little to the datasheet limit, which already caps cold charging at 0.3C. The data do not vary the charging rate, so plating at fast charging is not represented.
+The ageing data gave one unexpected result. Charging in the cold is usually limited because of lithium plating, so the highest ageing rate was expected in the cold. In the Kirkaldy data, however, shallow cycles at 10\,°C age the cell \emph{less} per cycle than full cycles at 25\,°C (stress factor 0.94--2.7 compared with 2.76). Only full-depth cycles in the cold are worse (7.2). A full 0.3C charge at 15\,°C gives an ageing rate of 0.48 of the reference, compared with 0.39 at 26\,°C. $\Psi_A$ therefore adds little to the datasheet, which already limits cold charging to 0.3C. The data do not include different charging rates, so plating at fast charging is not covered.
 
-Changing the aggregation from the earlier ``maximum plus a share of the rest'' to the probabilistic OR left every closed-loop scenario in the same states; the peak core temperature of the hot-day scenario fell from 48.3 to 47.3\,°C because several mild conditions now add up.
+An earlier version combined the conditions as ``maximum plus a share of the rest''. Changing to the probabilistic OR did not change the states in any closed-loop scenario. The peak core temperature of the hot-day scenario fell from 48.3 to 47.3\,°C, because several small conditions now add up.
 
 \section{Verification results}\label{sec:verif}
-\Cref{tab:verif} lists the result of every verification level of \cref{sec:mbd}. At each level the implementation under test matched its reference: the Simulink model the Python twin, the C code the Python decision logic, and the firmware on the microcontroller the same C code on the PC. The BMS step takes at most 116\,µs on the STM32G431, about 0.1\,\% of the 100\,ms period, so the timing requirement is met with a wide margin.
+\Cref{tab:verif} lists the result of every verification level of \cref{sec:mbd}. At each level, the tested version matched its reference: the Simulink model matched the Python twin, the C code matched the Python decision logic, and the firmware on the microcontroller matched the same C code on the PC. One BMS step takes at most 116\,µs on the STM32G431, about 0.1\,\% of the 100\,ms period, so the timing requirement is met with a large margin.
 
 \begin{table}[htbp]\centering\small
 \caption{Verification results by level.}\label{tab:verif}
@@ -98,10 +98,10 @@ HIL & bench fault buttons & every scenario reached the expected state (\cref{tab
 \end{tabularx}
 \end{table}
 
-\Cref{tab:cov} shows the code coverage of the platform-independent C code reached by all SIL harnesses together. The estimators and the decision logic in \texttt{bms\_algo.c} are covered almost completely; the remaining branches are rare protection paths, such as the rejection of an implausible voltage measurement by the EKF or a frozen sensor value. The CAN module is covered less because the SIL harnesses decode only the messages the BMS receives; the decoders of the messages the BMS sends are used by the twin and the PC tools, and the CAN-frame monitor is tested in the MATLAB model instead.
+\Cref{tab:cov} shows the code coverage of the hardware-independent C code, measured over all SIL tests together. The estimators and the decision logic in \texttt{bms\_algo.c} are covered almost completely. The remaining branches are rare protection paths, for example the rejection of an impossible voltage value by the EKF or a frozen sensor value. The CAN module has lower coverage, because the SIL tests decode only the messages that the BMS receives. The decoders of the messages that the BMS sends are used by the twin and the PC tools, and the CAN frame monitor is tested in the MATLAB model.
 
 \begin{table}[htbp]\centering\small
-\caption{SIL code coverage of the platform-independent C code (gcov).}\label{tab:cov}
+\caption{SIL code coverage of the hardware-independent C code (gcov).}\label{tab:cov}
 \begin{tabular}{@{}lrrr@{}}\toprule
 File & Statements & Branches & Functions \\\midrule
 \texttt{bms\_algo.c} (estimators, decision) & 97.1\,\% & 90.0\,\% & 33 / 34 \\
@@ -111,10 +111,10 @@ File & Statements & Branches & Functions \\\midrule
 \end{tabular}
 \end{table}
 
-Measuring the coverage also found a gap in the tests themselves: none of the 34\,830 decision vectors contained a cell voltage above 3.75\,V, so the over-voltage safe stop had never been exercised in Python, MATLAB or C. It is now covered by the requirement tests of \cref{tab:verif}. Modified condition/decision coverage (MC/DC), which ISO~26262 recommends for the highest integrity levels, could not be measured with the available compiler.
+The coverage measurement also found a gap in the tests. None of the 34\,830 decision vectors had a cell voltage above 3.75\,V, so the over-voltage stop had never been tested in Python, MATLAB or C. It is now covered by the requirement tests in \cref{tab:verif}. Modified condition/decision coverage (MC/DC), which ISO~26262 recommends for the highest safety levels, could not be measured with the available compiler.
 
 \section{Fault detection and safety}
-The twin and the BMS were compiled together and run on the STM32 in 1000 randomised runs of 600\,s each, with random temperature, SOC, driving, cell spread and one fault per run. Every run passed its verdict, and a PC build of the same code gave the same verdict, fault and state in all 1000 runs (\cref{tab:mc}). The runs execute about 600 times faster than real time.
+The twin and the BMS were compiled together and run on the STM32 in 1000 random runs of 600\,s each. Each run had a random temperature, SOC, drive, cell spread and one fault. Every run passed, and a PC version of the same code gave the same verdict, fault and state in all 1000 runs (\cref{tab:mc}). The runs are about 600 times faster than real time.
 
 \begin{table}[htbp]\centering\small
 \caption{On-target Monte Carlo test, 1000 runs.}\label{tab:mc}
@@ -131,7 +131,7 @@ Aged pack (SOH 70--84\,\%) & 119 & resistance growth recognised, health term rai
 
 \fig{mc_overview}{0.9}{Monte Carlo results per fault type.}{fig:mc}
 
-The same faults were then injected on the bench with the push buttons of the twin, while the BMS ran its normal firmware and saw only CAN frames (\cref{tab:bench}, \cref{fig:scenmodes,fig:scenheat}). Each button injects a cause, not a state: the BMS has to find the state itself.
+The same faults were then injected on the bench with the push buttons of the twin (\cref{tab:bench}, \cref{fig:scenmodes,fig:scenheat}). The BMS ran its normal firmware and saw only CAN frames. Each button injects a cause, not a state, so the BMS has to find the state itself.
 
 \begin{table}[htbp]\centering\small
 \caption{Bench scenarios with the hardware twin.}\label{tab:bench}
@@ -150,29 +150,35 @@ Service & faults cleared, pack preconditioned & BMS restarted, NORMAL \\\bottomr
 \fig{scenario_modes}{0.95}{Bench test of the graded states: each button injects a cause and the BMS chooses the state.}{fig:scenmodes}
 \fig{scenario_overheating}{0.95}{Bench overheating scenario: anomaly LIMP-HOME, then SAFE-STOP at 60\,°C.}{fig:scenheat}
 
-The hardware tests found three design flaws that simulation had missed: a cooling alarm that switched on and off repeatedly, a false cooling alarm after restarting the BMS on a warm pack, and a core-temperature estimate that lagged far behind the truth under external heat. All three were fixed (a remaining case of the cooling alarm under severe conditions is listed in \cref{sec:limits}); with the fix, the safe stop now comes at a true core temperature of 60\,°C instead of 66\,°C. A cold room also showed why electric vehicles precondition their battery: at 16\,°C the pack started cold and the BMS correctly stayed in DERATE until the service mode warmed it. \Cref{app:safety} collects all hazards, their detection mechanisms and the measured reactions in one table.
+The hardware tests found three design errors that the simulations had missed:
+\begin{itemize}
+  \item a cooling alarm that switched on and off repeatedly,
+  \item a false cooling alarm after restarting the BMS on a warm pack, and
+  \item a core-temperature estimate that was much lower than the true value under external heat.
+\end{itemize}
+All three were fixed. A remaining case of the cooling alarm under severe conditions is listed in \cref{sec:limits}. After the fix, the safe stop comes at a true core temperature of 60\,°C instead of 66\,°C. A cold room also showed why electric vehicles warm up their battery before driving. At 16\,°C, the pack started cold, and the BMS correctly stayed in DERATE until the service mode warmed it. \Cref{app:safety} lists all hazards, their detection and the measured reactions in one table.
 
-\section{Cloud synchronisation}
-Over 30 minutes the gateway delivered all 18\,046 telemetry rows to the server without loss. The median upload round-trip time was 102\,ms (95th percentile 134\,ms); the end-to-end delay of about 1\,s is mostly the batching interval (\cref{fig:link}).
+\section{Cloud connection}
+In a 30-minute test, the gateway delivered all 18\,046 telemetry rows to the server without loss. The median round-trip time of an upload was 102\,ms, and the 95th percentile was 134\,ms. The total delay of about 1\,s comes mainly from collecting the data for 1\,s before sending (\cref{fig:link}).
 
 \fig{link_quality_20261121}{0.85}{Cloud link over 30 minutes.}{fig:link}
 
 \section{Dashboard}
-The figures of this section show the dashboard replaying telemetry recorded on the bench, with the real BMS and the twin connected over CAN. The overview (\cref{fig:dash}) is laid out like the instrument cluster of an electric vehicle and shows only what a driver needs: the speed, the vehicle on the road, and two wings for the power, the right one for driving and the left one for regenerative braking; segments above the current the BMS allows at that moment are shown as unavailable. Below them are the state of charge, the estimated range and the battery temperature, and indicators for the contactor and the headlights. In the moment shown the vehicle drives on the motorway at 72\,km/h in NORMAL, and the full power is available.
+The figures in this section show the dashboard replaying data recorded on the bench, with the real BMS and the twin connected over CAN. The overview (\cref{fig:dash}) looks like the instrument cluster of an electric vehicle and shows only what a driver needs. In the centre are the speed and the vehicle on the road. The two side bars show the power: the right one for driving and the left one for regenerative braking. Segments above the current that the BMS allows are shown as unavailable. Below are the SOC, the estimated range, the battery temperature and indicators for the contactor and the headlights. In the moment shown, the vehicle drives on the motorway at 73\,km/h in NORMAL, and the full power is available.
 
 \fig{dashboard_overview}{0.95}{Dashboard overview during a motorway drive on the bench.}{fig:dash}
 
-The technical view is meant for service and development. It opens with a three-dimensional model of the vehicle (\cref{fig:dashtech}) in which the components the BMS deals with sit where they would sit in a car: the pack with its 19 series groups, the current and temperature sensors, the CAN link, the controller, the motor drive and the contactor. Selecting a component opens the matching layer; five tabs group the layers (summary, battery, decisions, network and tests).
+The technical view is meant for service and development. It starts with a 3D model of the vehicle (\cref{fig:dashtech}). The parts that the BMS works with are placed where they would be in a car: the pack with its 19 series groups, the current and temperature sensors, the CAN link, the controller, the motor drive and the contactor. Selecting a part opens its details, and five tabs group them (summary, battery, decisions, network and tests).
 
-\fig{dashboard_technical}{0.8}{Technical view: three-dimensional model of the vehicle with the components of the BMS.}{fig:dashtech}
+\fig{dashboard_technical}{0.8}{Technical view: 3D model of the vehicle with the parts of the BMS.}{fig:dashtech}
 
-The battery tab (\cref{fig:dashbat}) collects the state of the pack in the same drive: SOC, pack voltage and current, the range of the group voltages and the current limit, the temperature against the derating and safe-stop limits, the learned capacity, the wear rate relative to the reference cycle with the power cut for heat ($\Psi_P$), the cell balance, and the measured current against the allowed currents over the last minute. The decisions tab (\cref{fig:dashdec}) is shown 55\,s into the overheating scenario of \cref{tab:bench}: the BMS is in LIMP-HOME and lists the active causes (thermal derating, datasheet temperature limit, thermal anomaly, temperature rise rate); the stress index is 0.83, made up of the core temperature (0.66) and the rise rate (0.50). Criteria whose inputs are not yet valid, such as the cooling alarm in the first 120\,s after a restart, are hatched instead of being shown as zero, so the display never suggests a safety that has not been assessed.
+The battery tab (\cref{fig:dashbat}) shows the state of the pack in the same drive. It includes the SOC, the pack voltage and current, the range of the group voltages, the current limit, the temperature with its limits, the learned capacity, the wear rate, the power reduction for heat ($\Psi_P$), the cell balance, and the measured current compared with the allowed currents over the last minute. The decisions tab (\cref{fig:dashdec}) is shown 55\,s after the start of the overheating scenario of \cref{tab:bench}. The BMS is in LIMP-HOME and lists the active causes: thermal derating, datasheet temperature limit, thermal anomaly and temperature rise rate. The stress index is 0.83, made up of the core temperature (0.66) and the rise rate (0.50). Conditions that cannot be judged yet, such as the cooling alarm in the first 120\,s after a restart, are shown hatched instead of zero. In this way the display does not suggest that something is safe before it has been checked.
 
 \fig{dashboard_battery}{0.95}{Battery tab of the technical view during the motorway drive.}{fig:dashbat}
-\fig{dashboard_decisions}{0.95}{Decisions tab 55\,s into the bench overheating scenario: LIMP-HOME with its causes and the stress index.}{fig:dashdec}
+\fig{dashboard_decisions}{0.95}{Decisions tab 55\,s after the start of the bench overheating scenario: LIMP-HOME with its causes and the stress index.}{fig:dashdec}
 
 \section{Comparison with the base paper}
-\Cref{tab:cmp} compares this work with \citet{nejakar2025}. The two SOC errors are not directly comparable: theirs is a mean absolute error on a real 12\,V battery, ours a root-mean-square error against the twin's true SOC.
+\Cref{tab:cmp} compares this work with \citet{nejakar2025}. The two SOC errors cannot be compared directly. Theirs is a mean absolute error on a real 12\,V battery, and ours is a root-mean-square error against the true SOC of the twin.
 
 \begin{table}[htbp]\centering\small
 \caption{Comparison with the base paper.}\label{tab:cmp}
@@ -191,12 +197,12 @@ Validation & real use & 1000 on-target runs + HIL bench \\\bottomrule
 
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
-  \item The twin sends its measurements over CAN, so the analog measurement hardware of a real BMS is not tested, and the real pack was measured only with a multimeter.
-  \item The capacity is learned only across long rests; the 600\,s Monte Carlo runs contain none, so their aged runs still show SOC errors up to 4.9\,\%.
-  \item The twin and the BMS share the same RC parameters, so the relaxation after a rest is modelled ideally; an OCV model error of 3\,mV would bias the learned capacity by about 2\,\%.
-  \item The ageing data do not vary the charging rate, the calendar-ageing term is taken from the literature and is not calibrated on the M50T, and the thresholds of $\Psi_A$ and its 0.3C floor are assumptions. Because the calendar term is subtracted before the cycle stress is fitted, the split between the two cannot be identified from the cycling data alone: above 30\,°C the fitted cycle stress falls, while the literature reports cycle ageing that grows with temperature \citep{xu2018,kiefer2026}. The total fade is fitted well (\cref{tab:loco}), but the share of each part rests on the transferred calendar term.
-  \item Under external heat the core-temperature estimate after SAFE-STOP errs on the hot side.
-  \item The cooling alarm is not latched for the rest of the drive. Under severe conditions (motorway driving with an eight-fold cooling resistance at 35\,°C ambient) the estimated cooling resistance can cross its threshold repeatedly, so the alarm switches off and on; this was not observed in the bench runs after the fix. Latching the alarm for the operation cycle, as on-board diagnostics do, is left for future work.
-  \item The aggregate stress index $\Psi$ is an internal decision variable. The overview therefore shows the driver only the wear rate and the power cut for heat ($\Psi_P$), and the aggregate appears only in the technical view; whether drivers read these indicators as intended was not tested with users.
-  \item All results come from a simulated pack; a test on real cells remains future work.
+  \item The twin sends its measurements over CAN, so the analog measurement hardware of a real BMS is not tested. The real pack was measured only with a multimeter.
+  \item The capacity is learned only between long rests. The 600\,s Monte Carlo runs have no long rest, so their aged runs still show SOC errors up to 4.9\,\%.
+  \item The twin and the BMS use the same RC parameters, so the voltage relaxation after a rest is ideal. An OCV model error of 3\,mV would change the learned capacity by about 2\,\%.
+  \item The ageing data do not include different charging rates. The calendar ageing term is taken from the literature and is not calibrated for the M50T. The thresholds of $\Psi_A$ and its 0.3C minimum are assumptions. The calendar term is removed before the cycle stress is fitted, so the cycling data alone cannot show how the fade is split between the two. Above 30\,°C the fitted cycle stress falls, while the literature reports that cycle ageing grows with temperature \citep{xu2018,kiefer2026}. The total fade fits well (\cref{tab:loco}), but the split depends on the calendar term from the literature.
+  \item Under external heat, the core-temperature estimate after SAFE-STOP is higher than the true value.
+  \item The cooling alarm is not kept on for the rest of the drive. Under severe conditions (motorway driving, eight times the cooling resistance, 35\,°C ambient), the estimated cooling resistance can cross its threshold several times, so the alarm switches off and on. This was not seen in the bench tests after the fix. Keeping the alarm on until the end of the drive, as on-board diagnostics do, is left for future work.
+  \item The total stress index $\Psi$ is an internal variable of the BMS. The overview therefore shows the driver only the wear rate and the power reduction for heat ($\Psi_P$). The total index is shown only in the technical view. It was not tested with users whether drivers understand these indicators correctly.
+  \item All results come from a simulated pack. A test with real cells is future work.
 \end{itemize}
