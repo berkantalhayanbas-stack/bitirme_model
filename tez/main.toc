@@ -15,16 +15,16 @@
 \contentsline {section}{\numberline {3.2}Real-time data acquisition}{6}{section.3.2}%
 \contentsline {section}{\numberline {3.3}SOC estimation}{6}{section.3.3}%
 \contentsline {section}{\numberline {3.4}State of health}{6}{section.3.4}%
-\contentsline {paragraph}{Capacity.}{6}{section*.16}%
+\contentsline {paragraph}{Capacity.}{7}{section*.16}%
 \contentsline {paragraph}{Resistance.}{7}{section*.17}%
-\contentsline {paragraph}{Persistence.}{7}{section*.18}%
-\contentsline {section}{\numberline {3.5}Battery stress index}{7}{section.3.5}%
+\contentsline {paragraph}{Storage.}{7}{section*.18}%
+\contentsline {section}{\numberline {3.5}Battery stress index}{8}{section.3.5}%
 \contentsline {paragraph}{Ageing-rate model.}{8}{section*.20}%
 \contentsline {section}{\numberline {3.6}Decision and alert mechanism}{9}{section.3.6}%
 \contentsline {section}{\numberline {3.7}Cloud integration and dashboard}{9}{section.3.7}%
 \contentsline {section}{\numberline {3.8}Model-based development and verification}{10}{section.3.8}%
 \contentsline {paragraph}{Requirements and architecture.}{10}{section*.23}%
-\contentsline {paragraph}{Model-in-the-loop (MIL).}{10}{section*.24}%
+\contentsline {paragraph}{Model-in-the-loop (MIL).}{11}{section*.24}%
 \contentsline {paragraph}{Software-in-the-loop (SIL).}{11}{section*.27}%
 \contentsline {paragraph}{Processor-in-the-loop (PIL).}{11}{section*.28}%
 \contentsline {paragraph}{Hardware-in-the-loop (HIL).}{11}{section*.29}%

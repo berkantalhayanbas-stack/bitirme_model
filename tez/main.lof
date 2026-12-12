@@ -5,7 +5,7 @@
 \contentsline {figure}{\numberline {3.1}{\ignorespaces System architecture.}}{5}{figure.caption.15}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Development and verification levels of the project. Dashed arrows show which test level checks which design level.}}{10}{figure.caption.22}%
 \contentsline {figure}{\numberline {3.3}{\ignorespaces Top level of the Simulink model: driver and scenario, battery pack, sensors and CAN, and BMS. The allowed current reaches the driver one step later, as over CAN.}}{12}{figure.caption.25}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Battery pack subsystem: average cell and weak group (two-RC model), two-node thermal model and the series string that forms the pack voltage and the minimum and maximum group voltages.}}{13}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Battery pack subsystem: average cell and weak group (two-RC model), two-node thermal model and the series string that gives the pack voltage and the minimum and maximum group voltages.}}{13}{figure.caption.26}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces The test bench.}}{15}{figure.caption.31}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Layout of the pack measurement frame 0x101 and of the first group voltage frame 0x110.}}{17}{figure.caption.36}%

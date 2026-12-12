@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 15:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 15:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1042,17 +1042,17 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
 (C:\Users\berka\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )) [10]
-<../results/simulink_v2_top_level.pdf, id=646, 962.63638pt x 522.03032pt>
+<../results/simulink_v2_top_level.pdf, id=645, 962.63638pt x 522.03032pt>
 File: ../results/simulink_v2_top_level.pdf Graphic file (type pdf)
 <use ../results/simulink_v2_top_level.pdf>
 Package pdftex.def Info: ../results/simulink_v2_top_level.pdf  used on input li
-ne 122.
+ne 128.
 (pdftex.def)             Requested size: 702.78308pt x 381.11082pt.
-<../results/simulink_v2_battery_pack.pdf, id=647, 814.96468pt x 580.08719pt>
+<../results/simulink_v2_battery_pack.pdf, id=646, 814.96468pt x 580.08719pt>
 File: ../results/simulink_v2_battery_pack.pdf Graphic file (type pdf)
 <use ../results/simulink_v2_battery_pack.pdf>
 Package pdftex.def Info: ../results/simulink_v2_battery_pack.pdf  used on input
- line 127.
+ line 133.
 (pdftex.def)             Requested size: 646.55914pt x 460.22887pt.
 ) (C:/bitirme/tez/chapters/04_hardware.tex [11] [12 <../results/simulink_v2_top
 _level.pdf>] [13 <../results/simulink_v2_battery_pack.pdf>]
@@ -1220,7 +1220,7 @@ Here is how much of TeX's memory you used:
  60721 multiletter control sequences out of 15000+600000
  716106 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,13n,94p,1451b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,13n,94p,1312b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
 b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
 b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pf
@@ -1243,7 +1243,7 @@ a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/berka
 AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/berka/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/berka/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on C:/bitirme\tez\main.pdf (48 pages, 11379196 bytes).
+Output written on C:/bitirme\tez\main.pdf (48 pages, 11378558 bytes).
 PDF statistics:
  1651 PDF objects out of 1728 (max. 8388607)
  194 named destinations out of 1000 (max. 500000)
