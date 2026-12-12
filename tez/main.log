@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 15:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 15:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1216,11 +1216,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  31977 strings out of 467310
  663502 string characters out of 5402813
- 1037485 words of memory out of 5000000
+ 1036485 words of memory out of 5000000
  60721 multiletter control sequences out of 15000+600000
  716106 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,13n,94p,1312b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,13n,94p,1300b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
 b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
 b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pf
@@ -1243,7 +1243,7 @@ a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/berka
 AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/berka/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/berka/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on C:/bitirme\tez\main.pdf (48 pages, 11378707 bytes).
+Output written on C:/bitirme\tez\main.pdf (48 pages, 11378159 bytes).
 PDF statistics:
  1650 PDF objects out of 1728 (max. 8388607)
  194 named destinations out of 1000 (max. 500000)

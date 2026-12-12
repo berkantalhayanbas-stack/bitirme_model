@@ -4,7 +4,7 @@
 
 \chapter{Safety analysis}\label{app:safety}
 
-\Cref{tab:fmea} summarises, in the style of a failure mode and effects analysis (FMEA), each hazard the BMS addresses, the mechanism that detects it, the reaction and the measured detection or reaction time. It is compiled from the test results of \cref{ch:results}. It is \emph{not} a full ISO 26262 process \citep{iso26262}: there is no hazard analysis and risk assessment, no ASIL assignment and no requirement traceability. The states are NORMAL, DERATE, LIMP-HOME (25\,\% current) and SAFE-STOP (zero current, contactor open, latched until restart).
+\Cref{tab:fmea} is written in the style of a failure mode and effects analysis (FMEA). For each hazard, it lists how the BMS detects it, how it reacts and the measured detection or reaction time. The values come from the tests in \cref{ch:results}. This is \emph{not} a full ISO 26262 process \citep{iso26262}. There is no hazard analysis and risk assessment, no ASIL assignment and no requirement traceability. The states are NORMAL, DERATE, LIMP-HOME (25\,\% current) and SAFE-STOP (zero current, contactor open, kept until restart).
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -35,11 +35,11 @@ H13 & Current above the allowed limit (inverter ignores it) & Hard limits of H1,
 \end{longtable}
 }
 
-The graded response (H1, H2, H4, H7, H8) limits the current before the pack is disconnected, because opening the contactor while driving can be more hazardous than the cause \citep{lelie2018}. The cases cover the fault classes of BMS testing \citep{barreras2016}: functional limits (H1, H4, H7, H8), sensor faults (H5, H6), interface faults (H9, H10) and system faults (H11, H12). Insulation monitoring, a redundant cell-voltage path, pre-charge and contactor-weld detection and cybersecurity are out of scope.
+For H1, H2, H4, H7 and H8, the BMS first limits the current and disconnects the pack only later. Opening the contactor while driving can be more dangerous than the cause itself \citep{lelie2018}. The hazards cover the fault classes of BMS testing \citep{barreras2016}: functional limits (H1, H4, H7, H8), sensor faults (H5, H6), interface faults (H9, H10) and system faults (H11, H12). Insulation monitoring, a second cell-voltage measurement, pre-charge, contactor-weld detection and cybersecurity are not covered.
 
 \chapter{Model parameters}\label{app:params}
 
-\Cref{tab:params,tab:ageparams} list the parameters of the twin and the BMS model and where each comes from: \emph{datasheet} \citep{lgm50t}, \emph{measured data} (fitted in this work to the published M50T measurements \citep{kirkaldy2024,kirkaldy2024data}), \emph{literature} (taken from another study) or \emph{assumed} (chosen by design and checked in the sensitivity study of \cref{ch:results}). Twin and BMS use the same values unless the BMS estimates them online ($k_R$, capacity, cooling resistance).
+\Cref{tab:params,tab:ageparams} list the parameters of the twin and the BMS model and their sources. The sources are: \emph{datasheet} \citep{lgm50t}; \emph{measured data}, fitted in this work to the published M50T measurements \citep{kirkaldy2024,kirkaldy2024data}; \emph{literature}, taken from another study; and \emph{assumed}, chosen in the design and checked in the sensitivity study of \cref{ch:results}. The twin and the BMS use the same values, except for the values that the BMS estimates during operation ($k_R$, capacity, cooling resistance).
 
 \begin{table}[htbp]\centering\footnotesize
 \renewcommand{\arraystretch}{1.15}
@@ -80,4 +80,4 @@ Hard limits & 4.25 / 2.50\,V, 60\,°C, 500\,ms & datasheet, design & SAFE-STOP a
 \end{tabularx}
 \end{table}
 
-Three datasheet values serve as independent checks of the fitted parameters \citep{lgm50t}. The discharge limit uses the 25--55\,°C rating (1.5C) rather than the 3C rating for 10--25\,°C, because the pack operates mostly above 25\,°C and a single conservative limit avoids a step in the allowed current at 25\,°C. The datasheet gives an AC impedance of at most 25\,m$\Omega$ at 1\,kHz; the fitted $R_0 = 26.4$\,m$\Omega$ is a 0.1\,s pulse resistance, which also contains a small part of the charge-transfer response and is therefore expected to be slightly higher. The datasheet guarantees at least 80\,\% of the initial energy after 300 cycles at 0.33C and 25\,°C; the cycle fade law of \cref{tab:ageparams} predicts about 9\,\% capacity loss for 300 full cycles at 25\,°C (mean SOC 0.5, $S = 1$), which is within that guarantee.
+Three datasheet values are used to check the fitted parameters \citep{lgm50t}. First, the discharge limit uses the 25--55\,°C rating (1.5C) and not the 3C rating for 10--25\,°C. The pack works mostly above 25\,°C, and one safe limit avoids a jump in the allowed current at 25\,°C. Second, the datasheet gives an AC impedance of at most 25\,m$\Omega$ at 1\,kHz. The fitted $R_0 = 26.4$\,m$\Omega$ is a 0.1\,s pulse resistance, which includes a small part of the charge-transfer response, so it is expected to be slightly higher. Third, the datasheet guarantees at least 80\,\% of the initial energy after 300 cycles at 0.33C and 25\,°C. The cycle fade law in \cref{tab:ageparams} predicts about 9\,\% capacity loss for 300 full cycles at 25\,°C (mean SOC 0.5, $S = 1$), which is within this guarantee.
