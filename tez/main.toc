@@ -52,6 +52,7 @@
 \contentsline {section}{\numberline {5.10}Comparison with the base paper}{31}{section.5.10}%
 \contentsline {section}{\numberline {5.11}Limitations}{32}{section.5.11}%
 \contentsline {chapter}{\numberline {6}Conclusion}{34}{chapter.6}%
-\contentsline {paragraph}{Future work.}{34}{section*.64}%
-\contentsline {chapter}{\numberline {A}Safety analysis}{38}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Model parameters}{40}{appendix.B}%
+\contentsline {paragraph}{Lessons.}{34}{section*.64}%
+\contentsline {paragraph}{Future work.}{34}{section*.65}%
+\contentsline {chapter}{\numberline {A}Safety analysis}{39}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Model parameters}{41}{appendix.B}%
