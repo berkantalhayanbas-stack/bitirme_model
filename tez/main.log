@@ -951,17 +951,7 @@ Package babel Info: Main language set to 'english'.
 a/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] (C:/bitirme/tez/
 chapters/00_abstract.tex [1
 
-]
-! Undefined control sequence.
-l.15 ...ş, kestiriciler ve karar mantığında \9
-                                                  7,% satır kapsamına ula�...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-) [2
+]) [2
 
 ] (C:/bitirme/tez/main.toc
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
@@ -1220,49 +1210,42 @@ Overfull \hbox (4.11789pt too wide) in paragraph at lines 63--63
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 7C12E2497A143E08A8384CA53FDF9E46;5168.
  ) 
 Here is how much of TeX's memory you used:
- 31979 strings out of 467310
- 663525 string characters out of 5402813
+ 31978 strings out of 467310
+ 663509 string characters out of 5402813
  1037485 words of memory out of 5000000
  60721 multiletter control sequences out of 15000+600000
  716106 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  92i,13n,94p,1451b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{table.caption.66} has been referenced but does not 
-exist, replaced by a fixed one
-
-<C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb>
-<C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb>
-<C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb>
-<C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb>
-<C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><
-C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C
-:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:
-/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/
-Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/U
-sers/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Us
-ers/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/User
-s/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/
-berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/be
-rka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/berk
-a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/berka/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/berka/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/berka/A
-ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/berka/A
-ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/berka/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/berka/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/berka/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on C:/bitirme\tez\main.pdf (49 pages, 11380828 bytes).
+<C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
+b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
+b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pf
+b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pf
+b><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb
+><C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb>
+<C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><
+C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C
+:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:
+/Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/
+Users/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Us
+ers/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/User
+s/berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/
+berka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/be
+rka/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/berk
+a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/berk
+a/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/berka
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/berka
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/berka/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/berka/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/berka/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on C:/bitirme\tez\main.pdf (49 pages, 11381264 bytes).
 PDF statistics:
- 1657 PDF objects out of 1728 (max. 8388607)
- 196 named destinations out of 1000 (max. 500000)
+ 1656 PDF objects out of 1728 (max. 8388607)
+ 195 named destinations out of 1000 (max. 500000)
  395 words of extra memory for PDF output out of 10000 (max. 10000000)
 
