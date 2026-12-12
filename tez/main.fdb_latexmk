@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797074432.13725 "main.aux" "main.bbl" "main" 1797074572.7889 0
+["bibtex main"] 1797077319.31231 "main.aux" "main.bbl" "main" 1797077326.81827 0
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/bibtex/bst/natbib/unsrtnat.bst" 1284455456 24550 a41a6405f4de768c43e871d9fbce2bc8 ""
   "C:/bitirme/tez/references.bib" 1797063451.19483 15333 65be9d1cb463466d8a12850c0de3b8d5 ""
-  "main.aux" 1797074570.86935 28351 dcae5596d37825daa3140677b62832fd "pdflatex"
+  "main.aux" 1797077324.95724 28346 fbff79535cfce099a9d4b9dfc86dd441 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797074565.38189 "main.tex" "C:/bitirme/tez/main.pdf" "main" 1797074572.79089 0
+["pdflatex"] 1797077319.80421 "main.tex" "C:/bitirme/tez/main.pdf" "main" 1797077326.82017 0
   "../results/bench_photo.jpg" 1795371435.5123 1289004 b9ee12fe809c085c2084f5255bc4fc39 ""
   "../results/can_bus_load.png" 1797064756.65399 94986 c71abf429af46eb766b5345447aabefd ""
   "../results/can_frame_layout.png" 1797064756.36053 129776 d32ce925339ed1a58869419ace9468c7 ""
@@ -30,7 +30,7 @@
   "../results/soh_learning.pdf" 1797064955.25807 27960 6e0df702679414f8d92ea7596315b6ac ""
   "../results/stress_index_drive.png" 1797064797.96339 450237 96ec3cf69a5dfdfd7493333451a6c515 ""
   "../results/system_block_diagram.pdf" 1797064759.80944 65870 5d0cf8cce139186c235b1df29323c5f7 ""
-  "C:/Users/berka/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796075645.57097 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
+  "C:/Users/berka/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797075031.5631 81088 29d6fa367ac022d1b69251d68c0742e6 ""
   "C:/Users/berka/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1795367586.89459 13407175 f6896c5360c6e39b9859e7c1220b9eaa ""
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc" 1256929440 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
@@ -248,9 +248,9 @@
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/tex/latex/translations/translations.sty" 1644048522 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/berka/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "C:/bitirme/tez/main.aux" 1797074570.86935 28351 dcae5596d37825daa3140677b62832fd "pdflatex"
+  "C:/bitirme/tez/main.aux" 1797077324.95724 28346 fbff79535cfce099a9d4b9dfc86dd441 "pdflatex"
   "chapters/00_abstract.tex" 1797074564.31631 4417 b33114194f1164223b7e28bd4a7e6fd4 ""
-  "chapters/01_introduction.tex" 1797074399.37513 6078 a08ededc49f6d8b2eaf25453b58d026f ""
+  "chapters/01_introduction.tex" 1797077311.09723 4485 49a4efebff8eb9127cce3ad86759dc8c ""
   "chapters/02_background.tex" 1797074415.51346 5747 0d6f0aea0bd83da0a75869f719c4d81f ""
   "chapters/03_methodology.tex" 1797071545.67591 19843 ba3069bf8839635a7bccbbda8c5f9e54 ""
   "chapters/04_hardware.tex" 1797064402.2444 9367 4c9910144d99a1931418fde6208c0aa7 ""
@@ -258,12 +258,12 @@
   "chapters/06_conclusion.tex" 1797074534.02909 3752 b52fbd2a679ee851a9a1c44a4a4c98c0 ""
   "chapters/07_appendix.tex" 1795959443.44437 10673 a5fd1f1f1786b615a83b08a01ee15806 ""
   "figures/vmodel.tex" 1797063608.81431 1827 46ea9fa42f5c3dfa2ae813ab324292cf ""
-  "main.aux" 1797074570.86935 28351 dcae5596d37825daa3140677b62832fd "pdflatex"
-  "main.bbl" 1797074432.57223 11531 7b90d8c0f1798715c86386cca0e04841 "bibtex main"
-  "main.lof" 1797074570.88601 3883 05d410332b16de3975db928cd2c4160f "pdflatex"
-  "main.out" 1797074570.8838 5168 7c12e2497a143e08a8384ca53fdf9e46 "pdflatex"
+  "main.aux" 1797077324.95724 28346 fbff79535cfce099a9d4b9dfc86dd441 "pdflatex"
+  "main.bbl" 1797077319.65671 11531 7b90d8c0f1798715c86386cca0e04841 "bibtex main"
+  "main.lof" 1797077324.97126 3883 359a824a756746ce7693ff0c64b1c785 "pdflatex"
+  "main.out" 1797077324.96884 5168 7c12e2497a143e08a8384ca53fdf9e46 "pdflatex"
   "main.tex" 1797063608.6576 2771 3440af03267362b87b2881b9714ab344 ""
-  "main.toc" 1797074570.88601 4211 97ad0384d3de012658314822631a0f4e "pdflatex"
+  "main.toc" 1797077324.97126 4209 90aef677d89dada3f33815817329c5e7 "pdflatex"
   (generated)
   "C:/bitirme/tez/main.aux"
   "C:/bitirme/tez/main.fls"

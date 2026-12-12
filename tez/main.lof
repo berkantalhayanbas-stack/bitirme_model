@@ -2,31 +2,31 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces System architecture.}}{6}{figure.caption.15}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Development and verification levels of the project. Dashed arrows show which test level checks which design level.}}{11}{figure.caption.22}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Top level of the Simulink model: driver and scenario, battery pack, sensors and CAN, and BMS. The allowed current reaches the driver one step later, as over CAN.}}{13}{figure.caption.25}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Battery pack subsystem: average cell and weak group (two-RC model), two-node thermal model and the series string that forms the pack voltage and the minimum and maximum group voltages.}}{14}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces System architecture.}}{5}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Development and verification levels of the project. Dashed arrows show which test level checks which design level.}}{10}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Top level of the Simulink model: driver and scenario, battery pack, sensors and CAN, and BMS. The allowed current reaches the driver one step later, as over CAN.}}{12}{figure.caption.25}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Battery pack subsystem: average cell and weak group (two-RC model), two-node thermal model and the series string that forms the pack voltage and the minimum and maximum group voltages.}}{13}{figure.caption.26}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces The test bench.}}{16}{figure.caption.31}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Layout of the pack measurement frame 0x101 and of the first group voltage frame 0x110.}}{18}{figure.caption.36}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces A frame 0x110 captured on the CAN receive pin by the STM32 itself, with the decoded fields and the stuff bits.}}{18}{figure.caption.39}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Bus load of the measurements with one signal per frame and with the packed frames of this work; the marker is the value measured on the bus.}}{19}{figure.caption.40}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces The test bench.}}{15}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Layout of the pack measurement frame 0x101 and of the first group voltage frame 0x110.}}{17}{figure.caption.36}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces A frame 0x110 captured on the CAN receive pin by the STM32 itself, with the decoded fields and the stuff bits.}}{17}{figure.caption.39}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Bus load of the measurements with one signal per frame and with the packed frames of this work; the marker is the value measured on the bus.}}{18}{figure.caption.40}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces OCV validation on cells not used for fitting.}}{20}{figure.caption.41}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Measured group voltages of the real pack.}}{21}{figure.caption.43}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Expected SOH of the real pack for different use: (a) over age, (b) cycle and calendar contributions.}}{22}{figure.caption.44}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces SOC error of the estimators.}}{22}{figure.caption.46}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Capacity SOH learning over 100 simulated days with a daily restart.}}{23}{figure.caption.47}%
-\contentsline {figure}{\numberline {5.6}{\ignorespaces Resistance factor $k_R$ estimated on the bench for four twin ages.}}{24}{figure.caption.49}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Stress index in closed loop: (a) aged pack, hot day, cooling fault; (b) external heat source.}}{25}{figure.caption.50}%
-\contentsline {figure}{\numberline {5.8}{\ignorespaces Monte Carlo results per fault type.}}{27}{figure.caption.54}%
-\contentsline {figure}{\numberline {5.9}{\ignorespaces Bench test of the graded states: each button injects a cause and the BMS chooses the state.}}{28}{figure.caption.56}%
-\contentsline {figure}{\numberline {5.10}{\ignorespaces Bench overheating scenario: anomaly LIMP-HOME, then SAFE-STOP at 60\,°C.}}{28}{figure.caption.57}%
-\contentsline {figure}{\numberline {5.11}{\ignorespaces Cloud link over 30 minutes.}}{29}{figure.caption.58}%
-\contentsline {figure}{\numberline {5.12}{\ignorespaces Dashboard overview during a motorway drive on the bench.}}{30}{figure.caption.59}%
-\contentsline {figure}{\numberline {5.13}{\ignorespaces Technical view: three-dimensional model of the vehicle with the components of the BMS.}}{30}{figure.caption.60}%
-\contentsline {figure}{\numberline {5.14}{\ignorespaces Battery tab of the technical view during the motorway drive.}}{31}{figure.caption.61}%
-\contentsline {figure}{\numberline {5.15}{\ignorespaces Decisions tab 55\,s into the bench overheating scenario: LIMP-HOME with its causes and the stress index.}}{32}{figure.caption.62}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces OCV validation on cells not used for fitting.}}{19}{figure.caption.41}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Measured group voltages of the real pack.}}{20}{figure.caption.43}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Expected SOH of the real pack for different use: (a) over age, (b) cycle and calendar contributions.}}{21}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces SOC error of the estimators.}}{21}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Capacity SOH learning over 100 simulated days with a daily restart.}}{22}{figure.caption.47}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Resistance factor $k_R$ estimated on the bench for four twin ages.}}{23}{figure.caption.49}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Stress index in closed loop: (a) aged pack, hot day, cooling fault; (b) external heat source.}}{24}{figure.caption.50}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Monte Carlo results per fault type.}}{26}{figure.caption.54}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Bench test of the graded states: each button injects a cause and the BMS chooses the state.}}{27}{figure.caption.56}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Bench overheating scenario: anomaly LIMP-HOME, then SAFE-STOP at 60\,°C.}}{27}{figure.caption.57}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Cloud link over 30 minutes.}}{28}{figure.caption.58}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Dashboard overview during a motorway drive on the bench.}}{29}{figure.caption.59}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Technical view: three-dimensional model of the vehicle with the components of the BMS.}}{29}{figure.caption.60}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces Battery tab of the technical view during the motorway drive.}}{30}{figure.caption.61}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces Decisions tab 55\,s into the bench overheating scenario: LIMP-HOME with its causes and the stress index.}}{31}{figure.caption.62}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

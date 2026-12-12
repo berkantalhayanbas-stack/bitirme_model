@@ -2,57 +2,57 @@
 \contentsline {chapter}{Abstract}{i}{chapter*.1}%
 \contentsline {chapter}{Özet}{ii}{chapter*.2}%
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
-\contentsline {chapter}{\numberline {2}Background}{4}{chapter.2}%
-\contentsline {paragraph}{SOC estimation.}{4}{section*.8}%
-\contentsline {paragraph}{Ageing and state of health.}{4}{section*.9}%
-\contentsline {paragraph}{Thermal behaviour.}{4}{section*.10}%
-\contentsline {paragraph}{Digital twins and cloud BMS.}{4}{section*.11}%
-\contentsline {paragraph}{Vehicle networks.}{5}{section*.12}%
-\contentsline {paragraph}{Functional safety and model-based development.}{5}{section*.13}%
-\contentsline {paragraph}{Hardware-in-the-loop testing.}{5}{section*.14}%
-\contentsline {chapter}{\numberline {3}Methodology}{6}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Digital twin of the pack}{6}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Real-time data acquisition}{7}{section.3.2}%
-\contentsline {section}{\numberline {3.3}SOC estimation}{7}{section.3.3}%
-\contentsline {section}{\numberline {3.4}State of health}{7}{section.3.4}%
-\contentsline {paragraph}{Capacity.}{7}{section*.16}%
-\contentsline {paragraph}{Resistance.}{8}{section*.17}%
-\contentsline {paragraph}{Persistence.}{8}{section*.18}%
-\contentsline {section}{\numberline {3.5}Battery stress index}{8}{section.3.5}%
-\contentsline {paragraph}{Ageing-rate model.}{9}{section*.20}%
-\contentsline {section}{\numberline {3.6}Decision and alert mechanism}{10}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Cloud integration and dashboard}{10}{section.3.7}%
-\contentsline {section}{\numberline {3.8}Model-based development and verification}{11}{section.3.8}%
-\contentsline {paragraph}{Requirements and architecture.}{11}{section*.23}%
-\contentsline {paragraph}{Model-in-the-loop (MIL).}{11}{section*.24}%
-\contentsline {paragraph}{Software-in-the-loop (SIL).}{12}{section*.27}%
-\contentsline {paragraph}{Processor-in-the-loop (PIL).}{12}{section*.28}%
-\contentsline {paragraph}{Hardware-in-the-loop (HIL).}{12}{section*.29}%
-\contentsline {chapter}{\numberline {4}Hardware setup}{15}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Bench overview}{15}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Electronic control unit}{15}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Sensors and actuators}{16}{section.4.3}%
-\contentsline {section}{\numberline {4.4}CAN network}{17}{section.4.4}%
-\contentsline {paragraph}{Physical layer.}{17}{section*.32}%
-\contentsline {paragraph}{Messages.}{17}{section*.33}%
-\contentsline {paragraph}{Signal packing.}{17}{section*.35}%
-\contentsline {paragraph}{End-to-end protection and timeouts.}{17}{section*.37}%
-\contentsline {paragraph}{Measurement on the wire.}{18}{section*.38}%
-\contentsline {section}{\numberline {4.5}Lessons from the bench}{19}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Results and discussion}{20}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Model accuracy}{20}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Real pack compared with the twin}{20}{section.5.2}%
-\contentsline {section}{\numberline {5.3}SOC estimation accuracy}{21}{section.5.3}%
-\contentsline {section}{\numberline {5.4}State-of-health learning}{23}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Stress index in closed loop}{24}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Verification results}{25}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Fault detection and safety}{25}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Cloud synchronisation}{29}{section.5.8}%
-\contentsline {section}{\numberline {5.9}Dashboard}{29}{section.5.9}%
-\contentsline {section}{\numberline {5.10}Comparison with the base paper}{31}{section.5.10}%
-\contentsline {section}{\numberline {5.11}Limitations}{32}{section.5.11}%
-\contentsline {chapter}{\numberline {6}Conclusion}{34}{chapter.6}%
-\contentsline {paragraph}{Lessons.}{34}{section*.64}%
-\contentsline {paragraph}{Future work.}{34}{section*.65}%
-\contentsline {chapter}{\numberline {A}Safety analysis}{39}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Model parameters}{41}{appendix.B}%
+\contentsline {chapter}{\numberline {2}Background}{3}{chapter.2}%
+\contentsline {paragraph}{SOC estimation.}{3}{section*.8}%
+\contentsline {paragraph}{Ageing and state of health.}{3}{section*.9}%
+\contentsline {paragraph}{Thermal behaviour.}{3}{section*.10}%
+\contentsline {paragraph}{Digital twins and cloud BMS.}{3}{section*.11}%
+\contentsline {paragraph}{Vehicle networks.}{4}{section*.12}%
+\contentsline {paragraph}{Functional safety and model-based development.}{4}{section*.13}%
+\contentsline {paragraph}{Hardware-in-the-loop testing.}{4}{section*.14}%
+\contentsline {chapter}{\numberline {3}Methodology}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Digital twin of the pack}{5}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Real-time data acquisition}{6}{section.3.2}%
+\contentsline {section}{\numberline {3.3}SOC estimation}{6}{section.3.3}%
+\contentsline {section}{\numberline {3.4}State of health}{6}{section.3.4}%
+\contentsline {paragraph}{Capacity.}{6}{section*.16}%
+\contentsline {paragraph}{Resistance.}{7}{section*.17}%
+\contentsline {paragraph}{Persistence.}{7}{section*.18}%
+\contentsline {section}{\numberline {3.5}Battery stress index}{7}{section.3.5}%
+\contentsline {paragraph}{Ageing-rate model.}{8}{section*.20}%
+\contentsline {section}{\numberline {3.6}Decision and alert mechanism}{9}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Cloud integration and dashboard}{9}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Model-based development and verification}{10}{section.3.8}%
+\contentsline {paragraph}{Requirements and architecture.}{10}{section*.23}%
+\contentsline {paragraph}{Model-in-the-loop (MIL).}{10}{section*.24}%
+\contentsline {paragraph}{Software-in-the-loop (SIL).}{11}{section*.27}%
+\contentsline {paragraph}{Processor-in-the-loop (PIL).}{11}{section*.28}%
+\contentsline {paragraph}{Hardware-in-the-loop (HIL).}{11}{section*.29}%
+\contentsline {chapter}{\numberline {4}Hardware setup}{14}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Bench overview}{14}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Electronic control unit}{14}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Sensors and actuators}{15}{section.4.3}%
+\contentsline {section}{\numberline {4.4}CAN network}{16}{section.4.4}%
+\contentsline {paragraph}{Physical layer.}{16}{section*.32}%
+\contentsline {paragraph}{Messages.}{16}{section*.33}%
+\contentsline {paragraph}{Signal packing.}{16}{section*.35}%
+\contentsline {paragraph}{End-to-end protection and timeouts.}{16}{section*.37}%
+\contentsline {paragraph}{Measurement on the wire.}{17}{section*.38}%
+\contentsline {section}{\numberline {4.5}Lessons from the bench}{18}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Results and discussion}{19}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Model accuracy}{19}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Real pack compared with the twin}{19}{section.5.2}%
+\contentsline {section}{\numberline {5.3}SOC estimation accuracy}{20}{section.5.3}%
+\contentsline {section}{\numberline {5.4}State-of-health learning}{22}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Stress index in closed loop}{23}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Verification results}{24}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Fault detection and safety}{24}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Cloud synchronisation}{28}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Dashboard}{28}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Comparison with the base paper}{30}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Limitations}{31}{section.5.11}%
+\contentsline {chapter}{\numberline {6}Conclusion}{33}{chapter.6}%
+\contentsline {paragraph}{Lessons.}{33}{section*.64}%
+\contentsline {paragraph}{Future work.}{33}{section*.65}%
+\contentsline {chapter}{\numberline {A}Safety analysis}{38}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Model parameters}{40}{appendix.B}%
